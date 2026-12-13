@@ -38,3 +38,19 @@ def test_pick_best_candidate():
     best, score, _ = pick_best_candidate(row, cands, allow_species_only=True)
     assert best is not None
     assert score > 0.5
+
+
+def test_substring_or_type_strain_label_does_not_confirm_strain():
+    row = {"species": "Test species", "genus": "Test", "strain": "ABC-12", "type_strain": "yes"}
+    candidate = {"organism_name": "Test species ABC-123", "assembly_name": "ABC-123 type strain"}
+    assert score_ncbi_match(row, candidate, allow_species_only=False)[0] == 0
+    assert score_ncbi_match(row, candidate, allow_species_only=True)[0] == 0.58
+
+
+def test_tied_assemblies_remain_unresolved():
+    row = {"species": "Test species", "strain": "ABC-12"}
+    candidates = [
+        {"organism_name": "Test species ABC-12", "assembly_accession": accession}
+        for accession in ["GCA_123.1", "GCA_456.1"]
+    ]
+    assert pick_best_candidate(row, candidates, allow_species_only=False)[0] is None

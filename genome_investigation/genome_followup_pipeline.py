@@ -45,7 +45,7 @@ from genome_investigation.genome_download import (
     filter_selected_rows,
 )
 from genome_investigation.genome_enrichment import enrich_row, OUTPUT_COLUMNS
-from genome_investigation.io_utils import load_selected_species, normalize_bacid, species_slug
+from genome_investigation.io_utils import load_selected_species, normalize_bacid, rows_for_assembly, rows_for_bacid, species_slug, verified_assembly
 from genome_investigation.targeted_gene_search import run_targeted_search
 from genome_investigation.visualize_genomic_followup import generate_followup_figures
 
@@ -79,7 +79,7 @@ def build_focal_enriched(
     input_csv: Path,
     *,
     cache_dir: Path,
-    allow_species_only: bool = True,
+    allow_species_only: bool = False,
     existing_enriched: Optional[Path] = None,
 ) -> pd.DataFrame:
     """One row per input strain; enrich via BacDive/NCBI."""
@@ -104,19 +104,16 @@ def build_focal_enriched(
     # Prefer higher confidence if merging with catalog
     if existing_enriched and existing_enriched.exists():
         catalog = pd.read_csv(existing_enriched)
-        catalog["BacID_norm"] = catalog["BacID"].map(normalize_bacid)
-        focal["BacID_norm"] = focal["BacID"].map(normalize_bacid)
         for i, row in focal.iterrows():
-            bid = row["BacID_norm"]
-            sp = str(row.get("species", ""))
-            alt = catalog[(catalog["BacID_norm"] == bid) | (catalog["species"] == sp)]
+            alt = rows_for_bacid(catalog, row["BacID"])
+            # Older NCBI scores allowed partial strain matches. Only reuse direct BacDive accessions.
+            alt = alt[alt["source_database"].fillna("").str.startswith("bacdive")]
             if not alt.empty:
                 best = alt.sort_values("match_confidence", ascending=False).iloc[0]
                 if float(best["match_confidence"]) > float(row.get("match_confidence") or 0):
                     for c in OUTPUT_COLUMNS:
                         if pd.notna(best.get(c)) and str(best.get(c)) not in ("", "nan"):
                             focal.at[i, c] = best[c]
-        focal = focal.drop(columns=["BacID_norm"], errors="ignore")
 
     return focal
 
@@ -231,15 +228,18 @@ def run_pipeline(
         write_manifest(manifest, dl_manifest_path)
     latest_link["steps"]["download"] = {"n": len(manifest), "path": str(dl_manifest_path)}
 
-    jobs = collect_genome_jobs(genome_dir, focal, selected)
+    verified = focal[focal.apply(lambda row: bool(verified_assembly(row)), axis=1)]
+    jobs = collect_genome_jobs(genome_dir, verified, selected)
     if not jobs:
         print("[warn] no downloaded genomes found — later steps may be empty")
 
     # antiSMASH
     asm_summary_path = run_dir / "antismash_summary.csv"
-    high_conf = focal[pd.to_numeric(focal["match_confidence"], errors="coerce") >= antismash_min_confidence]
-    asm_species = set(ANTISMASH_FOCAL_SPECIES) & set(high_conf["species"].astype(str))
-    asm_jobs = [j for j in jobs if str(j.get("species")) in asm_species]
+    asm_jobs = [
+        job for job in jobs
+        if str(job.get("species")) in ANTISMASH_FOCAL_SPECIES
+        and float(job["match_confidence"]) >= antismash_min_confidence
+    ]
 
     if skip_antismash:
         print("[step 3] antiSMASH skipped")
@@ -322,8 +322,8 @@ def run_pipeline(
         for job in jobs:
             amr_row = None
             if not amr_df.empty:
-                m = amr_df[amr_df["species"].astype(str) == str(job.get("species"))]
-                if not m.empty:
+                m = rows_for_assembly(amr_df, job)
+                if len(m.drop_duplicates()) == 1:
                     amr_row = m.iloc[0].to_dict()
             hit_frames.append(run_targeted_search(job, pheno_df, amr_row))
         hits = pd.concat([h for h in hit_frames if not h.empty], ignore_index=True) if hit_frames else pd.DataFrame()
@@ -386,29 +386,28 @@ def _build_integrated_summary(focal: pd.DataFrame, run_dir: Path) -> pd.DataFram
     hits = pd.read_csv(run_dir / "targeted_gene_hits.csv") if (run_dir / "targeted_gene_hits.csv").exists() else pd.DataFrame()
 
     for _, r in focal.iterrows():
-        sp = str(r["species"])
         row = r.to_dict()
         if not asm.empty:
-            m = asm[asm["species"].astype(str) == sp]
-            if not m.empty:
+            m = rows_for_assembly(asm, r)
+            if len(m.drop_duplicates()) == 1:
                 a = m.iloc[0]
                 row["bgc_count_total"] = a.get("bgc_count_total", 0)
                 row["bgc_types"] = a.get("bgc_types", "")
                 row["antismash_status"] = a.get("antismash_status", "")
         if not amr.empty:
-            m = amr[amr["species"].astype(str) == sp]
-            if not m.empty:
+            m = rows_for_assembly(amr, r)
+            if len(m.drop_duplicates()) == 1:
                 a = m.iloc[0]
                 row["amr_gene_count"] = a.get("amr_gene_count", 0)
                 row["amr_genes"] = a.get("amr_genes", "")
                 row["amrfinder_status"] = a.get("amrfinder_status", "")
         if not pheno.empty:
-            p = pheno[pheno["species"].astype(str) == sp]
+            p = rows_for_bacid(pheno, r.get("BacID"))
             row["bacdive_util_n"] = int((p["activity"] == "utilization").sum())
             row["bacdive_prod_n"] = int((p["activity"] == "production").sum())
             row["bacdive_resistance_n"] = int((p["activity"] == "resistance").sum())
         if not hits.empty:
-            h = hits[hits["species"].astype(str) == sp]
+            h = rows_for_assembly(hits, r)
             row["genomic_hit_n"] = len(h)
         rows.append(row)
     return pd.DataFrame(rows)

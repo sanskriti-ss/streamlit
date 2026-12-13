@@ -84,37 +84,24 @@ def _activity_rows(strain: dict, bacid: str, species: str, strain_name: str) -> 
             }
         )
 
-    for item in _norm_list(phys.get("antibiotic resistance")):
-        res = "resistant" if str(item.get("is resistant") or "").lower() in ("yes", "+") else "unknown"
-        rows.append(
-            {
-                "BacID": bacid,
-                "species": species,
-                "strain": strain_name,
-                "activity": "resistance",
-                "metabolite": str(item.get("metabolite") or "").strip(),
-                "chebi_id": _chebi(item),
-                "result": res,
-                "detail": str(item.get("resistance conc.") or item.get("resistance conc") or ""),
-                "source_ref": str(item.get("@ref") or ""),
-            }
-        )
-
-    for item in _norm_list(phys.get("antibiotic sensitivity")):
-        sens = str(item.get("is sensitive") or "").lower()
-        rows.append(
-            {
-                "BacID": bacid,
-                "species": species,
-                "strain": strain_name,
-                "activity": "sensitivity",
-                "metabolite": str(item.get("metabolite") or "").strip(),
-                "chebi_id": _chebi(item),
-                "result": "sensitive" if sens in ("yes", "+") else sens or "unknown",
-                "detail": str(item.get("sensitivity conc.") or item.get("sensitivity conc") or ""),
-                "source_ref": str(item.get("@ref") or ""),
-            }
-        )
+    for section in ("antibiotic resistance", "antibiotic sensitivity"):
+        for item in _norm_list(phys.get(section)):
+            for activity, field, positive in (
+                ("resistance", "is resistant", "resistant"),
+                ("sensitivity", "is sensitive", "sensitive"),
+            ):
+                if field not in item:
+                    continue
+                value = str(item[field] or "").strip().lower()
+                concentration = "resistance" if activity == "resistance" else "sensitivity"
+                rows.append({
+                    "BacID": bacid, "species": species, "strain": strain_name,
+                    "activity": activity, "metabolite": str(item.get("metabolite") or "").strip(),
+                    "chebi_id": _chebi(item),
+                    "result": positive if value in {"yes", "+", "positive"} else value or "unknown",
+                    "detail": str(item.get(f"{concentration} conc.") or item.get(f"{concentration} conc") or ""),
+                    "source_ref": str(item.get("@ref") or ""),
+                })
 
     return [r for r in rows if r["metabolite"]]
 

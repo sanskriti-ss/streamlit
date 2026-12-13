@@ -10,6 +10,7 @@ from typing import Dict, Iterable, List, Optional, Set
 
 import pandas as pd
 
+from genome_investigation.io_utils import rows_for_bacid
 from genome_investigation.genome_paths import find_gff3, find_protein_fasta
 
 HIT_COLUMNS = [
@@ -166,9 +167,7 @@ def run_targeted_search(
     bacid = str(job.get("BacID", ""))
     acc = str(job.get("genome_accession", ""))
 
-    sub = phenotype_df[phenotype_df["BacID"].astype(str) == bacid]
-    if sub.empty and sp:
-        sub = phenotype_df[phenotype_df["species"].astype(str) == sp]
+    sub = rows_for_bacid(phenotype_df, bacid)
 
     faa = find_protein_fasta(gdir)
     gff = find_gff3(gdir)

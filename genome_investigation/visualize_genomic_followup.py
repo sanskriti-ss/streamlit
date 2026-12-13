@@ -285,24 +285,20 @@ def fig_confidence_heatmap(conf: pd.DataFrame, activity: str, out: Path) -> None
     """
     if conf.empty:
         return
-    d = conf[conf["activity"] == activity]
+    d = conf.loc[conf["activity"].eq(activity)].copy()
     if d.empty:
         return
 
-    wide = d.pivot_table(
-        index="metabolite", columns="species", values="confidence", aggfunc="max"
-    ).fillna(0.0)
-    if wide.empty:
+    d["target"] = d["species"] + " | " + d["BacID"].astype(str) + " | " + d["genome_accession"].fillna("no verified assembly").astype(str)
+    method = d["assay_method"].fillna("")
+    d["label"] = d["metabolite"] + method.map(lambda value: f" [{value}]" if value else "")
+    valid = d.dropna(subset=["confidence"])
+    if valid.empty:
         return
-    # order metabolites by total evidence so the strongest rows are on top
+    wide = valid.pivot(index="label", columns="target", values="confidence")
     wide = wide.loc[wide.sum(axis=1).sort_values(ascending=False).index]
-
-    obs = d[d["observed"]]
-    obs_wide = (
-        obs.pivot_table(index="metabolite", columns="species", values="confidence", aggfunc="max")
-        if not obs.empty
-        else pd.DataFrame()
-    )
+    obs = valid[valid["observed"]]
+    obs_wide = obs.pivot(index="label", columns="target", values="confidence")
 
     n_rows, n_cols = wide.shape
     fig_h = max(4.0, 0.35 * n_rows + 1.5)

@@ -20,9 +20,13 @@ from typing import Dict, List, Optional
 import pandas as pd
 
 from genome_investigation.genome_paths import find_protein_fasta
-from genome_investigation.io_utils import species_slug
+from bacdive_release.observations import outcome
+from genome_investigation.io_utils import normalize_bacid, rows_for_assembly, rows_for_bacid, species_slug, verified_assembly
 
-CONF_COLUMNS = ["species", "activity", "metabolite", "confidence", "evidence", "observed"]
+CONF_COLUMNS = [
+    "BacID", "species", "genome_accession", "activity", "metabolite", "assay_method",
+    "call_status", "confidence", "evidence", "observed",
+]
 
 PRODUCTION_PUTATIVE_CAP = 0.65
 UTILIZATION_CAP = 0.9
@@ -164,27 +168,27 @@ def utilization_confidence(faa: Optional[Path]) -> Dict[str, float]:
     return out
 
 
-def _observed_calls(pheno_species: pd.DataFrame) -> Dict[tuple, float]:
-    """Map (activity, metabolite) -> 1.0/0.0 from BacDive observed results."""
-    observed: Dict[tuple, float] = {}
-    for _, p in pheno_species.iterrows():
-        act = str(p["activity"])
-        met = str(p["metabolite"]).strip()
-        res = str(p["result"])
-        if not met:
+def _observed_calls(phenotypes: pd.DataFrame):
+    """Aggregate observed outcomes at the assay level, independent of row order."""
+    statuses = {}
+    for _, row in phenotypes.iterrows():
+        activity = str(row["activity"])
+        if activity not in {"utilization", "production", "resistance", "sensitivity"} or pd.isna(row["metabolite"]):
             continue
-        if act == "utilization":
-            observed[(act, met)] = 1.0 if res in ("+", "positive", "yes") else 0.0
-        elif act == "production":
-            observed[(act, met)] = 1.0 if res in ("yes", "+", "positive") else 0.0
-        elif act == "resistance":
-            observed[(act, met)] = 1.0 if res == "resistant" else 0.0
-        elif act == "sensitivity":
-            # sensitive => observed non-resistant
-            key = ("resistance", met)
-            val = 0.0 if res == "sensitive" else observed.get(key, 0.0)
-            observed[key] = val
-    return observed
+        metabolite = str(row["metabolite"]).strip()
+        if not metabolite:
+            continue
+        method = row.get("detail") if activity == "utilization" else ""
+        method = " ".join(str(method).lower().split()) if pd.notna(method) else ""
+        result = str(row["result"]).strip().lower()
+        call = "positive" if result in {"resistant", "sensitive"} else outcome(result)
+        statuses.setdefault((activity, metabolite, method), set()).add(call)
+
+    resolved = {}
+    for key, calls in statuses.items():
+        determinate = calls & {"positive", "negative"}
+        resolved[key] = "conflicting" if len(determinate) == 2 else next(iter(determinate), "ambiguous")
+    return resolved
 
 
 def build_confidence_table(
@@ -195,55 +199,40 @@ def build_confidence_table(
     genome_root: Path,
     antismash_summary: pd.DataFrame,
 ) -> pd.DataFrame:
-    """One row per (species, activity, metabolite) with confidence in [0, 1]."""
-    rows: List[dict] = []
+    """Join BacDive observations by strain and genome evidence by verified assembly."""
+    rows = []
+    for _, row in focal.iterrows():
+        bacid = normalize_bacid(row.get("BacID"))
+        if not bacid:
+            continue
+        species = str(row["species"])
+        accession = verified_assembly(row)
+        record = {"BacID": bacid, "species": species, "genome_accession": accession}
+        observed = _observed_calls(rows_for_bacid(pheno, bacid))
+        observed_labels = {(activity, metabolite.casefold()) for activity, metabolite, _ in observed}
+        for (activity, metabolite, method), call in sorted(observed.items()):
+            rows.append({
+                **record, "activity": activity, "metabolite": metabolite, "assay_method": method,
+                "call_status": call, "confidence": {"positive": 1.0, "negative": 0.0}.get(call),
+                "evidence": "BacDive (observed)", "observed": True,
+            })
+        if not accession:
+            continue
 
-    for _, r in focal.iterrows():
-        sp = str(r["species"])
-        acc = str(r.get("genome_accession", "") or "")
-        gdir = genome_root / species_slug(sp) / acc
-
-        bgc_types = ""
-        if not antismash_summary.empty and "species" in antismash_summary.columns:
-            match = antismash_summary[antismash_summary["species"].astype(str) == sp]
-            if not match.empty:
-                bgc_types = str(match.iloc[0].get("bgc_types", "") or "")
-
-        preds = {
-            "resistance": resistance_confidence(_amr_tsv_path(amr_root, sp, acc)),
+        matches = rows_for_assembly(antismash_summary, row)
+        bgc_types = ";".join(matches.get("bgc_types", pd.Series(dtype=str)).dropna().astype(str).unique())
+        predictions = {
+            "resistance": resistance_confidence(_amr_tsv_path(amr_root, species, accession)),
             "production": production_confidence(bgc_types),
-            "utilization": utilization_confidence(find_protein_fasta(gdir)),
+            "utilization": utilization_confidence(find_protein_fasta(genome_root / species_slug(species) / accession)),
         }
-
-        pheno_sp = pheno[pheno["species"].astype(str) == sp] if not pheno.empty else pd.DataFrame()
-        observed = _observed_calls(pheno_sp) if not pheno_sp.empty else {}
-
-        for activity, pred_map in preds.items():
-            mets = set(pred_map) | {m for (a, m) in observed if a == activity}
-            for met in sorted(mets):
-                if (activity, met) in observed:
-                    rows.append(
-                        {
-                            "species": sp,
-                            "activity": activity,
-                            "metabolite": met,
-                            "confidence": observed[(activity, met)],
-                            "evidence": "BacDive (observed)",
-                            "observed": True,
-                        }
-                    )
-                else:
-                    rows.append(
-                        {
-                            "species": sp,
-                            "activity": activity,
-                            "metabolite": met,
-                            "confidence": pred_map[met],
-                            "evidence": f"genomic ({activity})",
-                            "observed": False,
-                        }
-                    )
-
-    if not rows:
-        return pd.DataFrame(columns=CONF_COLUMNS)
-    return pd.DataFrame(rows, columns=CONF_COLUMNS)
+        for activity, values in predictions.items():
+            for metabolite, score in sorted(values.items()):
+                if (activity, metabolite.casefold()) in observed_labels:
+                    continue
+                rows.append({
+                    **record, "activity": activity, "metabolite": metabolite, "assay_method": "",
+                    "call_status": "predicted", "confidence": score,
+                    "evidence": f"genomic ({activity})", "observed": False,
+                })
+    return pd.DataFrame(rows, columns=CONF_COLUMNS).drop_duplicates()
