@@ -1,4 +1,5 @@
 import streamlit as st
+from utils.data_release import release_filename
 import pandas as pd
 import numpy as np
 import re
@@ -15,25 +16,6 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
 from utils.tooltip_title import display_title_with_tooltip
 
-##### loading in our data files
-##### need to replace if we get new files.
-df_pos_res_isolate = pd.read_csv("data_files/step4_positively_tested_by_genera_res_isolate.csv")
-df_pos_res_strain = pd.read_csv("data_files/step4_positively_tested_by_genera_res_strain.csv")
-df_pos_sen_isolate = pd.read_csv("data_files/step4_positively_tested_by_genera_sen_isolate.csv")
-df_pos_sen_strain = pd.read_csv("data_files/step4_positively_tested_by_genera_sen_strain.csv")
-
-@st.cache_data
-
-def load_category_data(strain_suffix: str) -> dict[str, pd.DataFrame]:
-    """Load the four genus×metabolite tables  for the given  suffix."""
-    base = "data_files/step4_positively_tested_by_genera_"
-    return {
-        "Pos Resistance": pd.read_csv(f"{base}res_{strain_suffix}.csv"),
-        "Pos Sensitive": pd.read_csv(f"{base}sen_{strain_suffix}.csv"),
-        "Pos Utilization": pd.read_csv(f"{base}util_{strain_suffix}.csv"),
-        "Pos Production": pd.read_csv(f"{base}prod_{strain_suffix}.csv"),
-    }
-
 def display(data_frames):
     display_title_with_tooltip(
         "Comparison of Genera",
@@ -42,9 +24,15 @@ def display(data_frames):
     )
 
     # 1) Choose strain
-    strain_option = st.radio("Strain Option", ["Isolates","Strains"])
-    suffix = "isolate" if strain_option=="Isolates" else "strain"
-    dfs = load_category_data(suffix)
+    strain_option = st.radio("Type-strain status", ["Non-type strain", "Type strain", "Unknown"])
+    suffix = {"Non-type strain": "isolate", "Type strain": "strain", "Unknown": "unknown"}[strain_option]
+    dfs = {
+        label: data_frames[f"step4_positively_tested_by_genera_{category}_{suffix}.csv"]
+        for label, category in {
+            "Pos Resistance": "res", "Pos Sensitive": "sen",
+            "Pos Utilization": "util", "Pos Production": "prod",
+        }.items()
+    }
 
     # 2) Genus selector
     all_genera = sorted(dfs["Pos Resistance"]["genus"].unique())
@@ -131,7 +119,7 @@ def display(data_frames):
     st.download_button(
         "Download Shared & Synergy Summary",
         csv,
-        file_name="shared_synergy_summary.csv",
+        file_name=release_filename("shared_synergy_summary.csv"),
         mime="text/csv",
     )
 

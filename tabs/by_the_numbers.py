@@ -1,4 +1,5 @@
 import streamlit as st
+from utils.data_release import load_manifest
 import os
 import pandas as pd
 import numpy as np
@@ -24,7 +25,7 @@ def summary_bargraphs(data_frames):
     
     # Widget commands (outside cached functions)
     test_type = st.radio("Choose Test Type:", ["Negatively Tested", "Positively Tested"], index=1)
-    strain_option = st.radio("Include Strains?", ["Isolate", "Strain"], index=0)
+    strain_option = st.radio("Type-strain status", ["Non-type strain", "Type strain", "Unknown"], index=0)
     sort_category = st.selectbox(
         "Select category to sort top 15 by:",
         ["Production", "Utilization", "Resistance", "Sensitivity"],
@@ -57,7 +58,7 @@ def summary_bargraphs(data_frames):
 def _compute_combined_df(data_frames, test_type, strain_option):
     # Process widget input values
     test_type_short = "negatively" if test_type == "Negatively Tested" else "positively"
-    strain_short = "isolate" if strain_option == "Isolate" else "strain"
+    strain_short = {"Non-type strain": "isolate", "Type strain": "strain", "Unknown": "unknown"}[strain_option]
     
     # Mapping for the four categories
     category_mapping = {
@@ -138,31 +139,16 @@ def display(data_frames):
         description_text="Summary statistics:"
     )
     
-    # Choose a file that represents 'Isolate' and 'Strain'.
-    file_isolate = next((fname for fname in data_frames if "isolate" in fname), None)
-    file_strain = next((fname for fname in data_frames if "strain" in fname and "isolate" not in fname), None)
-    
-    if not file_isolate:
-        st.error("No file with 'isolate' found in the data.")
-        return
-    
-    df_isolate = data_frames[file_isolate]
-    metabolite_columns = df_isolate.columns.difference(['genus', 'species_count'])
-    num_metabolites = len(metabolite_columns)
-    num_genera = df_isolate["genus"].nunique()
-    total_species_isolate = df_isolate["species_count"].sum()
-    
-    if file_strain:
-        df_strain = data_frames[file_strain]
-        total_species_strain = df_strain["species_count"].sum()
-    else:
-        total_species_strain = "Not Available"
-    
-    st.write(f"**Number of Metabolites:** {num_metabolites}")
-    st.write(f"**Number of Genera:** {num_genera}")
-    st.write(f"**Total Number of (Isolate) Species:** {total_species_isolate}")
-    st.write(f"**Total Number (Strain) Species:** {total_species_strain}")
-    
+    totals = load_manifest().get("counts", {})
+    if totals:
+        st.write(f"**BacDive strain records:** {totals['records']:,}")
+        st.write(f"**Distinct species labels:** {totals['distinct_species_labels']:,}")
+        st.write(f"**Distinct genus labels:** {totals['distinct_genus_labels']:,}")
+        st.write(f"**Distinct metabolite labels:** {totals['distinct_metabolite_labels']:,}")
+        groups = pd.DataFrame.from_dict(totals["type_strain_groups"], orient="index")
+        groups = groups.rename(index={"yes": "Type strain", "no": "Non-type strain", "unknown": "Unknown"})
+        st.dataframe(groups.rename(columns={"records": "Strain records", "species_labels": "Distinct species labels"}))
+
     # Draw the grouped bar chart below the summaries.
     summary_bargraphs(data_frames)
 
@@ -175,10 +161,7 @@ def display(data_frames):
         "Homogeneous Metabolite Summary by Genus",
         sample_image_filename="bythenumbers_metsummary.png",
         description_text=(
-            "For a selected metabolite category, this section lists genera where, for at least one metabolite, "
-            "all species (with a minimum of 5 species) tested uniformly positive or uniformly negative. "
-            "It also shows which metabolite(s) met that criteria. If a genus appears with both positive and negative "
-            "results (i.e. mixed), it is omitted."
+            "Each row shows a genus and metabolite with at least five determinate strain records, all with the same call."
         )
     )
     
@@ -190,7 +173,7 @@ def display(data_frames):
     )
     homo_strain = st.selectbox(
         "Select Strain Option:",
-        ["Isolate", "Strain"],
+        ["Non-type strain", "Type strain", "Unknown"],
         index=0
     )
     
@@ -204,81 +187,17 @@ def display(data_frames):
 
 @st.cache_data
 def _compute_homogeneous_summary(data_frames, homo_category, homo_strain):
-    """
-    For the selected metabolite category and strain option, this function examines both the 
-    positively_tested and negatively_tested CSV files. For each genus (with species_count >= 5),
-    it checks each metabolite column (excluding 'genus' and 'species_count') and records the metabolite(s)
-    for which the test is homogeneous (i.e. in the positive file, the value equals species_count; in the
-    negative file, the value equals species_count). If a genus qualifies in both positive and negative, it is omitted.
-    
-    Returns a DataFrame indexed by genus with the following columns:
-        - Result: "Positive" or "Negative"
-        - Metabolites: a comma-separated list of metabolite names for which the homogeneous result is observed.
-        - Species Count: the species_count for that genus.
-    """
-    cat_mapping = {"Production": "prod", "Utilization": "util", "Resistance": "res", "Sensitivity": "sen"}
-    if homo_category not in cat_mapping:
-        raise ValueError("Invalid metabolite category selection.")
-    cat_short = cat_mapping[homo_category]
-    strain_short = "isolate" if homo_strain == "Isolate" else "strain"
-    
-    # Construct file keys.
-    file_key_pos = f"step4_positively_tested_by_genera_{cat_short}_{strain_short}.csv"
-    file_key_neg = f"step4_negatively_tested_by_genera_{cat_short}_{strain_short}.csv"
-    
-    pos_df = data_frames.get(file_key_pos, None)
-    neg_df = data_frames.get(file_key_neg, None)
-    
-    pos_summary = {}
-    neg_summary = {}
-    
-    # Process positive file.
-    if pos_df is not None:
-        # Assume columns: 'genus', 'species_count', plus one column per metabolite.
-        for idx, row in pos_df.iterrows():
-            genus = row["genus"]
-            species_count = row["species_count"]
-            if species_count < 5:
-                continue
-            # For each metabolite column, check if value equals species_count.
-            homogeneous_metabolites = []
-            for col in pos_df.columns.difference(["genus", "species_count"]):
-                if row[col] == species_count:
-                    homogeneous_metabolites.append(col)
-            if homogeneous_metabolites:
-                pos_summary[genus] = {
-                    "Result": "Positive",
-                    "Metabolites": ", ".join(homogeneous_metabolites),
-                    "Species Count": species_count
-                }
-    
-    # Process negative file.
-    if neg_df is not None:
-        for idx, row in neg_df.iterrows():
-            genus = row["genus"]
-            species_count = row["species_count"]
-            if species_count < 5:
-                continue
-            homogeneous_metabolites = []
-            for col in neg_df.columns.difference(["genus", "species_count"]):
-                if row[col] == species_count:
-                    homogeneous_metabolites.append(col)
-            if homogeneous_metabolites:
-                neg_summary[genus] = {
-                    "Result": "Negative",
-                    "Metabolites": ", ".join(homogeneous_metabolites),
-                    "Species Count": species_count
-                }
-    
-    # Remove genera that appear in both summaries (mixed results).
-    mixed = set(pos_summary.keys()) & set(neg_summary.keys())
-    for genus in mixed:
-        del pos_summary[genus]
-        del neg_summary[genus]
-    
-    # Combine the remaining dictionaries.
-    final_summary = {**pos_summary, **neg_summary}
-    summary_df = pd.DataFrame.from_dict(final_summary, orient='index')
-    if not summary_df.empty:
-        summary_df = summary_df.sort_values(by="Species Count", ascending=False)
-    return summary_df
+    category = {"Production": "prod", "Utilization": "util", "Resistance": "res", "Sensitivity": "sen"}[homo_category]
+    status = {"Non-type strain": "isolate", "Type strain": "strain", "Unknown": "unknown"}[homo_strain]
+    positive = data_frames[f"step4_positively_tested_by_genera_{category}_{status}.csv"].set_index("genus")
+    negative = data_frames[f"step4_negatively_tested_by_genera_{category}_{status}.csv"].set_index("genus")
+    positive = positive.drop(columns="species_count")
+    negative = negative.drop(columns="species_count")
+    rows = []
+    for outcome, counts, opposite in [
+        ("Positive", positive, negative), ("Negative", negative, positive),
+    ]:
+        matches = counts.where(counts.ge(5) & opposite.eq(0)).stack()
+        for (genus, metabolite), tested in matches.items():
+            rows.append({"Genus": genus, "Metabolite": metabolite, "Result": outcome, "Determinate strain records": int(tested)})
+    return pd.DataFrame(rows)

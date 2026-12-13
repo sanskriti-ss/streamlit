@@ -1,0 +1,255 @@
+{
+  "artifacts": {
+    "bacdive-observations.csv.gz": {
+      "bytes": 15421338,
+      "sha256": "b9dce5153ca887e32f62cf4911fe349088cffe7d4f0b8d65b586a5df074c6fe4"
+    },
+    "bacdive-records.csv.gz": {
+      "bytes": 250463,
+      "sha256": "275ee60ef19cafab7ef1068f5845aa2b39cb5676577aed037662a71daf106ad1"
+    },
+    "data_files/step3_overall_unique_mets.txt": {
+      "bytes": 21209,
+      "sha256": "de03efbfc3256acf2f8f25aef2f35bb0e39ee02e41a447a534ccbab7f17982f9"
+    },
+    "data_files/step4_negatively_tested_by_genera_prod_isolate.csv": {
+      "bytes": 628056,
+      "sha256": "030bdc5e5cd9bb7ee758c5faf1ac7f257e022276d9ea36cc2c755539df853d1f"
+    },
+    "data_files/step4_negatively_tested_by_genera_prod_strain.csv": {
+      "bytes": 2521484,
+      "sha256": "356a0cf26ae1690b378fe1ab34a59c310d75acc9f03dd55e19975ecdd1925dd6"
+    },
+    "data_files/step4_negatively_tested_by_genera_prod_unknown.csv": {
+      "bytes": 6557,
+      "sha256": "581611e964e27b23edbfcb34b3249248872c6e234044d0cae216eb0f2b6ebeee"
+    },
+    "data_files/step4_negatively_tested_by_genera_res_isolate.csv": {
+      "bytes": 216312,
+      "sha256": "0abbd45b1e1ec8593c1fb2fba0186fecab881d036b6591623318fbf2037de470"
+    },
+    "data_files/step4_negatively_tested_by_genera_res_strain.csv": {
+      "bytes": 869296,
+      "sha256": "abc4ce7823e626c93eb886cc58df01c2ccc3b67e41b9294d480148dea24e1fb4"
+    },
+    "data_files/step4_negatively_tested_by_genera_res_unknown.csv": {
+      "bytes": 2276,
+      "sha256": "179bbb7c388eca69370e424523c4a4f3b5d0959d618a5d512baaefc0f9f14aaf"
+    },
+    "data_files/step4_negatively_tested_by_genera_sen_isolate.csv": {
+      "bytes": 224833,
+      "sha256": "e150d18e2529bcac344ca892904dfe4bdcbc5fbff227c7de8b8054b22e4bb212"
+    },
+    "data_files/step4_negatively_tested_by_genera_sen_strain.csv": {
+      "bytes": 903651,
+      "sha256": "675335794640fcf48fa9a11c988aa85f081395f40eae8e2fc65e1a25362face7"
+    },
+    "data_files/step4_negatively_tested_by_genera_sen_unknown.csv": {
+      "bytes": 2301,
+      "sha256": "6d958f28a4d4c81a357ebd4b2e3e1e11ad6e2c272881913ffd2f67e1fd77302e"
+    },
+    "data_files/step4_negatively_tested_by_genera_util_isolate.csv": {
+      "bytes": 1182776,
+      "sha256": "d6c86147545db535431273c9475e556c19bc6548fd3ec5586f5fa216bbed5682"
+    },
+    "data_files/step4_negatively_tested_by_genera_util_strain.csv": {
+      "bytes": 4728810,
+      "sha256": "7cbcfc372a2f1cfb0e67dfcf6c06d858338b590e3d2f91f7261a4809335ee2cf"
+    },
+    "data_files/step4_negatively_tested_by_genera_util_unknown.csv": {
+      "bytes": 14135,
+      "sha256": "7480fd8f4ef5afdda57ca240da3020b0d76d73179e6d7aeb36c1ab67cd5adfe3"
+    },
+    "data_files/step4_positively_tested_by_genera_prod_isolate.csv": {
+      "bytes": 627878,
+      "sha256": "875172579810691653fd9d7cb43f2d68442d580a865a676fbf9fd8c6e70c790b"
+    },
+    "data_files/step4_positively_tested_by_genera_prod_strain.csv": {
+      "bytes": 2521334,
+      "sha256": "8eb8ef79ab27ee60edfe61944ced6add3ea072ba9a1705305732449e99f465d4"
+    },
+    "data_files/step4_positively_tested_by_genera_prod_unknown.csv": {
+      "bytes": 6557,
+      "sha256": "581611e964e27b23edbfcb34b3249248872c6e234044d0cae216eb0f2b6ebeee"
+    },
+    "data_files/step4_positively_tested_by_genera_res_isolate.csv": {
+      "bytes": 216348,
+      "sha256": "d0170c9c8afe665b4bd6d52ef3c6ce1fb4558c307b405f7113e2ff7a6a3f5f8e"
+    },
+    "data_files/step4_positively_tested_by_genera_res_strain.csv": {
+      "bytes": 869299,
+      "sha256": "341fb31b0b1e2cb688287b5d3708083e944a3ee91aab82e3fa1688af0537d53d"
+    },
+    "data_files/step4_positively_tested_by_genera_res_unknown.csv": {
+      "bytes": 2276,
+      "sha256": "179bbb7c388eca69370e424523c4a4f3b5d0959d618a5d512baaefc0f9f14aaf"
+    },
+    "data_files/step4_positively_tested_by_genera_sen_isolate.csv": {
+      "bytes": 224842,
+      "sha256": "58fe689210fdb8f108c705669c7850ef16b1cc374b4004e4656d31e23d4bd2ed"
+    },
+    "data_files/step4_positively_tested_by_genera_sen_strain.csv": {
+      "bytes": 903680,
+      "sha256": "c6878e4c015751aa20f03ef90279e2aff49b945bb6b47ebab8a1f67b629481da"
+    },
+    "data_files/step4_positively_tested_by_genera_sen_unknown.csv": {
+      "bytes": 2301,
+      "sha256": "6d958f28a4d4c81a357ebd4b2e3e1e11ad6e2c272881913ffd2f67e1fd77302e"
+    },
+    "data_files/step4_positively_tested_by_genera_util_isolate.csv": {
+      "bytes": 1180216,
+      "sha256": "fec583c3e02ef9a12006235c28f12ea5048d95a70bf1c01f333e6499fd2d37b4"
+    },
+    "data_files/step4_positively_tested_by_genera_util_strain.csv": {
+      "bytes": 4727496,
+      "sha256": "3cd65f87ac2a59e0e9de62cf888d1b432e31f1644ee3718c9af6b5bacdb8729e"
+    },
+    "data_files/step4_positively_tested_by_genera_util_unknown.csv": {
+      "bytes": 14135,
+      "sha256": "7480fd8f4ef5afdda57ca240da3020b0d76d73179e6d7aeb36c1ab67cd5adfe3"
+    },
+    "fungi_data/experimental/fungi_phenotypes_long.csv": {
+      "bytes": 1291,
+      "sha256": "45cc53a2b1b21d4492c061fbb0a6c2e30018f12aa2b95c37b40c9bbdc0743462"
+    },
+    "fungi_data/metabolite_aliases.csv": {
+      "bytes": 584,
+      "sha256": "680d7a856cee506ef1a3a183b3e30f11462865c9e426f470d3b7421fd3187ff4"
+    },
+    "fungi_data/metabolite_bridges.csv": {
+      "bytes": 464,
+      "sha256": "1762f82d6d7d6bbbfe68a53a6874217e277ba613752bbeacb9828875830970b0"
+    },
+    "fungi_data/predicted/fungi_phenotype_confidence.csv": {
+      "bytes": 29410,
+      "sha256": "d05d1126d9433424a2728c40e693e881316c4bfbfa1197bb7f51876359f9eda1"
+    },
+    "fungi_data/predicted/fungi_utilization_confidence.csv": {
+      "bytes": 68878,
+      "sha256": "d0d3be5595763dd6f7e6fd50dd181a1d85338d573c056824bf434b91618a05d8"
+    },
+    "fungi_data/raw/fung_growth/sample_export.csv": {
+      "bytes": 480,
+      "sha256": "4df63663755b69539039de5e74d4951df0c0b06590533d2d1f15241158d20966"
+    },
+    "species_data/step3_met_prod_exploded.csv.zip": {
+      "bytes": 626031,
+      "sha256": "f8918164898160614a7e0edfbc3db55aab7ddb9f07a5eb3bbe3b066b38e73588"
+    },
+    "species_data/step3_met_res_exploded.csv.zip": {
+      "bytes": 463768,
+      "sha256": "a35a30f17807ef5e91adfc88d9b8a66e65683102798afe4cff3b10113d461985"
+    },
+    "species_data/step3_met_sen_exploded.csv.zip": {
+      "bytes": 471299,
+      "sha256": "8ea4bd012a10a286df094d4aab5d2218a99025d8663f161a44e9372ababb43e3"
+    },
+    "species_data/step3_met_util_exploded.csv.zip": {
+      "bytes": 1653121,
+      "sha256": "64becdac2bee901317b3f78bce6fec87b81b72e1feca7ad46e65476190c15b86"
+    }
+  },
+  "citation": "Schober et al., BacDive in 2025, https://doi.org/10.1093/nar/gkae959",
+  "counts": {
+    "activities": {
+      "production": {
+        "ambiguous_only": 3,
+        "conflicting": 288,
+        "metabolite_labels": 505,
+        "negative": 27040,
+        "positive": 8675,
+        "tested_record_label_pairs": 36006
+      },
+      "resistance": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "metabolite_labels": 169,
+        "negative": 1312,
+        "positive": 8858,
+        "tested_record_label_pairs": 10170
+      },
+      "sensitivity": {
+        "ambiguous_only": 0,
+        "conflicting": 5,
+        "metabolite_labels": 176,
+        "negative": 2150,
+        "positive": 11577,
+        "tested_record_label_pairs": 13732
+      },
+      "utilization": {
+        "ambiguous_only": 3535,
+        "conflicting": 18539,
+        "metabolite_labels": 953,
+        "negative": 520757,
+        "positive": 247243,
+        "tested_record_label_pairs": 790074
+      }
+    },
+    "distinct_genus_labels": 2517,
+    "distinct_metabolite_labels": 1492,
+    "distinct_species_labels": 12318,
+    "records": 31849,
+    "type_strain_groups": {
+      "no": {
+        "records": 20322,
+        "species_labels": 2400
+      },
+      "yes": {
+        "records": 11527,
+        "species_labels": 11485
+      }
+    }
+  },
+  "coverage": {
+    "observation_counts": {
+      "antibiotic/ambiguous": 11,
+      "intermediate/positive": 33,
+      "missing_metabolite/all": 0,
+      "production/ambiguous": 3,
+      "production/negative": 29419,
+      "production/positive": 9668,
+      "resistance/negative": 1312,
+      "resistance/positive": 9303,
+      "sensitivity/negative": 2155,
+      "sensitivity/positive": 11642,
+      "utilization/ambiguous": 4508,
+      "utilization/negative": 583894,
+      "utilization/positive": 293556
+    },
+    "orphan_observations": 0,
+    "requested_ids": 31849,
+    "returned_ids": 31849,
+    "selection_rows": 31849
+  },
+  "fungal_experimental": {
+    "kind": "test fixture",
+    "rows": 7
+  },
+  "fungal_inputs": {
+    "metabolite_aliases.csv": "local alias rules",
+    "metabolite_bridges.csv": "local inference rules",
+    "predicted/fungi_phenotype_confidence.csv": "imported antiSMASH prediction snapshot",
+    "predicted/fungi_utilization_confidence.csv": "imported protein annotation prediction snapshot",
+    "raw/fung_growth/sample_export.csv": "test fixture"
+  },
+  "license": "CC BY 4.0 for BacDive-derived data",
+  "release": "bacdive-2025-08-22-rebuild.1",
+  "schema_version": 1,
+  "snapshot": "2025-08-22",
+  "source_inputs": {
+    "advanced_search_selection": {
+      "name": "step0output.csv",
+      "notes": "Archived BacDive advanced-search selection with metabolite utilization, production or antibiotic data. The archived selected IDs are authoritative; exact checkbox state and upstream release identifier were not recorded.",
+      "sha256": "e2b8e9f6acf38727fca965b48f13850e2896e685f75899a4030cb12a935ddec3"
+    },
+    "raw_phenotype_export": {
+      "name": "step1_unprocessed_output_total_sep.csv",
+      "sha256": "055fdfebc6473626d556ba2e5250eaf1b6aa1a1e6888ab96c35b386ca9e285a8"
+    }
+  },
+  "tools": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "python": "3.13.7"
+  }
+}

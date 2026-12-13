@@ -121,15 +121,11 @@ def calculate_species_stats(df: pd.DataFrame, activity_type: str = "utilization"
         return None
     
 
-    # Process data - remember don't convert -1 to 0 for resistance/sensitivity data
-    df_processed = df.copy()
-    
-    # Only clip values for production/utilization data
-    if not ('res' in activity_type.lower() or 'resistance' in activity_type.lower() or 
-            'sen' in activity_type.lower() or 'sensitivity' in activity_type.lower()):
-        for col in metabolite_cols:
-            df_processed[col] = df_processed[col].replace(-1, 0).clip(0, 1)
-    # For resistance/sensitivity data, keep -1 values as they represent negative test results
+    df_processed = df
+    assays = df[metabolite_cols].apply(pd.to_numeric, errors="coerce")
+    positive_counts = assays.eq(1).sum(axis=1).to_numpy()
+    determinate_counts = assays.isin([1, -1]).sum(axis=1).to_numpy()
+    tested_counts = assays.isin([1, -1, -2, -3]).sum(axis=1).to_numpy()
 
     # Calculate statistics
     stats_list = []
@@ -152,23 +148,11 @@ def calculate_species_stats(df: pd.DataFrame, activity_type: str = "utilization"
         rate_col = 'utilization_rate'
         activity_name = 'utilized'
 
-    for _, row in df_processed.iterrows():
-        # Count positives and tested based on activity type
-        if 'res' in activity_type.lower() or 'resistance' in activity_type.lower():
-            # 1 = resistant; tested = {1, -1}
-            metabolites_with_activity = sum(1 for col in metabolite_cols if pd.notna(row[col]) and row[col] == 1)
-            metabolites_tested = sum(1 for col in metabolite_cols if pd.notna(row[col]) and row[col] in (1, -1))
-        elif 'sen' in activity_type.lower() or 'sensitivity' in activity_type.lower():
-            # 1 = sensitive; tested = {1, -1}
-            metabolites_with_activity = sum(1 for col in metabolite_cols if pd.notna(row[col]) and row[col] == 1)
-            metabolites_tested = sum(1 for col in metabolite_cols if pd.notna(row[col]) and row[col] in (1, -1))
-        else:
-            # production/utilization: 1 = positive; tested = any non-NaN (counts 0 and 1)
-            metabolites_with_activity = sum(1 for col in metabolite_cols if pd.notna(row[col]) and row[col] == 1)
-            metabolites_tested = sum(1 for col in metabolite_cols if pd.notna(row[col]))
-
-        # Rate uses metabolites_tested (prevents 100% when zeros exist)
-        activity_rate = (metabolites_with_activity / metabolites_tested * 100) if metabolites_tested > 0 else 0
+    for position, (_, row) in enumerate(df_processed.iterrows()):
+        metabolites_with_activity = positive_counts[position]
+        metabolites_tested = tested_counts[position]
+        determinate = determinate_counts[position]
+        activity_rate = 100 * metabolites_with_activity / determinate if determinate else float("nan")
 
         # Strain/type_strain mapping (unchanged, but normalized)
         strain_info = 'unknown'
@@ -177,7 +161,7 @@ def calculate_species_stats(df: pd.DataFrame, activity_type: str = "utilization"
             if ts == 'yes':
                 strain_info = 'Type Strain'
             elif ts == 'no':
-                strain_info = 'Strain'
+                strain_info = 'Non-type strain'
             else:
                 strain_info = str(row['type_strain'])
         elif 'is_strain' in df_processed.columns and pd.notna(row.get('is_strain')):
@@ -192,6 +176,7 @@ def calculate_species_stats(df: pd.DataFrame, activity_type: str = "utilization"
             'type_strain': strain_info,
             activity_col: metabolites_with_activity,
             'metabolites_tested': metabolites_tested,
+            'metabolites_determinate': determinate,
             rate_col: activity_rate,
             'activity_type': activity_type.capitalize()
         })

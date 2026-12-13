@@ -1,4 +1,5 @@
 import streamlit as st
+from utils.data_release import release_filename
 import os
 import pandas as pd
 import numpy as np
@@ -25,7 +26,7 @@ def display(data_frames):
     if "test_type" not in st.session_state:
         st.session_state.test_type = "Positively Tested"
     if "strain_option" not in st.session_state:
-        st.session_state.strain_option = "Isolate"
+        st.session_state.strain_option = "Non-type strain"
     if "selected_genera" not in st.session_state:
         st.session_state.selected_genera = []
 
@@ -35,13 +36,13 @@ def display(data_frames):
         key="test_type_radio"
     )
     st.session_state.strain_option = st.radio(
-        "Include Strains?", ["Isolate", "Strain"],
+        "Type-strain status", ["Non-type strain", "Type strain"],
         key="strain_option_radio"
     )
 
     ### Step 3: mapping selections to file names
     test_type_short = "negatively" if st.session_state.test_type == "Negatively Tested" else "positively"
-    strain_short = "isolate" if st.session_state.strain_option == "Isolate" else "strain"
+    strain_short = "isolate" if st.session_state.strain_option == "Non-type strain" else "strain"
     category_mapping = {
         "Production": "prod",
         "Utilization": "util",
@@ -81,7 +82,7 @@ def display(data_frames):
 
         ax.set_yscale("log")
         ax.set_xlabel("Category")
-        ax.set_ylabel("Number of Species (Log Scale)")
+        ax.set_ylabel("BacDive strain records (log scale)")
         ax.set_title("Parallel Coordinates Plot for Selected Genera")
         ax.grid(True, which="both", linestyle="--", linewidth=0.5)
         ax.legend(title="Genus", loc="upper right")
@@ -293,7 +294,7 @@ def display(data_frames):
                 st.download_button(
                     label="Download Sankey Diagram as PNG",
                     data=buffer,
-                    file_name=f"Comprehensive_Sankey_{selected_genus_sankey}_{selected_metabolite}.png",
+                    file_name=release_filename(f"Comprehensive_Sankey_{selected_genus_sankey}_{selected_metabolite}.png"),
                     mime="image/png"
                 )
             except Exception as e:
@@ -339,13 +340,13 @@ def _compute_sankey_data(data_frames, relevant_files, selected_genus_sankey, sel
     }
     
     # Track counts for each flow path
-    strain_counts = {"Strain": 0, "Isolate": 0}
+    strain_counts = {"Type strain": 0, "Non-type strain": 0}
     category_counts = {}
     test_counts = {}
     debug_info = []
     
     # Initialize category and test count dictionaries
-    for strain in ["Strain", "Isolate"]:
+    for strain in ["Type strain", "Non-type strain"]:
         for category in category_mapping.keys():
             category_key = f"{strain} → {category}"
             category_counts[category_key] = 0
@@ -356,7 +357,7 @@ def _compute_sankey_data(data_frames, relevant_files, selected_genus_sankey, sel
 
     # Process each file to collect data
     for strain_status in ["strain", "isolate"]:
-        strain_label = "Strain" if strain_status == "strain" else "Isolate"
+        strain_label = "Type strain" if strain_status == "strain" else "Non-type strain"
         
         for category_name, category_short in category_mapping.items():
             for test_status in ["positively", "negatively"]:
@@ -418,8 +419,8 @@ def _compute_sankey_data(data_frames, relevant_files, selected_genus_sankey, sel
         selected_genus_sankey,  # 0
         
         # Level 1: Strain Status
-        "Strain",          # 1
-        "Isolate",           # 2
+        "Type strain",          # 1
+        "Non-type strain",           # 2
         
         # Level 2: Categories (Strain)
         "YS Production",       # 3
@@ -446,8 +447,8 @@ def _compute_sankey_data(data_frames, relevant_files, selected_genus_sankey, sel
     sources.extend([0, 0])
     targets.extend([1, 2])
     values.extend([
-        strain_counts["Strain"],
-        strain_counts["Isolate"]
+        strain_counts["Type strain"],
+        strain_counts["Non-type strain"]
     ])
     
     # Level 1 → Level 2: Strain Status to Categories
@@ -455,26 +456,26 @@ def _compute_sankey_data(data_frames, relevant_files, selected_genus_sankey, sel
     sources.extend([1, 1, 1, 1])
     targets.extend([3, 4, 5, 6])
     values.extend([
-        category_counts["Strain → Production"],
-        category_counts["Strain → Utilization"],
-        category_counts["Strain → Resistance"],
-        category_counts["Strain → Sensitivity"]
+        category_counts["Type strain → Production"],
+        category_counts["Type strain → Utilization"],
+        category_counts["Type strain → Resistance"],
+        category_counts["Type strain → Sensitivity"]
     ])
 
     # Isolate to categories
     sources.extend([2, 2, 2, 2])
     targets.extend([7, 8, 9, 10])
     values.extend([
-        category_counts["Isolate → Production"],
-        category_counts["Isolate → Utilization"],
-        category_counts["Isolate → Resistance"],
-        category_counts["Isolate → Sensitivity"]
+        category_counts["Non-type strain → Production"],
+        category_counts["Non-type strain → Utilization"],
+        category_counts["Non-type strain → Resistance"],
+        category_counts["Non-type strain → Sensitivity"]
     ])
     
     # Level 2 → Level 3: Categories to Test Results
     category_indices = [3, 4, 5, 6, 7, 8, 9, 10]
     category_names = ["Production", "Utilization", "Resistance", "Sensitivity"] * 2
-    strain_names = ["Strain"] * 4 + ["Isolate"] * 4
+    strain_names = ["Type strain"] * 4 + ["Non-type strain"] * 4
 
     for i, (category_idx, category_name, strain_name) in enumerate(zip(category_indices, category_names, strain_names)):
         # To Positive Test

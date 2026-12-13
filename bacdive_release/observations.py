@@ -59,16 +59,19 @@ def observations(physiology, references, record):
     for section_name, activities in FIELDS.items():
         for index, assay in enumerate(entries(physiology.get(section_name, []))):
             ref_id = str(assay.get("@ref", ""))
-            for activity, field in activities.items():
-                if field not in assay:
-                    continue
+            calls = [(activity, field) for activity, field in activities.items() if field in assay]
+            if "is intermediate" in assay:
+                calls.append(("intermediate", "is intermediate"))
+            if not calls:
+                calls = list(activities.items()) if len(activities) == 1 else [("antibiotic", "")]
+            for activity, field in calls:
                 yield {
                     **record,
                     "activity": activity,
                     "metabolite": str(assay.get("metabolite") or "").strip(),
                     "chebi_id": assay.get("Chebi-ID") or assay.get("ChEBI") or "",
-                    "outcome": outcome(assay[field]),
-                    "raw_outcome": assay[field],
+                    "outcome": outcome(assay.get(field)),
+                    "raw_outcome": assay.get(field),
                     "reference_id": ref_id,
                     "reference": json.dumps(reference_lookup.get(ref_id), sort_keys=True),
                     "section": section_name,
