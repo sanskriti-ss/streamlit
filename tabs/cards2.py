@@ -135,8 +135,8 @@ def render_shape(count, rank, type_key, width=80, height=80):
 
 # Cached helper to compute genus ranking
 @st.cache_data
-def get_genus_ranking(data_frames, strain_option='Isolate'):
-    prod_key = f"step4_positively_tested_by_genera_prod_{'isolate' if strain_option=='Isolate' else 'strain'}.csv"
+def get_genus_ranking(data_frames, strain_option='Non-type strain'):
+    prod_key = f"step4_positively_tested_by_genera_prod_{'isolate' if strain_option=='Non-type strain' else 'strain'}.csv"
     if prod_key not in data_frames:
         return {}
     df = data_frames[prod_key]
@@ -149,12 +149,12 @@ def get_genus_ranking(data_frames, strain_option='Isolate'):
     return dict(zip(ranking['genus'], ranking['rank']))
 
 # Cached helper to compute unique metabolite rankings
-def get_unique_mets_ranking(data_frames, cat, strain_option='Isolate'):
+def get_unique_mets_ranking(data_frames, cat, strain_option='Non-type strain'):
     cat_map = {'Production':'prod','Utilization':'util','Resistance':'res','Sensitivity':'sen'}
     if cat not in cat_map:
         return {}
     key = cat_map[cat]
-    file_key = f"step4_positively_tested_by_genera_{key}_{'isolate' if strain_option=='Isolate' else 'strain'}.csv"
+    file_key = f"step4_positively_tested_by_genera_{key}_{'isolate' if strain_option=='Non-type strain' else 'strain'}.csv"
     if file_key not in data_frames:
         return {}
     df = data_frames[file_key].copy()
@@ -185,10 +185,10 @@ def display(data_frames):
     genera = sorted(df_base['genus'].unique())
 
     # Compute rankings
-    species_no = get_genus_ranking(data_frames, 'Isolate')
-    species_yes = get_genus_ranking(data_frames, 'Strain')
-    unique_no = {cat: get_unique_mets_ranking(data_frames, cat, 'Isolate') for cat in ['Production','Utilization','Resistance','Sensitivity']}
-    unique_yes = {cat: get_unique_mets_ranking(data_frames, cat, 'Strain') for cat in ['Production','Utilization','Resistance','Sensitivity']}
+    species_no = get_genus_ranking(data_frames, 'Non-type strain')
+    species_yes = get_genus_ranking(data_frames, 'Type strain')
+    unique_no = {cat: get_unique_mets_ranking(data_frames, cat, 'Non-type strain') for cat in ['Production','Utilization','Resistance','Sensitivity']}
+    unique_yes = {cat: get_unique_mets_ranking(data_frames, cat, 'Type strain') for cat in ['Production','Utilization','Resistance','Sensitivity']}
 
     cat_map = {'Production':'prod','Utilization':'util','Resistance':'res','Sensitivity':'sen'}
 
@@ -209,7 +209,7 @@ def display(data_frames):
                     rk_n = species_no.get(genus, 'N/A')
                     
                     # Render section header with count on the same line
-                    render_section_header_with_count("Isolates", sp_n, rk_n)
+                    render_section_header_with_count("Non-type strains", sp_n, rk_n)
 
                     g1, g2 = st.columns(2), st.columns(2)
                     for idx, cat in enumerate(['Production','Utilization','Resistance','Sensitivity']):
@@ -232,7 +232,7 @@ def display(data_frames):
                     rk_y = species_yes.get(genus, 'N/A')
                     
                     # Render section header with count on the same line
-                    render_section_header_with_count("Strains", sp_y, rk_y)
+                    render_section_header_with_count("Type strains", sp_y, rk_y)
 
                     g1, g2 = st.columns(2), st.columns(2)
                     for idx, cat in enumerate(['Production','Utilization','Resistance','Sensitivity']):

@@ -3,6 +3,7 @@
 ##########################################################
 
 import streamlit as st
+from utils.data_release import release_filename
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -211,25 +212,25 @@ def create_top_species_chart(stats_df, top_n=20, analysis_title=""):
     if ('res' in title_lower or 'resistance' in title_lower) and 'metabolites_resistant' in stats_df.columns:
         activity_col = 'metabolites_resistant'
         rate_col = 'resistance_rate'
-        chart_title = f"Top {top_n} Species by Metabolite Resistance"
+        chart_title = f"Top {top_n} Strain Records by Metabolite Resistance"
         x_title = "Number of Metabolites Resistant To"
         rate_title = "Resistance Rate (%)"
     elif ('prod' in title_lower or 'production' in title_lower) and 'metabolites_produced' in stats_df.columns:
         activity_col = 'metabolites_produced'
         rate_col = 'production_rate'
-        chart_title = f"Top {top_n} Species by Metabolite Production"
+        chart_title = f"Top {top_n} Strain Records by Metabolite Production"
         x_title = "Number of Metabolites Produced"
         rate_title = "Production Rate (%)"
     elif ('sen' in title_lower or 'sensitivity' in title_lower) and 'metabolites_sensitive' in stats_df.columns:
         activity_col = 'metabolites_sensitive'
         rate_col = 'sensitivity_rate'
-        chart_title = f"Top {top_n} Species by Metabolite Sensitivity"
+        chart_title = f"Top {top_n} Strain Records by Metabolite Sensitivity"
         x_title = "Number of Metabolites Sensitive To"
         rate_title = "Sensitivity Rate (%)"
     elif ('util' in title_lower or 'utilization' in title_lower) and 'metabolites_utilized' in stats_df.columns:
         activity_col = 'metabolites_utilized'
         rate_col = 'utilization_rate'
-        chart_title = f"Top {top_n} Species by Metabolite Utilization"
+        chart_title = f"Top {top_n} Strain Records by Metabolite Utilization"
         x_title = "Number of Metabolites Utilized"
         rate_title = "Utilization Rate (%)"
     else:
@@ -255,7 +256,7 @@ def create_top_species_chart(stats_df, top_n=20, analysis_title=""):
                     activity_type = act_type
                     x_action = x_act
         
-        chart_title = f"Top {top_n} Species by Metabolite {activity_type}"
+        chart_title = f"Top {top_n} Strain Records by Metabolite {activity_type}"
         x_title = f"Number of Metabolites {x_action}"
         rate_title = f"{activity_type} Rate (%)"
     
@@ -321,45 +322,46 @@ def create_utilization_heatmap(df, top_species_list, top_metabolites=50):
     if df is None or df.empty:
         return None
     
-    # Filter to top species - use species column for filtering but species_with_id for display
-    df_top = df[df['species'].isin(top_species_list)].copy()
+    df_top = df.copy()
     
     # Add species_with_id column if it doesn't exist
     if 'species_with_id' not in df_top.columns and 'BacID' in df_top.columns:
         df_top['species_with_id'] = df_top['species'] + ' (ID: ' + df_top['BacID'].astype(str) + ')'
     
+    label = "species_with_id" if "species_with_id" in df_top else "species"
+    df_top = df_top[df_top[label].isin(top_species_list)]
+    if df_top.empty:
+        return None
+
     # Identify metabolite columns
     metadata_cols = ['BacID', 'species', 'genus', 'order', 'type_strain', 'species_with_id']
     if 'is_strain' in df.columns:
         metadata_cols.append('is_strain')
     metabolite_cols = [col for col in df.columns if col not in metadata_cols]
     
-    # Convert -1 to 0
-    for col in metabolite_cols:
-        df_top[col] = df_top[col].replace(-1, 0).clip(0, 1)
-    
-    # Find most variable metabolites
-    metabolite_variance = df_top[metabolite_cols].var().sort_values(ascending=False)
-    top_metabolite_cols = metabolite_variance.head(top_metabolites).index.tolist()
-    
-    # Create heatmap data - use species_with_id if available for y-axis labels
-    if 'species_with_id' in df_top.columns:
-        heatmap_data = df_top.set_index('species_with_id')[top_metabolite_cols]
-    else:
-        heatmap_data = df_top.set_index('species')[top_metabolite_cols]
-    
-    # Create heatmap
-    fig = go.Figure(data=go.Heatmap(
-        z=heatmap_data.values,
-        x=heatmap_data.columns,
-        y=heatmap_data.index,
-        colorscale='RdYlBu_r',
-        zmid=0.5,
-        colorbar=dict(title="Utilization<br>(0=No, 1=Yes)")
-    ))
-    
+    codes = df_top.set_index(label)[metabolite_cols].apply(pd.to_numeric, errors="coerce")
+    coverage = codes.isin([1, -1, -2, -3]).sum(axis=0)
+    selected = coverage[coverage.gt(0)].nlargest(top_metabolites).index
+    if selected.empty:
+        return None
+    codes = codes[selected].fillna(0)
+    statuses = {-3: "Ambiguous", -2: "Conflicting", -1: "Negative", 0: "Untested", 1: "Positive"}
+    colors = ["#9467bd", "#e69f00", "#c44e52", "#eeeeee", "#288268"]
+    colorscale = [
+        [edge, color]
+        for position, color in enumerate(colors)
+        for edge in [position / len(colors), (position + 1) / len(colors)]
+    ]
+    fig = go.Figure(data=[go.Heatmap(
+        z=codes.values, x=codes.columns, y=codes.index,
+        text=codes.replace(statuses).values,
+        hovertemplate="%{y}<br>%{x}: %{text}<extra></extra>",
+        colorscale=colorscale, zmin=-3.5, zmax=1.5,
+        colorbar=dict(title="Assay call", tickvals=list(statuses), ticktext=list(statuses.values())),
+    )])
+
     fig.update_layout(
-        title=f"Metabolite Utilization Heatmap - Top {len(top_species_list)} Species",
+        title=f"Metabolite Assay Calls - Top {len(top_species_list)} Strain Records",
         xaxis_title="Metabolites",
         yaxis_title="Species",
         height=max(400, len(top_species_list) * 30),
@@ -434,7 +436,7 @@ def display_top_species_table(stats_df, top_n=5, analysis_title=""):
     top_species = stats_df.nlargest(top_n, activity_col)
     
     # Format the table - include strain/isolate information if available
-    display_columns = ['species_with_id', 'genus', 'order', activity_col, rate_col]
+    display_columns = ['species_with_id', 'genus', 'order', 'metabolites_tested', 'metabolites_determinate', activity_col, rate_col]
     if 'type_strain' in top_species.columns:
         display_columns.insert(-2, 'type_strain')  # Insert before activity column
     
@@ -442,17 +444,17 @@ def display_top_species_table(stats_df, top_n=5, analysis_title=""):
     display_df[rate_col] = display_df[rate_col].round(2)
     
     # Set column names
-    column_names = ['Species (BacID)', 'Genus', 'Order', f'Metabolites {action_verb}', f'{metabolite_type} Rate (%)']
+    column_names = ['Species (BacID)', 'Genus', 'Order', 'Labels with assay results', 'Determinate labels', f'Metabolites {action_verb}', 'Positive among determinate (%)']
     if 'type_strain' in display_columns:
         column_names.insert(-2, 'Strain Type')
     
     display_df.columns = column_names
     display_df.index = range(1, len(display_df) + 1)
     
-    st.subheader(f"Top {top_n} Species by Metabolite {metabolite_type}")
+    st.subheader(f"Top {top_n} Strain Records by Metabolite {metabolite_type}")
     st.dataframe(display_df, use_container_width=True)
     
-    return top_species['species'].tolist()
+    return top_species['species_with_id'].tolist()
 
 def display(data_frames=None):
     """
@@ -461,7 +463,8 @@ def display(data_frames=None):
     Args:
         data_frames (dict): Dictionary of loaded data frames (for compatibility)
     """
-    st.title("Species Metabolite Resistance Analysis")
+    st.title("BacDive Strain Analysis")
+    st.caption("Each row represents a BacDive strain record. Rates use labels with determinate positive or negative calls.")
     st.caption(
         "Bacterial BacDive deep-dive. For bacteria ↔ fungi metabolic partners, "
         "use the Symbiosis Network tab."
@@ -807,7 +810,7 @@ def display_analysis_results(df, stats_df, analysis_title):
                 species_row = df.iloc[i]
                 species_name = species_row['species']
                 # Count non-zero values in metabolite columns
-                non_zero_count = sum(1 for col in metabolite_cols if species_row[col] != 0 and species_row[col] != -1)
+                non_zero_count = species_row[metabolite_cols].isin([1, -1, -2, -3]).sum()
                 st.write(f"{species_name}: {non_zero_count} metabolites tested (non-zero)")
     
     # Determine which activity column to use based on analysis title and available data
@@ -940,9 +943,9 @@ def display_analysis_results(df, stats_df, analysis_title):
                 csv = download_df.to_csv(index=False)
                 
                 st.download_button(
-                    label="Download Top 50 Species (CSV)",
+                    label="Download top 50 strain records (CSV)",
                     data=csv,
-                    file_name=f"top_species_metabolite_{activity_name.lower()}_{analysis_title.lower().replace(' ', '_')}.csv",
+                    file_name=release_filename(f"top_strains_{activity_name.lower()}_{analysis_title.lower().replace(' ', '_')}.csv"),
                     mime="text/csv",
                     key=f"download_btn_{analysis_title}"
                 )
@@ -953,17 +956,6 @@ def display_analysis_results(df, stats_df, analysis_title):
         # display_sankey_section(df, analysis_title)
     else:
         st.warning("No meaningful activity data found to display.")
-        st.info("**Possible fixes needed in utils/species_utils.py:**")
-        st.code("""
-# In calculate_species_stats function, change this:
-stats_df['total_metabolites'] = len(metabolite_cols)  # WRONG - same for all species
-
-# To this:
-for idx, row in df.iterrows():
-    # Count non-zero values for each species
-    metabolites_tested = sum(1 for col in metabolite_cols if row[col] != 0 and row[col] != -1)
-    stats_df.loc[stats_df['species'] == row['species'], 'total_metabolites'] = metabolites_tested
-        """)
 
 
 ##########################################################
@@ -1161,7 +1153,7 @@ def create_genus_sankey(
             strain_label = df_gen['species'].fillna('unknown') if 'species' in df_gen.columns else pd.Series(['unknown'] * len(df_gen))
         
         values = df_gen[metabolite]
-        tested = values.notna() & (values != 0)  # tested if nonzero
+        tested = values.isin([1, -1])  # Sankey shows determinate calls
         positives = values.isin(positive_values_map.get(cat, {1}))
         
         for lab, t, p in zip(strain_label, tested, positives):

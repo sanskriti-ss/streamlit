@@ -9,6 +9,7 @@ import pandas as pd
 def create_heatmap_by_numbers(df, num_genera, num_metabolites, fmt="d", test_type=None, strain_option=None, category=None):
     """Creates a heatmap by numbers, filtering out all-zero columns."""
     metabolite_columns = df.columns.difference(['genus', 'species_count']).tolist()
+    df = df.copy()
     df[metabolite_columns] = df[metabolite_columns].apply(pd.to_numeric, errors='coerce')
 
     # Select top genera first
@@ -24,6 +25,10 @@ def create_heatmap_by_numbers(df, num_genera, num_metabolites, fmt="d", test_typ
     else:
         # Use all non-zero metabolites if we have fewer than requested
         top_metabolites = non_zero_metabolites
+
+    if len(top_metabolites) == 0:
+        st.info("No matching assay results for these filters.")
+        return None, ""
 
     heatmap_data = df_top_genera[top_metabolites].set_index(df['genus'].iloc[top_genera])
 
@@ -50,12 +55,15 @@ def create_heatmap_by_numbers(df, num_genera, num_metabolites, fmt="d", test_typ
     
     return buf, title
 
-def create_heatmap_by_proportions(df, num_genera, num_metabolites, test_type=None, strain_option=None, category=None):
-    """Creates a heatmap by proportions."""
-    df['species_count'] = pd.to_numeric(df['species_count'], errors='coerce')
-    
-    # Avoid division by zero by replacing NaN and inf values
-    df.iloc[:, 1:] = df.iloc[:, 1:].div(df['species_count'].replace(0, np.nan), axis=0)
-    df = df.fillna(0)  # Replace NaNs with zero after division
-    
-    return create_heatmap_by_numbers(df, num_genera, num_metabolites, fmt=".2f", test_type=test_type, strain_option=strain_option, category=category)
+def create_heatmap_by_proportions(df, opposite, num_genera, num_metabolites, test_type=None, strain_option=None, category=None):
+    """Calculate the selected call fraction among determinate strain records."""
+    metadata = ["genus", "species_count"]
+    counts = df.set_index("genus").drop(columns="species_count")
+    other = opposite.set_index("genus").reindex(index=counts.index, columns=counts.columns)
+    tested = counts + other
+    shares = counts.div(tested.where(tested > 0))
+    shares = df[metadata].join(shares, on="genus")
+    return create_heatmap_by_numbers(
+        shares, num_genera, num_metabolites, fmt=".2f", test_type=test_type,
+        strain_option=strain_option, category=category,
+    )

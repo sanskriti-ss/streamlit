@@ -129,6 +129,7 @@ def compute_synergy_pairs(
     meta: Dict[str, dict],
     *,
     min_edge_weight: int = 1,
+    cross_kingdom_only: bool = False,
 ) -> Tuple[pd.DataFrame, np.ndarray]:
     """Directed prod→util synergy between species."""
     if prod.empty or util.empty:
@@ -139,8 +140,8 @@ def compute_synergy_pairs(
         return pd.DataFrame(), np.array([])
 
     keys = list(prod.index)
-    p = prod.to_numpy(dtype=np.int8)
-    u = util.to_numpy(dtype=np.int8)
+    p = prod.to_numpy(dtype=np.int32)
+    u = util.to_numpy(dtype=np.int32)
     mets = list(prod.columns)
 
     directed = p @ u.T
@@ -148,12 +149,13 @@ def compute_synergy_pairs(
     np.fill_diagonal(synergy, 0)
 
     pair_rows: List[dict] = []
-    n = len(keys)
-    for i in range(n):
-        for j in range(i + 1, n):
-            score = int(synergy[i, j])
-            if score < min_edge_weight:
-                continue
+    kingdoms = np.asarray([meta.get(key, {}).get("kingdom", "") for key in keys])
+    for i, scores in enumerate(synergy):
+        eligible = scores[i + 1:] >= min_edge_weight
+        if cross_kingdom_only:
+            eligible &= kingdoms[i + 1:] != kingdoms[i]
+        for j in np.flatnonzero(eligible) + i + 1:
+            score = int(scores[j])
             ab = int(directed[i, j])
             ba = int(directed[j, i])
             if ab <= 0 and ba <= 0:
@@ -212,6 +214,25 @@ def synergy_directed_edges(
                 )
             )
     return edges
+
+
+def edge_evidence(indexed: pd.DataFrame, edge: GraphEdge) -> pd.DataFrame:
+    """Return all source rows for this displayed direction, including all matched labels."""
+    if edge.edge_type == "prod_link":
+        producer = indexed.loc[[edge.source]]
+        return producer[producer["activity"].eq("production") & producer["metabolite"].eq(edge.target)]
+    if edge.edge_type == "util_link":
+        utilizer = indexed.loc[[edge.target]]
+        return utilizer[utilizer["activity"].eq("utilization") & utilizer["metabolite"].eq(edge.source)]
+    producer = indexed.loc[[edge.source]]
+    utilizer = indexed.loc[[edge.target]]
+    producer = producer[producer["activity"].eq("production")]
+    utilizer = utilizer[utilizer["activity"].eq("utilization")]
+    shared = set(producer["metabolite"]) & set(utilizer["metabolite"])
+    return pd.concat([
+        producer[producer["metabolite"].isin(shared)],
+        utilizer[utilizer["metabolite"].isin(shared)],
+    ])
 
 
 def _bfs_neighbors(
@@ -308,9 +329,7 @@ def build_species_focus_graph(
     }
     edges: List[GraphEdge] = []
 
-    for _, row in sub.iterrows():
-        met = str(row["metabolite"])
-        activity = str(row["activity"])
+    for met, activity in sub[["metabolite", "activity"]].drop_duplicates().itertuples(index=False, name=None):
         if met not in nodes:
             nodes[met] = GraphNode(met, prettify_metabolite(met), "metabolite", activity=activity)
         if activity == "production":
@@ -318,7 +337,12 @@ def build_species_focus_graph(
         elif activity == "utilization":
             edges.append(GraphEdge(met, focal_key, 1, [met], "util_link"))
 
-    partner_edges = synergy_directed_edges(pairs_df, max_edges=max_partner_edges)
+    focal_pairs = pairs_df
+    if not pairs_df.empty:
+        focal_pairs = pairs_df[
+            pairs_df["species_a_key"].eq(focal_key) | pairs_df["species_b_key"].eq(focal_key)
+        ]
+    partner_edges = synergy_directed_edges(focal_pairs, max_edges=max_partner_edges)
     for pe in partner_edges:
         if focal_key not in (pe.source, pe.target):
             continue
@@ -420,7 +444,7 @@ def plot_network(
             symbols.append(LAYER_SHAPES.get(base_layer, "circle"))
             sizes.append(18 if nd.node_id == center_id else 12)
             texts.append(
-                f"{nd.label}<br>kingdom={nd.kingdom}<br>layer={nd.source_layer}"
+                f"{nd.label}<br>kingdom={nd.kingdom}"
             )
 
     node_trace = go.Scatter(
