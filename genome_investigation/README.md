@@ -90,7 +90,7 @@ python -m genome_investigation.genome_followup_pipeline
 | `amrfinder_summary.csv` | AMR gene calls |
 | `bacdive_phenotype_metabolites.csv` | Util / prod / resistance lists from BacDive API |
 | `targeted_gene_hits.csv` | Protein/GFF keyword hits + AMRFinder genes |
-| `phenotype_confidence.csv` | Per-(species, activity, metabolite) confidence (BacDive-observed pinned to 1.0/0.0, untested metabolites from genomic evidence) |
+| `phenotype_confidence.csv` | Per-strain phenotype calls by activity and method, with exact assembly provenance for genomic predictions |
 | `integrated_genomic_followup.csv` | Merged summary |
 | `figures/` | Pipeline status, BGC vs AMR, heatmaps, composite dashboard, and `fig7/8/9_confidence_{resistance,production,utilization}.png` |
 
@@ -114,3 +114,13 @@ python -m genome_investigation.genome_followup_pipeline --skip-download --skip-a
 ```bash
 pytest genome_investigation/tests -q
 ```
+
+
+### Evidence joins
+
+BacDive calls are tied to the BacDive ID. Genome evidence requires a verified,
+versioned assembly accession. The follow-up uses the exact BacDive ID and
+accession to attach antiSMASH and AMRFinder summaries. Species-only candidates
+are excluded from strain evidence. Re-run old follow-up outputs before using
+them in Symbiosis. The confidence CSV preserves conflicting and ambiguous calls
+with a blank numeric confidence, and keeps sensitivity separate from resistance.

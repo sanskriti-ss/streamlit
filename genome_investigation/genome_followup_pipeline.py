@@ -109,7 +109,13 @@ def build_focal_enriched(
             # Older NCBI scores allowed partial strain matches. Only reuse direct BacDive accessions.
             alt = alt[alt["source_database"].fillna("").str.startswith("bacdive")]
             if not alt.empty:
-                best = alt.sort_values("match_confidence", ascending=False).iloc[0]
+                scores = pd.to_numeric(alt["match_confidence"], errors="coerce")
+                best_records = alt.loc[scores.eq(scores.max())]
+                accessions = best_records.apply(verified_assembly, axis=1)
+                verified_options = set(accessions) - {""}
+                if len(verified_options) != 1:
+                    continue
+                best = best_records.loc[accessions.ne("")].iloc[0]
                 if float(best["match_confidence"]) > float(row.get("match_confidence") or 0):
                     for c in OUTPUT_COLUMNS:
                         if pd.notna(best.get(c)) and str(best.get(c)) not in ("", "nan"):

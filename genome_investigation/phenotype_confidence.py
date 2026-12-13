@@ -168,7 +168,7 @@ def utilization_confidence(faa: Optional[Path]) -> Dict[str, float]:
     return out
 
 
-def _observed_calls(phenotypes: pd.DataFrame):
+def observed_calls(phenotypes: pd.DataFrame):
     """Aggregate observed outcomes at the assay level, independent of row order."""
     statuses = {}
     for _, row in phenotypes.iterrows():
@@ -208,7 +208,7 @@ def build_confidence_table(
         species = str(row["species"])
         accession = verified_assembly(row)
         record = {"BacID": bacid, "species": species, "genome_accession": accession}
-        observed = _observed_calls(rows_for_bacid(pheno, bacid))
+        observed = observed_calls(rows_for_bacid(pheno, bacid))
         observed_labels = {(activity, metabolite.casefold()) for activity, metabolite, _ in observed}
         for (activity, metabolite, method), call in sorted(observed.items()):
             rows.append({

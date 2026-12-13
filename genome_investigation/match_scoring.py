@@ -40,6 +40,8 @@ def score_ncbi_match(
     species = _norm(row.get("species"))
     genus = _norm(row.get("genus"))
     strain = _norm(row.get("strain"))
+    if strain in {"strain", "type strain", "unknown", "unassigned", "not available", "na", "n/a", "type"}:
+        strain = ""
 
     org = _norm(candidate.get("organism_name"))
     asm_name = _norm(candidate.get("assembly_name", ""))
