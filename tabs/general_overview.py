@@ -74,7 +74,7 @@ def display(data_frames):
         opposite = "negatively" if test_type_short == "positively" else "positively"
         opposite_key = f"step4_{opposite}_tested_by_genera_{category_short}_{strain_short}.csv"
         buf, title = _generate_heatmap_by_proportions(
-            data_frames[selected_file], data_frames[opposite_key], 
+            data_frames[selected_file], data_frames[opposite_key],
             num_genera, 
             num_metabolites,
             test_type,

@@ -1,7 +1,6 @@
-### Intro
-BacDive is the largest aggregate database for bacterial information. From here, we’ve built a visualization tool that allows the user to see resistance, sensitivity, production, and utilization trends between strains, species, genera, and more. The Bacdive Streamlit can be used to generate a great number of graphs and tables. The user by default gets information on metabolite resistances, production, utilization, and sensation. The user can further select whether they want to view strains of bacteria species, or exclude them. Furthermore, instead of only showing positive results, negative results can also be chosen. It can detail the shared antibiotic resistances, production, utilization, and sensitivity across different genera; show the relative ranking of total unique metabolites of a genus in aforementioned categories; give a general overview of the BacDive database stats, and much more. 
+# Visualizing BacDive
 
-For more information about the data available from BacDive, visit the [BacDive Overview](BacDive_Overview.md).
+Explore BacDive strain records for metabolite production, utilization, resistance, and sensitivity. The sidebar shows the current data release and links to its manifest. See the [data release guide](bacdive_release/README.md) for provenance, coverage, and rebuild instructions, and the [BacDive overview](BacDive_Overview.md) for source context.
 
 # Run the app
 
@@ -16,24 +15,22 @@ Circos, Circle graph, Trends, Cards, By the Numbers, Comparison, and Species
 Analysis. The app also includes Genome and BGC Evidence and Symbiosis Network.
 
 ## General Overview
-The general overview allows you to do selections for negatively/positively tested, strain/isolate, production/utilization/resistance/sensitivity
-
-You can then select genera by highest absolute values or proportions: that is, genera that have the highest number of species that are ‘resistant’ to the metabolite, or genera that have the highest proportion of species that are. However, we advise the user to take this section with a grain of salt, as it is just meant to provide a quick overview.
+Filter by assay outcome, type-strain status, and activity. Heatmaps show either determinate strain-record counts or the selected outcome's fraction among determinate records for each genus and metabolite.
 
 ## Circos
 Users are able to choose a ‘primary’ category of interest — whether the edges be metabolites or genera. They can also choose a ‘secondary’ categor(ies) of interest in order to overlap multiple graphs on a single one. The output will be in .txt files, that you will need to run on circos yourself. You must install it for this to work! Instructions available in [Circos Instructions](Circos_Instructions.md).
 
 ## Trends
 Two possible visualizations on this page:
-1) A parallel diagram. Another way of looking at the number of species in each category (prod/res/sen/util), across genera (that you can choose). 
+1) A parallel diagram. Another way of looking at the number of determinate strain–metabolite calls in each category (prod/res/sen/util), across selected genera.
 
 2) A sankey diagram: select a genus, and you'll see which metabolites it has been tested for, in which category, and whether it was tested positively or negatively.
     
 ## Cards
-Default load 'playing cards' for each of the genera, where you can see how many metabolites the isolate/strain species in the genus have been positively tested for production/utilization/resistance/sensitivity.
+Default load 'playing cards' for each of the genera, where you can see how many metabolites the type and non-type strain records in the genus have been positively tested for production/utilization/resistance/sensitivity.
 
 ## By the Numbers
-There are three main features on this page. First is the summary statistics section at the top, which details how many metabolites, genera, isolates, and strains there are in your dataset. Following that, there is a “Metabolite Counts Bar Graph” section, where you can plot the top 15 genera based on neg/pos, isolate/strain, and prod/util/res/sen. This gives an overview of which genera have the most data in that category. See the figure below for an example. The third main feature is the “Homogeneous Metabolite Summary by Genus” section. For a selected metabolite category, this section lists genera where, for at least one metabolite, all species (with a minimum of 5 species) tested uniformly positive or uniformly negative. It also shows which metabolite(s) met that criteria. If a genus appears with both positive and negative results (i.e. mixed), it is omitted. 
+View cohort counts, metabolite counts by genus, and genus–metabolite combinations with at least five determinate strain records sharing the same outcome.
 
 ## Circle graph
 Explore the circular relationship graph view of the BacDive data.

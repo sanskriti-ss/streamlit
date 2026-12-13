@@ -95,18 +95,6 @@ def calculate_species_stats(df: pd.DataFrame, activity_type: str = "utilization"
     if df is None or df.empty:
         return None
     
-    # Debug: Print available columns for troubleshooting
-    print(f"DEBUG - File columns: {list(df.columns)}")
-    print(f"DEBUG - First few rows of key columns:")
-    key_cols = ['BacID', 'species', 'genus', 'order', 'type_strain']
-    existing_key_cols = [col for col in key_cols if col in df.columns]
-    if existing_key_cols:
-        print(df[existing_key_cols].head(3))
-    else:
-        print("No expected key columns found!")
-        print("First 5 columns of the dataframe:")
-        print(df.iloc[:3, :5])
-    
     # Identify columns - check for both 'type_strain' and 'is_strain'
     # Also check for common variations in column names
     metadata_cols = ['BacID', 'species', 'genus', 'order', 'type_strain']

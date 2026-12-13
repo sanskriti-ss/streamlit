@@ -7,14 +7,15 @@ from itertools import combinations
 from collections import Counter
 import io
 from typing import Tuple, Dict, List
+from utils.data_release import release_filename
 from utils.tooltip_title import display_title_with_tooltip
 
 ##### loading in our data files
 ##### need to replace if we get new files.
-df_pos_res_isolate = pd.read_csv("data_files/step4_positively_tested_by_genera_res_isolate.csv")
-df_pos_res_strain = pd.read_csv("data_files/step4_positively_tested_by_genera_res_strain.csv")
-df_pos_sen_isolate = pd.read_csv("data_files/step4_positively_tested_by_genera_sen_isolate.csv")
-df_pos_sen_strain = pd.read_csv("data_files/step4_positively_tested_by_genera_sen_strain.csv")
+df_pos_res_isolate = pd.read_csv("data_files/step4_positively_tested_by_genera_res_isolate.csv").drop(columns="species_count")
+df_pos_res_strain = pd.read_csv("data_files/step4_positively_tested_by_genera_res_strain.csv").drop(columns="species_count")
+df_pos_sen_isolate = pd.read_csv("data_files/step4_positively_tested_by_genera_sen_isolate.csv").drop(columns="species_count")
+df_pos_sen_strain = pd.read_csv("data_files/step4_positively_tested_by_genera_sen_strain.csv").drop(columns="species_count")
 
 @st.cache_data
 
@@ -613,7 +614,7 @@ def display():
     values['filter_strength'] = st.selectbox("Selection for Pairs (for plots you expect to be sparse, opt for doubles; for plots that you expect to be crowded, choose quintuples):", 
         ['Doubles', 'Triples', 'Quadruples', 'Quintuples'], index=1)
     values['number_to_include'] = st.slider("Number of Edges", min_value=1, max_value=50, step=1, value=50)
-    values['res_or_sens_checkboxes'] = st.multiselect("Secondary generated files (Res/Sens, Non-type/type strains):", 
+    values['res_or_sens_checkboxes'] = st.multiselect("Secondary generated files (Res/Sens, Non-type/type strains):",
         ['Resistance + Non-type strains', 'Resistance + Type strains', 'Sensitivity + Non-type strains', 'Sensitivity + Type strains'])
     values['filter_strength_checkboxes'] = st.multiselect("Secondary generated files (Selection Options):", 
         ['Doubles', 'Triples', 'Quadruples', 'Quintuples'])
@@ -629,6 +630,6 @@ def display():
             st.download_button(
                 label=f"Download {file_name}",
                 data=file_data,
-                file_name=file_name,
+                file_name=release_filename(file_name),
                 mime="text/plain"
             )

@@ -19,7 +19,7 @@ def display(data_frames):
         "Parallel Coordinates Plot for Genera Trends",
         sample_image_filename="trends_5genera_comparison.png",
         description_text="Compare up to 5 genera across Production, Utilization, Resistance, and Sensitivity. "
-        "You'll get a parallel coordinates plot showing the number of species for each genus in each category."
+        "You'll get a parallel coordinates plot showing the number of determinate strain–metabolite calls for each genus in each category."
     )
 
     ### Step 1: store selections so it stops re-running on every change
@@ -82,7 +82,7 @@ def display(data_frames):
 
         ax.set_yscale("log")
         ax.set_xlabel("Category")
-        ax.set_ylabel("BacDive strain records (log scale)")
+        ax.set_ylabel("Determinate strain–metabolite calls (log scale)")
         ax.set_title("Parallel Coordinates Plot for Selected Genera")
         ax.grid(True, which="both", linestyle="--", linewidth=0.5)
         ax.legend(title="Genus", loc="upper right")
@@ -317,7 +317,7 @@ def _compute_parallel_coordinates(data_frames, relevant_files, selected_genera):
             row = df[df["genus"] == genus]
             if not row.empty:
                 # Sum all chemical presence counts (assuming columns 2 onward)
-                values.append(row.iloc[0, 1:].sum())
+                values.append(row.drop(columns=["genus", "species_count"]).iloc[0].sum())
             else:
                 values.append(0)
         genus_values[genus] = values
@@ -376,7 +376,7 @@ def _compute_sankey_data(data_frames, relevant_files, selected_genus_sankey, sel
                     
                     if not genus_rows.empty:
                         # Check if metabolite exists (case-insensitive search)
-                        metabolite_cols = [col for col in df.columns if col.lower() == selected_metabolite.lower()]
+                        metabolite_cols = [col for col in df.columns if col == selected_metabolite and col != "species_count"]
                         
                         if metabolite_cols:
                             metabolite_col = metabolite_cols[0]  # Use the first match
