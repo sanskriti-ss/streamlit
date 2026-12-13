@@ -46,7 +46,7 @@ SCOPE_PRESETS = {
 }
 
 
-@st.cache_data(show_spinner="Loading phenotype layers...")
+@st.cache_data(show_spinner="Loading phenotype layers...", max_entries=2)
 def _cached_load_layers(
     selected_layers_tuple: tuple,
     max_entities: int,

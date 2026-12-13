@@ -72,6 +72,7 @@ def _binarize_phenotypes(df: pd.DataFrame, *, index_col: str = "entity_key") -> 
         values="value",
         aggfunc="max",
         fill_value=0,
+        observed=True,
     )
     return (wide > 0).astype(np.int8)
 
@@ -104,8 +105,11 @@ def build_activity_matrices(
     if df.empty:
         return pd.DataFrame(), pd.DataFrame(), {}
 
-    work = df.copy()
-    work["_synergy_key"] = work.apply(synergy_key_from_row, axis=1)
+    work = df[["species", "kingdom", "genus", "source_layer", "activity", "metabolite"]].drop_duplicates()
+    work["_synergy_key"] = (
+        work["species"].astype(str).str.strip().str.lower()
+        + "|" + work["kingdom"].astype(str).str.strip().str.lower()
+    )
 
     meta: Dict[str, dict] = {}
     for key, grp in work.groupby("_synergy_key"):
@@ -312,7 +316,7 @@ def build_species_focus_graph(
     ``focal_key`` is a ``species|kingdom`` synergy key, so all layers/strains of the
     organism are merged into a single focal node (matching the synergy matrices).
     """
-    sk = df.apply(synergy_key_from_row, axis=1)
+    sk = df["species"].astype(str).str.strip().str.lower() + "|" + df["kingdom"].astype(str).str.strip().str.lower()
     sub = df[sk == focal_key]
     if sub.empty:
         return [], []
