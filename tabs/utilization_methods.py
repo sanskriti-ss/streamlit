@@ -3,6 +3,7 @@
 import pandas as pd
 import streamlit as st
 
+from utils.compound_identity import COMPOUND_CATALOG
 from utils.data_release import ROOT, load_manifest, release_filename
 from utils.utilization import UTILIZATION_SUMMARY
 
@@ -42,7 +43,7 @@ def display():
     counts = ["positive", "negative", "conflicting", "ambiguous_only", "determinate", "recorded"]
     if strain_status == "All records":
         # A BacDive record belongs to exactly one type-strain group.
-        view = view.groupby(["assay_method", "genus", "metabolite"], dropna=False)[counts].sum().reset_index()
+        view = view.groupby(["assay_method", "genus", "metabolite", "chemical_id", "identity_status"], dropna=False)[counts].sum().reset_index()
     genus = st.selectbox("Genus", ["All genera", *sorted(view["genus"].dropna().unique())])
     if genus != "All genera":
         view = view.loc[view["genus"].eq(genus)]
@@ -51,6 +52,16 @@ def display():
         view = view.loc[view["metabolite"].str.contains(query, case=False, regex=False)]
     view = view.sort_values(["recorded", "genus", "metabolite"], ascending=[False, True, True]).copy()
     view["positive_fraction"] = view["positive"].div(view["determinate"].where(view["determinate"].gt(0)))
+    catalog = ROOT / COMPOUND_CATALOG
+    if catalog.is_file():
+        st.caption(
+            "Rows with ChEBI identities group supported spellings. Labels linked to conflicting IDs are "
+            "flagged for review and excluded from automatic Symbiosis links."
+        )
+        st.download_button(
+            "Download compound identity review", catalog.read_bytes(),
+            file_name=release_filename("bacdive-compound-identities.csv"), mime="text/csv",
+        )
     st.caption(
         "Each row counts BacDive strain records for one reported method. Positive fraction uses determinate "
         "positive and negative calls for the same genus and metabolite. Conflicting and ambiguous calls are shown separately."

@@ -114,9 +114,9 @@ polymer-to-monomer release. The bundled FUNG-GROWTH export is a test fixture.
 
 Open **Edge evidence** to inspect a directed link drawn on the graph. Use
 **Inspect a pair** to see the producer and utilizer evidence behind a table row.
-Each inspector offers a CSV with source labels, supporting records or genomes,
+Each inspector offers a CSV with source labels, compound identity, supporting records or genomes,
 assay methods, and any degradation rule. BacDive utilization defaults to carbon-source
-and growth assays. Other reported assay types can be selected explicitly. Genus mode pools bacterial strains but retains the
+and growth assays. Other reported assay types can be selected explicitly. ChEBI IDs reconcile supported aliases, and labels with conflicting source IDs are reserved for manual review. Genus mode pools bacterial strains but retains the
 individual BacDive records in the evidence table. Pair scores count shared
 labels and represent hypotheses about interaction.
 

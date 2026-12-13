@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from utils.compound_identity import CompoundIndex
 from utils.utilization import GRAPH_DEFAULT_METHODS, METHOD_NOT_REPORTED
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +41,9 @@ UNIFIED_COLUMNS = [
     "genome_accession",
     "bridge_rule",
     "assay_method",
+    "chemical_id",
+    "source_chemical_id",
+    "identity_status",
 ]
 
 METADATA_COLS = {
@@ -193,18 +197,27 @@ def apply_degradation_bridges(
     df: pd.DataFrame,
     bridges: List[Tuple[str, str, float]],
     aliases: Dict[str, str],
+    compounds: Optional[CompoundIndex] = None,
 ) -> pd.DataFrame:
     """Add hypothetical release rows while retaining the source utilization records."""
     if df.empty or not bridges:
         return df
 
+    definitions = []
+    for polymer, monomer, factor in bridges:
+        source = normalize_metabolite(polymer, aliases)
+        target = normalize_metabolite(monomer, aliases)
+        chemical_id = ""
+        status = "label only"
+        if compounds is not None:
+            first = compounds.resolve(polymer, alias=source)
+            second = compounds.resolve(monomer, alias=target)
+            if not first.graph_eligible or not second.graph_eligible:
+                continue
+            source, target, chemical_id, status = first.label, second.label, second.chebi_id, second.status
+        definitions.append((source, target, factor, f"{polymer} → {monomer} (factor {factor:g})", chemical_id, status))
     rules = pd.DataFrame(
-        [
-            (normalize_metabolite(polymer, aliases), normalize_metabolite(monomer, aliases),
-             factor, f"{normalize_metabolite(polymer, aliases)} → {monomer} (factor {factor:g})")
-            for polymer, monomer, factor in bridges
-        ],
-        columns=["metabolite", "_release", "_factor", "_rule"],
+        definitions, columns=["metabolite", "_release", "_factor", "_rule", "_chemical_id", "_identity_status"]
     )
     candidates = df[df["activity"].eq("utilization") & df["metabolite"].isin(rules["metabolite"])]
     derived = candidates.merge(rules, on="metabolite")
@@ -216,6 +229,8 @@ def apply_degradation_bridges(
     derived["observed"] = False
     derived["source_layer"] = derived["source_layer"].astype(str) + DEGRADATION_SUFFIX
     derived["bridge_rule"] = derived.pop("_rule")
+    derived["chemical_id"] = derived.pop("_chemical_id")
+    derived["identity_status"] = derived.pop("_identity_status")
     return pd.concat([df, derived], ignore_index=True)
 
 
@@ -306,21 +321,23 @@ def _bacteria_positives(path, activity, aliases, aggregation):
     return pd.concat(parts, ignore_index=True), entities, labels
 
 
-def _bacteria_utilization_methods(path, record_path, aliases, methods):
+def _bacteria_compound_calls(path, record_path, activity, methods):
     records = pd.read_csv(record_path, usecols=["BacID", "species", "genus"])
     calls = pd.read_csv(path, dtype={"call": "int8"}, keep_default_na=False)
-    retained = calls.loc[calls["assay_method"].isin(methods) & calls["call"].eq(1)]
-    retained = retained.merge(records, on="BacID", how="left", validate="many_to_one", indicator=True)
+    eligible = calls["call"].eq(1) & calls["identity_status"].ne("ambiguous label")
+    if activity == "utilization":
+        eligible &= calls["assay_method"].isin(methods)
+    retained = calls.loc[eligible].merge(records, on="BacID", how="left", validate="many_to_one", indicator=True)
     if not retained["_merge"].eq("both").all():
-        raise ValueError("Utilization assay references an unknown BacDive record")
+        raise ValueError("Phenotype references an unknown BacDive record")
     retained["entity_key"] = retained["BacID"].astype(str) + " | " + retained["species"].fillna("")
-    retained["source_metabolite"] = retained["metabolite"]
-    retained["metabolite"] = retained["metabolite"].map(lambda value: normalize_metabolite(value, aliases))
     retained["source_record"] = "https://bacdive.dsmz.de/strain/" + retained["BacID"].astype(str)
-    retained["activity"] = "utilization"
+    if activity == "production":
+        retained["assay_method"] = METHOD_NOT_REPORTED
+    retained["activity"] = activity
     retained["kingdom"] = "bacteria"
     retained["source_layer"] = "bacteria_experimental"
-    retained["evidence"] = "Recorded positive within the reported BacDive assay method"
+    retained["evidence"] = "Recorded positive" if activity == "production" else "Recorded positive within the reported BacDive assay method"
     retained["confidence"] = 1.0
     retained["observed"] = True
     entities = set(records["BacID"].astype(str) + " | " + records["species"].fillna(""))
@@ -337,7 +354,8 @@ def load_bacteria_experimental(
 ) -> Tuple[pd.DataFrame, LayerStatus]:
     label = LAYER_LABELS["bacteria_experimental"]
     paths = (config.get("bacteria_experimental") or {})
-    prod_path = REPO_ROOT / paths.get("production", "")
+    production_calls = paths.get("production_compounds")
+    prod_path = REPO_ROOT / (production_calls or paths.get("production", ""))
     method_path = paths.get("utilization_methods")
     util_path = REPO_ROOT / (method_path or paths.get("utilization", ""))
     if not prod_path.is_file() or not util_path.is_file():
@@ -350,10 +368,17 @@ def load_bacteria_experimental(
             "BacDive production or utilization data files not found",
         )
     try:
-        production, prod_entities, prod_labels = _bacteria_positives(prod_path, "production", aliases, aggregation)
+        if production_calls:
+            production, prod_entities, prod_labels = _bacteria_compound_calls(
+                prod_path, REPO_ROOT / paths["records"], "production", ()
+            )
+        else:
+            production, prod_entities, prod_labels = _bacteria_positives(
+                prod_path, "production", aliases, aggregation
+            )
         if method_path:
-            utilization, util_entities, util_labels = _bacteria_utilization_methods(
-                util_path, REPO_ROOT / paths["records"], aliases, utilization_methods
+            utilization, util_entities, util_labels = _bacteria_compound_calls(
+                util_path, REPO_ROOT / paths["records"], "utilization", utilization_methods
             )
         else:
             utilization, util_entities, util_labels = _bacteria_positives(
@@ -367,8 +392,8 @@ def load_bacteria_experimental(
             common = sorted(prod_entities & util_entities)
             shared_labels = prod_labels & util_labels
             breadth = (
-                out.loc[out["source_metabolite"].isin(shared_labels)]
-                .drop_duplicates(["entity_key", "activity", "source_metabolite"])
+                out.loc[out["metabolite"].isin(shared_labels) if production_calls and method_path else out["source_metabolite"].isin(shared_labels)]
+                .drop_duplicates(["entity_key", "activity", "metabolite"])
                 .groupby("entity_key").size().reindex(common, fill_value=0)
             )
             keep = breadth.sort_values(ascending=False, kind="stable").head(max_entities).index
@@ -473,10 +498,12 @@ def load_bacteria_predicted(
         )
     try:
         raw = pd.read_csv(path)
+        if not {"BacID", "genome_accession", "call_status"} <= set(raw.columns):
+            raise ValueError("Regenerate the legacy genome confidence file with strain and assembly provenance")
         rows: List[dict] = []
         for _, r in raw.iterrows():
             conf = float(r.get("confidence", 0))
-            if conf <= 0:
+            if not np.isfinite(conf) or conf <= 0:
                 continue
             activity = str(r.get("activity", ""))
             if activity not in ("production", "utilization"):
@@ -484,7 +511,7 @@ def load_bacteria_predicted(
             sp = str(r.get("species", ""))
             rows.append(
                 {
-                    "entity_key": f"{sp} | predicted",
+                    "entity_key": f"{r['BacID']} | {sp} | {_evidence_value(r, 'genome_accession')}",
                     "kingdom": "bacteria",
                     "species": sp,
                     "genus": sp.split()[0] if sp else "",
@@ -612,6 +639,26 @@ def load_fungi_predicted(
     return pd.concat(parts, ignore_index=True), statuses
 
 
+def _resolve_external_compounds(frame, compounds):
+    """Resolve rows without a release identity, including fungal and prediction inputs."""
+    needs_identity = frame["identity_status"].isna()
+    pending = frame.loc[needs_identity].copy()
+    pending[["chemical_id", "identity_status"]] = pending[["chemical_id", "identity_status"]].astype("object")
+    for (source, alias), group in pending.groupby(["source_metabolite", "metabolite"], dropna=False):
+        original = source if pd.notna(source) else alias
+        identity = compounds.resolve(original, alias=alias)
+        pending.loc[group.index, ["metabolite", "chemical_id", "identity_status"]] = (
+            identity.label, identity.chebi_id, identity.status
+        )
+    classes = pending["activity"].eq("production") & ~pending["observed"].astype(bool)
+    pending.loc[classes, "metabolite"] = pending.loc[classes, "source_metabolite"].str.strip().str.lower() + " [BGC class]"
+    pending.loc[classes, "chemical_id"] = ""
+    pending.loc[classes, "identity_status"] = "predicted class"
+    pending["source_chemical_id"] = ""
+    return pd.concat([frame.loc[~needs_identity], pending.loc[pending["identity_status"].ne("ambiguous label")]],
+                     ignore_index=True)
+
+
 def load_layers(
     selected_layers: Set[str],
     *,
@@ -660,16 +707,20 @@ def load_layers(
         return pd.DataFrame(columns=UNIFIED_COLUMNS), statuses
 
     merged = pd.concat(frames, ignore_index=True)
+    catalog = config.get("compound_catalog")
+    compounds = CompoundIndex(pd.read_csv(REPO_ROOT / catalog, keep_default_na=False)) if catalog else None
+    if compounds is not None:
+        merged = _resolve_external_compounds(merged, compounds)
 
     if include_degradation:
         bridge_rel = config.get("metabolite_bridges")
         bridges = load_metabolite_bridges(REPO_ROOT / bridge_rel if bridge_rel else None)
-        merged = apply_degradation_bridges(merged, bridges, aliases)
+        merged = apply_degradation_bridges(merged, bridges, aliases, compounds)
 
     merged = merged[merged["confidence"] >= confidence_threshold].copy()
     merged = merged.drop_duplicates()
     for column in ("species", "genus", "kingdom", "activity", "metabolite", "entity_key",
-                   "source_metabolite", "source_record", "source_layer", "evidence", "bridge_rule", "assay_method"):
+                   "source_metabolite", "source_record", "source_layer", "evidence", "bridge_rule", "assay_method", "chemical_id", "source_chemical_id", "identity_status"):
         merged[column] = merged[column].astype("category")
     return merged, statuses
 

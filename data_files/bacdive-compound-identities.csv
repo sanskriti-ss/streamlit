@@ -1,0 +1,1466 @@
+source_key,candidate_ids,preferred_label,identity_status
+(+)-d-arabitol,CHEBI:18333,(+)-d-arabitol,ChEBI
+(+)-d-fucose,CHEBI:28847,d-fucose,ChEBI
+(+)-d-galactose,,,label only
+(+)-d-glucosamine,,,label only
+(+)-d-glucose,CHEBI:17634,(+)-d-glucose,ChEBI
+(+)-d-glycogen,,,label only
+(+)-d-mannose,,,label only
+(+)-d-xylose,,,label only
+(+)-l-aspartate,,,label only
+(+)-l-glutamate,,,label only
+(+)-l-lyxitol,CHEBI:18403,l-arabitol,ChEBI
+(+)-l-ornithine,CHEBI:15729,l-ornithine,ChEBI
+(+)-l-rhamnose,,,label only
+(-)-anisomycin,CHEBI:338412,(-)-anisomycin,ChEBI
+(-)-d-fructose,CHEBI:48095,(-)-d-fructose,ChEBI
+(-)-d-glucose,CHEBI:17634,(+)-d-glucose,ChEBI
+(-)-d-rhamnose,,,label only
+(-)-d-ribose,CHEBI:16988,(-)-d-ribose,ChEBI
+(-)-d-sorbitol,CHEBI:17924,d-sorbitol,ChEBI
+(-)-l-sorbose,CHEBI:17266,l-sorbose,ChEBI
+(-)-l-xylose,CHEBI:65328,l-xylose,ChEBI
+(-)-quinic acid,CHEBI:17521,(-)-quinic acid,ChEBI
+(2)-d-fructose,,,label only
+(2)-d-lactose,,,label only
+(2)-d-lyxose,,,label only
+(e)-4-aminostyryl acetate,,,label only
+(r)-amygdalin,CHEBI:17019,(r)-amygdalin,ChEBI
+(r)-lactate,CHEBI:16004,(r)-lactate,ChEBI
+(r)-malic acid,CHEBI:30796,(r)-malic acid,ChEBI
+(r)-mandelate,CHEBI:32382,(r)-mandelate,ChEBI
+(s)-azetidine-2-carboxylic acid,CHEBI:6198,(s)-azetidine-2-carboxylic acid,ChEBI
+(s)-lactate,CHEBI:16651,(s)-lactate,ChEBI
+(s)-malic acid,CHEBI:30797,(s)-malic acid,ChEBI
+(s)-mandelic acid,CHEBI:32800,(s)-mandelic acid,ChEBI
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",,,label only
+1 % sodium lactate,,,label only
+1% sodium chloride,CHEBI:26710,sodium chloride,ChEBI
+"1,1,2,2-tetrachloroethane",CHEBI:36026,"1,1,2,2-tetrachloroethane",ChEBI
+"1,1,2-trichloroethane",CHEBI:36018,"1,1,2-trichloroethane",ChEBI
+"1,2,3-trichloropropane",CHEBI:34036,"1,2,3-trichloropropane",ChEBI
+"1,2-butandiol",CHEBI:52682,"1,2-butandiol",ChEBI
+"1,2-dichloroethane",CHEBI:27789,"1,2-dichloroethane",ChEBI
+"1,2-dichloropropane",CHEBI:82163,"1,2-dichloropropane",ChEBI
+"1,2-propandiol",CHEBI:16997,"1,2-propandiol",ChEBI
+"1,3-beta-d-glucan",CHEBI:37671,"1,3-beta-d-glucan",ChEBI
+"1,4-propandiol",,,label only
+1-chlorobutane,,,label only
+1-chloropropane,,,label only
+1-methylphenanthrene,CHEBI:35860,1-methylphenanthrene,ChEBI
+1-o-methyl alpha-galactopyranoside,,,label only
+1h-indol-3-ylacetic acid,CHEBI:16411,acetic acid,ChEBI
+2'-deoxyinosine,CHEBI:28997,2'-deoxyinosine,ChEBI
+2'-isopentenylsaproxanthin,,,label only
+"2,2-dimethylsuccinic acid",CHEBI:86537,"2,2-dimethylsuccinic acid",ChEBI
+"2,3-butanediol",CHEBI:62064,"2,3-butanediol",ChEBI
+"2,3-butanone",,,label only
+"2,4-butanediol",,,label only
+"2,5-didehydro-d-gluconate",CHEBI:11449,"2,5-didehydro-d-gluconate",ChEBI
+"2,5-didehydro-d-gluconic acid",CHEBI:18281,"2,5-didehydro-d-gluconic acid",ChEBI
+2-aminobenzoate,CHEBI:16567,2-aminobenzoate,ChEBI
+2-aminobutyrate,CHEBI:28340,2-aminobutyrate,ChEBI
+2-aminopentanoic acid,CHEBI:19475,2-aminopentanoic acid,ChEBI
+2-butanol,CHEBI:35686,2-butanol,ChEBI
+2-dehydro-d-gluconate,CHEBI:16808,2-dehydro-d-gluconate,ChEBI
+2-deoxy-d-ribose,CHEBI:28816,2-deoxy-d-ribose,ChEBI
+2-deoxyadenosine,CHEBI:17256,2-deoxyadenosine,ChEBI
+2-deoxythymidine-5'-4-nitrophenyl phosphate,,,label only
+2-hydroxybutyrate,CHEBI:64552,2-hydroxybutyrate,ChEBI
+2-naphthyl dihydrogen phosphate,CHEBI:91043,2-naphthyl dihydrogen phosphate,ChEBI
+2-naphthyl tetradecanoate,CHEBI:90249,2-naphthyl tetradecanoate,ChEBI
+2-oxobutanoate,CHEBI:16763,2-oxobutanoate,ChEBI
+2-oxogluconate,,,label only
+2-oxoglutarate,CHEBI:16810|CHEBI:30916,,ambiguous label
+2-oxopentanoate,CHEBI:28644,2-oxopentanoate,ChEBI
+2-propanol,CHEBI:17824,2-propanol,ChEBI
+3-[(4-nitrophenyl)carbamoylamino]propanoic acid,,,label only
+3-aminobenzoate,CHEBI:30761,3-aminobenzoate,ChEBI
+3-aminobutyrate,CHEBI:87997,3-aminobutyrate,ChEBI
+3-coumarate,CHEBI:47927,3-coumarate,ChEBI
+3-dehydro-d-gluconate,CHEBI:85256,3-dehydro-d-gluconate,ChEBI
+3-hydroxy 2-butanone,,,label only
+3-hydroxybenzoate,CHEBI:16193,3-hydroxybenzoate,ChEBI
+3-hydroxybutyrate,CHEBI:37054,3-hydroxybutyrate,ChEBI
+3-methylglucose,CHEBI:73918,3-o-methyl-d-glucose,ChEBI
+3-nitropropanoate,CHEBI:59899,3-nitropropanoate,ChEBI
+3-o-methyl alpha-d-glucopyranoside,,,label only
+3-o-methyl-d-glucose,CHEBI:73918,3-o-methyl-d-glucose,ChEBI
+3-o-methylgallate,CHEBI:19950,3-o-methylgallate,ChEBI
+3-phenylpropionate,CHEBI:51057,3-phenylpropionate,ChEBI
+3-trehalosamine,,,label only
+"4,4-dihydroxy-biphenyl",,,label only
+4-aminobenzoate,CHEBI:17836,4-aminobenzoate,ChEBI
+4-aminobutyrate,CHEBI:30566,4-aminobutyrate,ChEBI
+4-aminovalerate,,,label only
+4-azaleucine,CHEBI:88163,4-azaleucine,ChEBI
+4-coumarate,CHEBI:32373,4-coumarate,ChEBI
+4-fluoro-l-threonine,CHEBI:11986,4-fluoro-l-threonine,ChEBI
+4-hydroxy-l-proline,CHEBI:18240,4-hydroxy-l-proline,ChEBI
+4-hydroxybenzaldehyde,CHEBI:17597,4-hydroxybenzaldehyde,ChEBI
+4-hydroxybenzoate,CHEBI:17879,4-hydroxybenzoate,ChEBI
+4-hydroxybutyrate,CHEBI:16724,4-hydroxybutyrate,ChEBI
+4-hydroxyphenylacetic acid,CHEBI:18101,4-hydroxyphenylacetic acid,ChEBI
+4-methylumbelliferone beta-d-glucuronide,CHEBI:1904,4-methylumbelliferone beta-d-glucuronide,ChEBI
+4-nitrophenyl 6-o-phosphono-beta-d-galactoside,CHEBI:90128,4-nitrophenyl 6-o-phosphono-beta-d-galactoside,ChEBI
+4-nitrophenyl alpha-d-galactoside,CHEBI:546840,4-nitrophenyl alpha-d-galactoside,ChEBI
+4-nitrophenyl alpha-d-glucopyranoside,CHEBI:91122,4-nitrophenyl alpha-d-glucopyranoside,ChEBI
+4-nitrophenyl alpha-l-arabinoside,CHEBI:90133,4-nitrophenyl alpha-l-arabinoside,ChEBI
+4-nitrophenyl alpha-l-fucoside,CHEBI:90253,4-nitrophenyl alpha-l-fucoside,ChEBI
+4-nitrophenyl beta-d-galactopyranoside,CHEBI:355715,4-nitrophenyl beta-d-galactopyranoside,ChEBI
+4-nitrophenyl beta-d-galactopyranoside hydrolysate,,,label only
+4-nitrophenyl beta-d-glucopyranoside,CHEBI:90259,4-nitrophenyl beta-d-glucopyranoside,ChEBI
+4-nitrophenyl beta-d-glucuronide,CHEBI:90146,4-nitrophenyl beta-d-glucuronide,ChEBI
+4-nitrophenyl beta-d-xylopyranoside,CHEBI:90148,4-nitrophenyl beta-d-xylopyranoside,ChEBI
+4-nitrophenyl beta-l-fucoside,CHEBI:90255,4-nitrophenyl beta-l-fucoside,ChEBI
+4-nitrophenyl beta-lactoside,CHEBI:90260,4-nitrophenyl beta-lactoside,ChEBI
+4-nitrophenyl n-acetyl-beta-d-glucosaminide,CHEBI:90343,4-nitrophenyl n-acetyl-beta-d-glucosaminide,ChEBI
+4-nitrophenyl phosphate,CHEBI:17440,4-nitrophenyl phosphate,ChEBI
+4-nitrophenyl phosphate disodium salt,,,label only
+4-nitrophenyl-alpha-d-maltopyranoside,,,label only
+4-nitrophenyl-beta-d-galactoside,CHEBI:355715,4-nitrophenyl beta-d-galactopyranoside,ChEBI
+4-oxopentanoate,CHEBI:39150,4-oxopentanoate,ChEBI
+4h-pyran-4-one,CHEBI:37966,4h-pyran-4-one,ChEBI
+"5,6-dihydro-5-azathymidine",,,label only
+5-aminovalerate,CHEBI:15887|CHEBI:86394,,ambiguous label
+5-aminovaleric acid,CHEBI:15887,5-aminovaleric acid,ChEBI
+5-azacytidine,CHEBI:2038,5-azacytidine,ChEBI
+5-bromo-3-indolyl nonanoate,,,label only
+5-dehydro-d-gluconate,CHEBI:17426|CHEBI:58143,,ambiguous label
+5-fluorouracil,CHEBI:46345,5-fluorouracil,ChEBI
+5-oxoproline,CHEBI:57606,l-pyroglutamate,ChEBI
+6-aminopenicillanic acid,CHEBI:16705,6-aminopenicillanic acid,ChEBI
+6-deoxy-d-galactose,CHEBI:2179,6-deoxy-d-galactose,ChEBI
+6-o-alpha-d-glucopyranosyl-d-gluconic acid,,,label only
+7-hydro-8-methylpteroylglutamylglutamic acid,,,label only
+8-azaguanine,CHEBI:63486,8-azaguanine,ChEBI
+abietate,CHEBI:35680,abietate,ChEBI
+abikoviromycin,,,label only
+aburamycin a,,,label only
+abyssomicin b,,,label only
+abyssomicin c,,,label only
+abyssomicin d,,,label only
+abyssomicin g,,,label only
+abyssomicin h,,,label only
+acetamide,CHEBI:27856,acetamide,ChEBI
+acetate,CHEBI:30089,acetate,ChEBI
+acetic acid,CHEBI:16411,acetic acid,ChEBI
+acetoacetate,CHEBI:13705,acetoacetate,ChEBI
+acetoin,CHEBI:15688,acetoin,ChEBI
+acetomycin,,,label only
+acetone,CHEBI:15347,acetone,ChEBI
+acetylcholine,CHEBI:15355,acetylcholine,ChEBI
+acetylene,CHEBI:27518,acetylene,ChEBI
+acetylsalicylate,,,label only
+acetylspiramycin,CHEBI:31168,acetylspiramycin,ChEBI
+achromoviromycin,,,label only
+achromycin,CHEBI:27902,tetracycline,ChEBI
+aconitate,CHEBI:22210,aconitate,ChEBI
+acridine orange,CHEBI:51739,acridine orange,ChEBI
+acrylate,CHEBI:37080,acrylate,ChEBI
+actinohivin,,,label only
+actinomycetin,,,label only
+actinomycin,CHEBI:15369,actinomycin,ChEBI
+actinomycin a,,,label only
+actinomycin b,,,label only
+actinomycin c,,,label only
+actinomycin d,CHEBI:27666,actinomycin d,ChEBI
+actinomycin x,,,label only
+actinorhodin,CHEBI:2448,actinorhodin,ChEBI
+actinotiocin,,,label only
+adenine,CHEBI:16708,adenine,ChEBI
+adenomycin,,,label only
+adenosine,CHEBI:16335,adenosine,ChEBI
+adenosine 5'-monophosphate,CHEBI:16027,amp,ChEBI
+adipate,CHEBI:17128,adipate,ChEBI
+agar,CHEBI:2509,agar,ChEBI
+agarose,CHEBI:2511,agarose,ChEBI
+alanine,CHEBI:16449,alanine,ChEBI
+alanosine,,,label only
+alazopeptin,,,label only
+albocycline,,,label only
+alboverticillin,,,label only
+alginate,CHEBI:58187,alginate,ChEBI
+allantoin,CHEBI:15676,allantoin,ChEBI
+allose,CHEBI:37690,allose,ChEBI
+alpha-cyclodextrin,CHEBI:40585,alpha-cyclodextrin,ChEBI
+alpha-d-glucose,CHEBI:17925,alpha-d-glucose,ChEBI
+alpha-d-glucose 6-phosphate,CHEBI:17665,alpha-d-glucose 6-phosphate,ChEBI
+alpha-d-rhamnose,CHEBI:63152,alpha-d-rhamnose,ChEBI
+alpha-hydroxybutyrate,CHEBI:64552,2-hydroxybutyrate,ChEBI
+alpha-hydroxyglutarate-gamma-lactone,CHEBI:73673,alpha-hydroxyglutarate-gamma-lactone,ChEBI
+alpha-l-arabinofuranoside,CHEBI:37572,alpha-l-arabinofuranoside,ChEBI
+alpha-l-arabinopyranose,CHEBI:46987,alpha-l-arabinopyranose,ChEBI
+alpha-l-fucose,CHEBI:42548,alpha-l-fucose,ChEBI
+alpha-l-rhamnose,CHEBI:27907,alpha-l-rhamnose,ChEBI
+alpha-lactose,CHEBI:36219,alpha-lactose,ChEBI
+alpha-lipomycin,CHEBI:80123,alpha-lipomycin,ChEBI
+althiomycin,CHEBI:157683,althiomycin,ChEBI
+altrarate,CHEBI:35389,altrarate,ChEBI
+amicetin,,,label only
+amicoumacin b,,,label only
+amikacin,CHEBI:2637,amikacin,ChEBI
+amino acid,CHEBI:33709,amino acid,ChEBI
+aminoglycoside antibiotic,CHEBI:22507,aminoglycoside antibiotic,ChEBI
+aminophenazone,CHEBI:160246,aminophenazone,ChEBI
+ammonia,CHEBI:16134,ammonia,ChEBI
+ammonium,CHEBI:28938,ammonium,ChEBI
+ammonium chloride,CHEBI:31206,ammonium chloride,ChEBI
+ammonium nitrate,CHEBI:63038,ammonium nitrate,ChEBI
+ammonium sulfate,CHEBI:62946,ammonium sulfate,ChEBI
+amorphous fe(iii) oxyhydroxid,,,label only
+amorphous iron (iii) oxide,,,label only
+amoxicillin,CHEBI:2676,amoxicillin,ChEBI
+amp,CHEBI:16027,amp,ChEBI
+amphomycin,,,label only
+amphotericin a,,,label only
+amphotericin b,CHEBI:2652|CHEBI:2682,,ambiguous label
+ampicillin,CHEBI:28971,ampicillin,ChEBI
+amygdalin,CHEBI:27613,amygdalin,ChEBI
+amylopectin,CHEBI:28057,amylopectin,ChEBI
+amylose,CHEBI:28102,amylose,ChEBI
+angolamycin,,,label only
+angustmycin,,,label only
+anisic acid,CHEBI:40813,anisic acid,ChEBI
+anthracene,CHEBI:35298,anthracene,ChEBI
+anthracycline antibiotic,CHEBI:49322,anthracycline antibiotic,ChEBI
+anthramycin,CHEBI:40699,anthramycin,ChEBI
+"anthraquinone-2,6-disulfonic acid",CHEBI:85115,"anthraquinone-2,6-disulfonic acid",ChEBI
+antimonate,CHEBI:30295,antimonate,ChEBI
+antimycin a3,,,label only
+antipyrine,CHEBI:31225,antipyrine,ChEBI
+aphidicolin,CHEBI:2766,aphidicolin,ChEBI
+apramycin,CHEBI:2790,apramycin,ChEBI
+aquayamycin,CHEBI:31230,aquayamycin,ChEBI
+arabinan,CHEBI:22590,arabinan,ChEBI
+arabinitol,CHEBI:22605,arabinitol,ChEBI
+arabinogalactan,CHEBI:27569,arabinogalactan,ChEBI
+arabinose,CHEBI:22599,arabinose,ChEBI
+arabinoxylan,CHEBI:28427,arabinoxylan,ChEBI
+arbutin,CHEBI:18305,arbutin,ChEBI
+ardacin a,,,label only
+ardacin b,,,label only
+ardacin c,,,label only
+arginine,CHEBI:29016,arginine,ChEBI
+arginine hydrochloride,CHEBI:31235,arginine hydrochloride,ChEBI
+aristeromycin,,,label only
+arizonin a1,,,label only
+arizonin b1,,,label only
+armentomycin,,,label only
+arsenate,CHEBI:29125,arsenate,ChEBI
+ascamycin,,,label only
+ascomycin,CHEBI:29582,ascomycin,ChEBI
+ascorbate,CHEBI:22651,ascorbate,ChEBI
+ascosin,,,label only
+asparagine,CHEBI:22653,asparagine,ChEBI
+aspartate,CHEBI:35391,aspartate,ChEBI
+astaxanthin,CHEBI:40968,astaxanthin,ChEBI
+astromicin,CHEBI:37923,astromicin,ChEBI
+atrop-abyssomicin c,,,label only
+aurachin re,,,label only
+aureothricin,CHEBI:156452,aureothricin,ChEBI
+avermectin,CHEBI:50344,avermectin,ChEBI
+avoparcin,,,label only
+azacolutin,,,label only
+azaserine,CHEBI:74846,azaserine,ChEBI
+azelaate,CHEBI:78208,azelaate,ChEBI
+azithromycin,CHEBI:2955,azithromycin,ChEBI
+azomycin,CHEBI:67135,azomycin,ChEBI
+aztreonam,CHEBI:161680,aztreonam,ChEBI
+azureomycin,,,label only
+bacillomycin,,,label only
+bacitracin,CHEBI:28669,bacitracin,ChEBI
+bacteriochlorophyll a,CHEBI:30033,bacteriochlorophyll alpha,ChEBI
+bacteriochlorophyll alpha,CHEBI:30033,bacteriochlorophyll alpha,ChEBI
+bacteriocin isk-1,,,label only
+bafilomycin,,,label only
+balhimycin,,,label only
+bambermycin,CHEBI:28908,bambermycin,ChEBI
+bamicetin,,,label only
+bandamycin,,,label only
+barium chloride,CHEBI:63317,barium chloride,ChEBI
+beef extract,,,label only
+benzamide,CHEBI:28179,benzamide,ChEBI
+benzene,CHEBI:16716,benzene,ChEBI
+benzoate,CHEBI:16150,benzoate,ChEBI
+benzoin,CHEBI:17682,benzoin,ChEBI
+benzyl alcohol,CHEBI:22743,benzyl alcohol,ChEBI
+benzylamine,CHEBI:40538,benzylamine,ChEBI
+berninamycin,,,label only
+beta lactose,CHEBI:36218,beta-lactose,ChEBI
+beta-alanine,CHEBI:16958,beta-alanine,ChEBI
+beta-cyclodextrin,CHEBI:495055,beta-cyclodextrin,ChEBI
+beta-d-allose,CHEBI:40656,beta-d-allose,ChEBI
+beta-d-fructofuranose,CHEBI:28645,beta-d-fructofuranose,ChEBI
+beta-d-fucose,CHEBI:27442,beta-d-fucose,ChEBI
+beta-d-galacto-pyranosyl-d-arabinose,CHEBI:73916,beta-d-galacto-pyranosyl-d-arabinose,ChEBI
+beta-d-galactoside,CHEBI:28034,beta-d-galactoside,ChEBI
+beta-d-glucan,CHEBI:28793,beta-d-glucan,ChEBI
+beta-d-glucose,CHEBI:15903,beta-d-glucose,ChEBI
+beta-d-glucuronic acid,CHEBI:28860,beta-d-glucuronic acid,ChEBI
+beta-d-xylose,CHEBI:28161,beta-d-xylose,ChEBI
+beta-ethynylserine,CHEBI:144833,beta-ethynylserine,ChEBI
+beta-gentiobiose,CHEBI:71422,beta-gentiobiose,ChEBI
+beta-hydroxybutyrate,CHEBI:8295,beta-hydroxybutyrate,ChEBI
+beta-lactose,CHEBI:36218,beta-lactose,ChEBI
+beta-lipomycin,,,label only
+beta-phenylethylamine,CHEBI:18397,beta-phenylethylamine,ChEBI
+betaine,CHEBI:17750,betaine,ChEBI
+bicyclomycin,CHEBI:60584,bicyclomycin,ChEBI
+bile acid,CHEBI:3098,bile acid,ChEBI
+biotin,CHEBI:15956,biotin,ChEBI
+biphenyl,CHEBI:17097,biphenyl,ChEBI
+bis(2-ethylhexyl)phthalate,CHEBI:17747,bis(2-ethylhexyl)phthalate,ChEBI
+bis-4-nitrophenyl phosphate,CHEBI:3122,bis-4-nitrophenyl phosphate,ChEBI
+bis-4-nitrophenyl-phenyl phosphonate,CHEBI:91050,bis-4-nitrophenyl-phenyl phosphonate,ChEBI
+bis-4-nitrophenyl-phosphorylcholine,CHEBI:55394,bis-4-nitrophenyl-phosphorylcholine,ChEBI
+blasticidin,CHEBI:22905,blasticidin,ChEBI
+blasticidin a,,,label only
+blasticidin s,CHEBI:15353,blasticidin s,ChEBI
+bleomycin,CHEBI:22907,bleomycin,ChEBI
+bleomycin a5,CHEBI:78160,bleomycin a5,ChEBI
+blood,,,label only
+bluensomycin,,,label only
+boromycin,CHEBI:77880,boromycin,ChEBI
+borrelidin,CHEBI:78661,borrelidin,ChEBI
+bottromycin,,,label only
+bromosuccinate,CHEBI:73706,bromosuccinate,ChEBI
+bryamycin,,,label only
+butamine,,,label only
+butan-1-amine,CHEBI:43799,butan-1-amine,ChEBI
+butanamide,CHEBI:50724,butanamide,ChEBI
+"butane-1,4-diol",CHEBI:41189,"butane-1,4-diol",ChEBI
+butanol,CHEBI:28885,butanol,ChEBI
+butyrate,CHEBI:17968,butyrate,ChEBI
+butyricin 7423,,,label only
+calcium malate,,,label only
+calcium(2+),CHEBI:29108,calcium(2+),ChEBI
+camphomycin,,,label only
+canarius,,,label only
+candimycin,,,label only
+candiplanecin,,,label only
+canthaxanthin,CHEBI:3362,canthaxanthin,ChEBI
+capreomycin,CHEBI:3371,capreomycin,ChEBI
+capric acid,CHEBI:30813,capric acid,ChEBI
+carbapenem,CHEBI:46765,carbapenem,ChEBI
+carbenicillin,CHEBI:3393,carbenicillin,ChEBI
+carbomycin,,,label only
+carbon dioxide,CHEBI:16526,carbon dioxide,ChEBI
+carbon disulfide,CHEBI:23012,carbon disulfide,ChEBI
+carbon monoxide,CHEBI:17245,carbon monoxide,ChEBI
+carboxymethylcellulose,CHEBI:85146,carboxymethylcellulose,ChEBI
+carcinomycin,,,label only
+carminate,CHEBI:149531,carminate,ChEBI
+carminomycin,,,label only
+carnitine,CHEBI:17126,dl-carnitine,ChEBI
+carotenoid,CHEBI:23044,carotenoid,ChEBI
+carrageenan,CHEBI:3435,carrageenan,ChEBI
+caryomycin,,,label only
+casamino acids,,,label only
+"casamino acids (0.01 %, w/v)",,,label only
+casein,,,label only
+casein hydrolysate,,,label only
+casitone,,,label only
+catechol,CHEBI:18135,catechol,ChEBI
+cationic chitosan,CHEBI:57704,cationic chitosan,ChEBI
+cefaclor,CHEBI:3478,cefaclor,ChEBI
+cefadroxil,CHEBI:3479,cefadroxil,ChEBI
+cefaloridine,CHEBI:3537,cefaloridine,ChEBI
+cefalotin,CHEBI:124991,cefalotin,ChEBI
+cefamandole,CHEBI:3480,cefamandole,ChEBI
+cefazolin,CHEBI:474053,cefazolin,ChEBI
+cefepime,CHEBI:478164,cefepime,ChEBI
+cefixime,CHEBI:472657,cefixime,ChEBI
+cefminox,CHEBI:135817,cefminox,ChEBI
+cefoperazone,CHEBI:3493,cefoperazone,ChEBI
+cefotaxime,CHEBI:204928,cefotaxime,ChEBI
+cefotaxime sodium,CHEBI:3498,cefotaxime sodium,ChEBI
+cefotetan,CHEBI:3499,cefotetan,ChEBI
+cefotiam,CHEBI:355510,cefotiam,ChEBI
+cefoxitin,CHEBI:209807,cefoxitin,ChEBI
+cefpodoxime,CHEBI:3504,cefpodoxime,ChEBI
+cefprozil,CHEBI:3506,cefprozil,ChEBI
+ceftazidime,CHEBI:3508,ceftazidime,ChEBI
+ceftriaxone,CHEBI:29007,ceftriaxone,ChEBI
+cefuroxime,CHEBI:3515|CHEBI:3517,,ambiguous label
+cefuroxime sodium,CHEBI:3517,cefuroxime sodium,ChEBI
+celesticetin,CHEBI:156421,celesticetin,ChEBI
+cellobiose,CHEBI:17057,cellobiose,ChEBI
+cellocidin,CHEBI:51763,cellocidin,ChEBI
+cellostatin,,,label only
+cellotetraose,CHEBI:62974,cellotetraose,ChEBI
+cellotriose,CHEBI:3528,cellotriose,ChEBI
+cellulose,CHEBI:62968,cellulose,ChEBI
+cephalexin,CHEBI:3534,cephalexin,ChEBI
+cephalosporin,CHEBI:23066,cephalosporin,ChEBI
+cephalothin,CHEBI:3542,cephalothin,ChEBI
+cephamycin a,,,label only
+cephamycin b,,,label only
+cephamycin c,CHEBI:3543,cephamycin c,ChEBI
+cephradine,CHEBI:3547,cephradine,ChEBI
+cervicarcin,,,label only
+cetocycline,,,label only
+cetrimide,CHEBI:3565,cetrimide,ChEBI
+champamycin b,,,label only
+chaninin,,,label only
+chartreusin,CHEBI:3580,chartreusin,ChEBI
+chitin,CHEBI:17029,chitin,ChEBI
+chitosan,CHEBI:16261,chitosan,ChEBI
+chloramphenicol,CHEBI:17548|CHEBI:17698,,ambiguous label
+chlorate,CHEBI:49709,chlorate,ChEBI
+chloridazon,CHEBI:81838,chloridazon,ChEBI
+chlororaphin,,,label only
+chlorothricin,,,label only
+chlortetracyclin,CHEBI:27644,chlortetracyclin,ChEBI
+chlortetracycline,CHEBI:27644,chlortetracyclin,ChEBI
+cholesterol,CHEBI:16113,cholesterol,ChEBI
+choline,CHEBI:15354,choline,ChEBI
+chondroitin sulfate,CHEBI:37397,chondroitin sulfate,ChEBI
+chromate,CHEBI:35404,chromate,ChEBI
+chromomycin a3,CHEBI:34638,chromomycin a3,ChEBI
+cinerubin a,,,label only
+cinerubin r,,,label only
+cinnamate,CHEBI:23248,cinnamate,ChEBI
+cinnamycin,CHEBI:141991,cinnamycin,ChEBI
+cinoxacin,CHEBI:3716,cinoxacin,ChEBI
+ciprofloxacin,CHEBI:100241,ciprofloxacin,ChEBI
+cis-aconitate,CHEBI:16383,cis-aconitate,ChEBI
+cis-beta-carboxyacrylamidine,,,label only
+citraconate,CHEBI:30719,citraconate,ChEBI
+citramalate,CHEBI:13997,citramalate,ChEBI
+citramalic acid,,,label only
+citrate,CHEBI:16947,citrate,ChEBI
+citric acid,CHEBI:53258,sodium citrate,ChEBI
+citromycin,,,label only
+citrulline,CHEBI:18211,citrulline,ChEBI
+cladomycin,,,label only
+clarithromycin,CHEBI:3732,clarithromycin,ChEBI
+clavulanate,CHEBI:487869,clavulanate,ChEBI
+clavulanic acid,CHEBI:48947,clavulanic acid,ChEBI
+clindamycin,CHEBI:3745,clindamycin,ChEBI
+clofazimine,CHEBI:3749,clofazimine,ChEBI
+cloxacillin,CHEBI:49566,cloxacillin,ChEBI
+co-trimoxazole,CHEBI:3770,co-trimoxazole,ChEBI
+cobalamin,CHEBI:30411,cobalamin,ChEBI
+cobalt dichloride,CHEBI:35696,cobalt dichloride,ChEBI
+coconut oil,,,label only
+coformycin,CHEBI:16213,coformycin,ChEBI
+colistin,CHEBI:37943,colistin,ChEBI
+colistin sulfate,,,label only
+collagen,CHEBI:3815,collagen,ChEBI
+collinomycin,,,label only
+concanamycin a,CHEBI:73167,concanamycin a,ChEBI
+congocidin,,,label only
+corn oil,,,label only
+coumarate,CHEBI:23399,coumarate,ChEBI
+coumermycin a1,CHEBI:3907,coumermycin a1,ChEBI
+crab shell chitin,,,label only
+creatine,CHEBI:16919,creatine,ChEBI
+creatinine,CHEBI:16737,creatinine,ChEBI
+crotonate,CHEBI:35899,crotonate,ChEBI
+crude oil,,,label only
+crystalline cellulose,,,label only
+curamycin a,CHEBI:71987,curamycin a,ChEBI
+cyclodextrin,CHEBI:23456,cyclodextrin,ChEBI
+cycloheximide,CHEBI:27641,cycloheximide,ChEBI
+cycloviracin b1,,,label only
+cycloviracin b2,,,label only
+cystargin,,,label only
+cysteine,CHEBI:15356,cysteine,ChEBI
+cystine,CHEBI:17376,cystine,ChEBI
+cytochrome,CHEBI:4056,cytochrome,ChEBI
+cytosine,CHEBI:16040,cytosine,ChEBI
+cytovaricin,,,label only
+cytovirin,,,label only
+d-adonitol,CHEBI:15963,ribitol,ChEBI
+d-alanine,CHEBI:15570,d-alanine,ChEBI
+d-alloisoleucine zwitterion,CHEBI:85306,d-alloisoleucine zwitterion,ChEBI
+d-arabinonate,CHEBI:16157,d-arabinonate,ChEBI
+d-arabinose,CHEBI:17108,d-arabinose,ChEBI
+d-arabitol,CHEBI:18333|CHEBI:18403,,ambiguous label
+d-aspartate,CHEBI:29990,d-aspartate,ChEBI
+d-cycloserine,CHEBI:40009,d-cycloserine,ChEBI
+d-fructose,CHEBI:15824|CHEBI:17634|CHEBI:48095|CHEBI:78697,,ambiguous label
+d-fructose 6-phosphate,CHEBI:78697,d-fructose 6-phosphate,ChEBI
+d-fucose,CHEBI:28847,d-fucose,ChEBI
+d-galactonate,CHEBI:12931,d-galactonate,ChEBI
+d-galactonic acid lactone,CHEBI:15895,d-galactonic acid lactone,ChEBI
+d-galactose,CHEBI:12936,d-galactose,ChEBI
+d-galacturonic acid,CHEBI:18024,d-galacturonic acid,ChEBI
+d-glucarate,CHEBI:30612,d-glucarate,ChEBI
+d-gluconate,CHEBI:18391|CHEBI:8391,,ambiguous label
+d-glucosamine,CHEBI:17315,d-glucosamine,ChEBI
+d-glucosaminic acid,CHEBI:17784,d-glucosaminic acid,ChEBI
+d-glucose,CHEBI:17234|CHEBI:17634,,ambiguous label
+d-glucose 6-phosphate,CHEBI:14314,d-glucose 6-phosphate,ChEBI
+d-glucuronate,CHEBI:15748,d-glucuronate,ChEBI
+d-glucuronolactone,CHEBI:18268,d-glucuronolactone,ChEBI
+d-glyceraldehyde,CHEBI:17378,d-glyceraldehyde,ChEBI
+d-glycerate,CHEBI:16659,d-glycerate,ChEBI
+d-histidine,CHEBI:27947,d-histidine,ChEBI
+d-lactate,,,label only
+d-lactic acid methyl ester,,,label only
+d-leucine,CHEBI:28225,d-leucine,ChEBI
+d-lyxose,CHEBI:62318,d-lyxose,ChEBI
+d-malate,CHEBI:15588,d-malate,ChEBI
+d-maltose,CHEBI:17306,maltose,ChEBI
+d-mannitol,CHEBI:16899,d-mannitol,ChEBI
+d-mannose,CHEBI:16024,d-mannose,ChEBI
+d-methionine,CHEBI:16867,d-methionine,ChEBI
+d-ornithine,CHEBI:16176,d-ornithine,ChEBI
+d-proline,CHEBI:16313,d-proline,ChEBI
+d-psicose,CHEBI:27605,d-psicose,ChEBI
+d-rhamnose,CHEBI:63150,d-rhamnose,ChEBI
+"d-ribono-1,4-lactone",CHEBI:74168,"d-ribono-1,4-lactone",ChEBI
+d-ribose,CHEBI:16988|CHEBI:33942,,ambiguous label
+d-saccharate,CHEBI:33801,d-saccharate,ChEBI
+d-salicin,CHEBI:17814,salicin,ChEBI
+d-serine,CHEBI:16523,d-serine,ChEBI
+d-sorbitol,CHEBI:17924,d-sorbitol,ChEBI
+d-sorbose,CHEBI:17317,d-sorbose,ChEBI
+d-tagatose,CHEBI:16443,d-tagatose,ChEBI
+d-tartrate,CHEBI:30927,d-tartrate,ChEBI
+d-threonine,CHEBI:16398,d-threonine,ChEBI
+d-trehalose,CHEBI:16551,d-trehalose,ChEBI
+d-tryptophan,CHEBI:16296,d-tryptophan,ChEBI
+d-valine,CHEBI:27477,d-valine,ChEBI
+d-xylose,CHEBI:65327,d-xylose,ChEBI
+dactimicin,CHEBI:81430,dactimicin,ChEBI
+daidzein,CHEBI:28197,daidzein,ChEBI
+danomycin,,,label only
+danubomycin,,,label only
+daptomycin,CHEBI:600103,daptomycin,ChEBI
+daunorubicin,CHEBI:41977,daunorubicin,ChEBI
+dealanylascamycin,,,label only
+decane,CHEBI:41808,decane,ChEBI
+decanoate,CHEBI:27689,decanoate,ChEBI
+decaplanin,,,label only
+decoyinine,,,label only
+demecycline,,,label only
+deoxycholic acid,CHEBI:28834,deoxycholic acid,ChEBI
+desferrioxamine,CHEBI:50453,desferrioxamine,ChEBI
+desideus,,,label only
+destomycin,,,label only
+destomycin a,CHEBI:4454,destomycin a,ChEBI
+dextran,CHEBI:52071,dextran,ChEBI
+dextrin,CHEBI:23652,dextrin,ChEBI
+diacetyl,CHEBI:16583,diacetyl,ChEBI
+diammonium hydrogen phosphate,CHEBI:63051,diammonium hydrogen phosphate,ChEBI
+dibenzofuran,CHEBI:28145,dibenzofuran,ChEBI
+diethylamine,CHEBI:85259,diethylamine,ChEBI
+digitonin,CHEBI:27729,digitonin,ChEBI
+dihydrogen,CHEBI:18276,dihydrogen,ChEBI
+dihydrostreptomycin,CHEBI:38291,dihydrostreptomycin,ChEBI
+dihydroxyacetone,CHEBI:16016,dihydroxyacetone,ChEBI
+dimethyl disulfide,CHEBI:4608,dimethyl disulfide,ChEBI
+dimethyl sulfide,CHEBI:17437,dimethyl sulfide,ChEBI
+dimethyl sulfoxide,CHEBI:28262,dimethyl sulfoxide,ChEBI
+dimethylamine,CHEBI:17170,dimethylamine,ChEBI
+dinitrogen,CHEBI:17997,dinitrogen,ChEBI
+dinitrogen oxide,CHEBI:17045,dinitrogen oxide,ChEBI
+dioxygen,CHEBI:15379,dioxygen,ChEBI
+diphenylamine,CHEBI:4640,diphenylamine,ChEBI
+dipic acid,,,label only
+disodium (s)-malate,CHEBI:91261,disodium (s)-malate,ChEBI
+disodium fumarate,CHEBI:115156,disodium fumarate,ChEBI
+disodium malate,CHEBI:91260,disodium malate,ChEBI
+dithionite,CHEBI:42160,dithionite,ChEBI
+dithionitrobenzoic acid,CHEBI:86228,dithionitrobenzoic acid,ChEBI
+diydrogen,CHEBI:18276,dihydrogen,ChEBI
+dl-2-gamma-aminobutyrate,,,label only
+dl-alanine,CHEBI:16449,alanine,ChEBI
+dl-carnitine,CHEBI:17126,dl-carnitine,ChEBI
+dl-lactate,CHEBI:24996,lactate,ChEBI
+dl-octopamine,,,label only
+dna,CHEBI:16991,dna,ChEBI
+dnase agar,,,label only
+docosane,CHEBI:46050,docosane,ChEBI
+dodecane,CHEBI:28817,dodecane,ChEBI
+dodecanoate,CHEBI:18262,dodecanoate,ChEBI
+dopsisamine,,,label only
+doripenem,CHEBI:135928,doripenem,ChEBI
+dotriacontane,CHEBI:36020,dotriacontane,ChEBI
+doxorubicin,CHEBI:28748,doxorubicin,ChEBI
+doxycycline,CHEBI:50845,doxycycline,ChEBI
+dried grass extract,,,label only
+durhamycin,,,label only
+dynemicin,,,label only
+echinomycin,CHEBI:80052,echinomycin,ChEBI
+efrotomycin,,,label only
+egg yolk,,,label only
+elaiophylin,CHEBI:77879,elaiophylin,ChEBI
+elastin,CHEBI:4767,elastin,ChEBI
+elemental sulfur,CHEBI:33403,elemental sulfur,ChEBI
+enoxacin,CHEBI:157175,enoxacin,ChEBI
+enrofloxacin,CHEBI:35720,enrofloxacin,ChEBI
+enteromycin,,,label only
+ericamycin,,,label only
+ertapenem,CHEBI:404903,ertapenem,ChEBI
+erythritol,CHEBI:17113,erythritol,ChEBI
+erythromycin,CHEBI:48923,erythromycin,ChEBI
+erythromycin a,CHEBI:42355,erythromycin a,ChEBI
+erythromycin b,CHEBI:28196,erythromycin b,ChEBI
+erythrose,CHEBI:33946,erythrose,ChEBI
+erythrulose,CHEBI:23958,erythrulose,ChEBI
+esculin,CHEBI:4853,esculin,ChEBI
+esculin ferric citrate,,,label only
+esculin hydrolysate,,,label only
+etabetacin,,,label only
+etamycin,,,label only
+ethambutol,CHEBI:4877,ethambutol,ChEBI
+ethanol,CHEBI:16236,ethanol,ChEBI
+ethanolamine,CHEBI:16000,ethanolamine,ChEBI
+ethionamide,CHEBI:4885,ethionamide,ChEBI
+ethylamine,CHEBI:15862,ethylamine,ChEBI
+ethylbenzene,CHEBI:16101,ethylbenzene,ChEBI
+ethylene,CHEBI:29362,ethylene,ChEBI
+ethylene glycol,CHEBI:30742,ethylene glycol,ChEBI
+"ethylenediamine-n,n'-disuccinic acid (edds)",,,label only
+ethylenediaminetetraacetatoferrate,CHEBI:30729,ethylenediaminetetraacetatoferrate,ChEBI
+eurocidin,,,label only
+everninomicin,CHEBI:29581,everninomicin,ChEBI
+exfoliatin,,,label only
+exopolysaccharide,CHEBI:72813,exopolysaccharide,ChEBI
+fe(iii) citrate,,,label only
+feldamycin,,,label only
+fermented rumen extract,,,label only
+ferric citrate,CHEBI:31605,ferric citrate,ChEBI
+ferric iron,CHEBI:29034,ferric iron,ChEBI
+ferric oxide,CHEBI:50819,ferric oxide,ChEBI
+ferrihydrite,,,label only
+ferrioxamine e,,,label only
+ferrous ion,CHEBI:29033,ferrous ion,ChEBI
+ferrous sulfate,CHEBI:75832,ferrous sulfate,ChEBI
+ferroverdin,,,label only
+ferulate,CHEBI:29749,ferulate,ChEBI
+fervenulin,,,label only
+fibrin,CHEBI:5054,fibrin,ChEBI
+ficellomycin,CHEBI:156531,ficellomycin,ChEBI
+fidaxomicin,CHEBI:68590,fidaxomicin,ChEBI
+filipin,CHEBI:83267,filipin,ChEBI
+flavensomycin,,,label only
+flavin adenine dinucleotide,,,label only
+flavofungin,,,label only
+fleroxacin,CHEBI:31810,fleroxacin,ChEBI
+florfenicol,CHEBI:87185,florfenicol,ChEBI
+fluorene,CHEBI:28266,fluorene,ChEBI
+fluorescein,CHEBI:31624,fluorescein,ChEBI
+fluoroacetate,CHEBI:18172,fluoroacetate,ChEBI
+fluostatin b,,,label only
+fluostatin c,,,label only
+folate,CHEBI:62501,folate,ChEBI
+formaldehyde,CHEBI:16842,formaldehyde,ChEBI
+formamicin,,,label only
+formamide,CHEBI:16397,formamide,ChEBI
+formate,CHEBI:15740,formate,ChEBI
+formycin,CHEBI:24088,formycin,ChEBI
+fortimicin b,,,label only
+fosfomycin,CHEBI:28915,fosfomycin,ChEBI
+fradicin,,,label only
+framycetin,CHEBI:7508,framycetin,ChEBI
+fructose,CHEBI:28757,fructose,ChEBI
+fucoidan,CHEBI:5181,fucoidan,ChEBI
+fucose,CHEBI:33984,fucose,ChEBI
+fumarate,CHEBI:29806,fumarate,ChEBI
+fungichromin,CHEBI:31639,fungichromin,ChEBI
+furaxone,,,label only
+furazolidone,CHEBI:5195,furazolidone,ChEBI
+fusidate,CHEBI:71321,fusidate,ChEBI
+galactan,CHEBI:37165,galactan,ChEBI
+galactarate,CHEBI:16537|CHEBI:35390,,ambiguous label
+galactitol,CHEBI:16813,galactitol,ChEBI
+galactomannan,CHEBI:27680,galactomannan,ChEBI
+galactonate,CHEBI:24148,galactonate,ChEBI
+galactose,CHEBI:28260,galactose,ChEBI
+galacturonate,CHEBI:24175,galacturonate,ChEBI
+gallate,CHEBI:16918,gallate,ChEBI
+gamma-aminobutyric acid,CHEBI:16865,gamma-aminobutyric acid,ChEBI
+gamma-cyclodextrin,CHEBI:495056,gamma-cyclodextrin,ChEBI
+gamma-l-glutamate-4-nitroanilide,,,label only
+gardimycin,,,label only
+gelatin,CHEBI:5291,gelatin,ChEBI
+gelatin hydrolyzed,CHEBI:5291,gelatin,ChEBI
+geldanamycin,CHEBI:5292,geldanamycin,ChEBI
+gellan gum,CHEBI:85248,gellan gum,ChEBI
+gentamicin,CHEBI:17833,gentamicin,ChEBI
+gentamicin c2b,CHEBI:81283,gentamicin c2b,ChEBI
+gentiobiose,CHEBI:28066,gentiobiose,ChEBI
+gentisate,CHEBI:58044,gentisate,ChEBI
+geomycin,,,label only
+geosmin,CHEBI:46703,geosmin,ChEBI
+glebomycin,,,label only
+glucomannan,CHEBI:17020,glucomannan,ChEBI
+gluconate,CHEBI:24265,gluconate,ChEBI
+glucosamine,CHEBI:5417,glucosamine,ChEBI
+glucose,CHEBI:17234,glucose,ChEBI
+glucose 1-phosphate,CHEBI:29042,glucose 1-phosphate,ChEBI
+glucuronamide,CHEBI:32323,glucuronamide,ChEBI
+glucuronate,CHEBI:24297,glucuronate,ChEBI
+glufosinate,CHEBI:52136,glufosinate,ChEBI
+glutamate,CHEBI:29987,glutamate,ChEBI
+glutamine,CHEBI:28300,glutamine,ChEBI
+glutamyl-glutamic acid,CHEBI:5390,glutamyl-glutamic acid,ChEBI
+glutarate,CHEBI:17859|CHEBI:30921,,ambiguous label
+glutaric acid,CHEBI:17859,glutaric acid,ChEBI
+glutathione,CHEBI:16856,glutathione,ChEBI
+glutathione oxidized,CHEBI:16856,glutathione,ChEBI
+glycerate,CHEBI:33871,glycerate,ChEBI
+glycerol,CHEBI:15978|CHEBI:17754,,ambiguous label
+glycerol 1-phosphate,CHEBI:14336,glycerol 1-phosphate,ChEBI
+glycerol 3-phosphate,CHEBI:15978,glycerol 3-phosphate,ChEBI
+glycine,CHEBI:15428,glycine,ChEBI
+glycine 1%,CHEBI:15428,glycine,ChEBI
+glycine 2-naphthylamide,CHEBI:90347,glycine 2-naphthylamide,ChEBI
+glycine-proline,CHEBI:70744,glycine-proline,ChEBI
+glycogen,CHEBI:28087,glycogen,ChEBI
+glycol,CHEBI:13643,glycol,ChEBI
+glycolate,CHEBI:29805,glycolate,ChEBI
+glycyl l-aspartic acid,CHEBI:73804,glycyl l-aspartic acid,ChEBI
+glycyl-l-bromosuccinic glutamic acid,,,label only
+glycyl-l-glutamate,CHEBI:73784,glycyl-l-glutamate,ChEBI
+glycyl-l-proline,CHEBI:70744,glycine-proline,ChEBI
+glycylglycine,CHEBI:17201,glycylglycine,ChEBI
+glycylglycylglycine,CHEBI:63961,glycylglycylglycine,ChEBI
+glyoxylate,CHEBI:36655,glyoxylate,ChEBI
+goethite,,,label only
+gramicidin,,,label only
+gramicidin s,CHEBI:5530,gramicidin s,ChEBI
+granaticin,CHEBI:5533,granaticin,ChEBI
+grasseriomycin,,,label only
+grisamine,,,label only
+grisemycin,,,label only
+griseolutein a,,,label only
+griseolutein b,,,label only
+griseoviridin,,,label only
+guaiacol,CHEBI:28591,guaiacol,ChEBI
+guamecycline,CHEBI:135854,guamecycline,ChEBI
+guanidinium chloride,CHEBI:32735,guanidinium chloride,ChEBI
+guanine,CHEBI:16235,guanine,ChEBI
+guar gum,,,label only
+halomicin,,,label only
+helixin,CHEBI:69370,helixin,ChEBI
+hemicellulose,CHEBI:61266,hemicellulose,ChEBI
+henicosane,CHEBI:32931,henicosane,ChEBI
+hentriacontane,CHEBI:5659,hentriacontane,ChEBI
+heparin,CHEBI:28304,heparin,ChEBI
+heptacosane,CHEBI:32941,heptacosane,ChEBI
+heptadecane,CHEBI:16148,heptadecane,ChEBI
+heptane,CHEBI:43098,heptane,ChEBI
+heptanoate,CHEBI:32362,heptanoate,ChEBI
+hexacosane,CHEBI:32940,hexacosane,ChEBI
+hexadecane,CHEBI:45296,hexadecane,ChEBI
+hexadecanoate,CHEBI:7896,hexadecanoate,ChEBI
+hexane,CHEBI:29021,hexane,ChEBI
+hexanoate,CHEBI:17120,hexanoate,ChEBI
+hexatriacontane,CHEBI:72688,hexatriacontane,ChEBI
+hippurate,CHEBI:606565,hippurate,ChEBI
+histamine,CHEBI:18295,histamine,ChEBI
+histidine,CHEBI:27570,histidine,ChEBI
+hitachimycin,,,label only
+hopanoid,CHEBI:51963,hopanoid,ChEBI
+hortesin,,,label only
+hydantoin,CHEBI:27612,hydantoin,ChEBI
+hydrogen,CHEBI:49637,hydrogen,ChEBI
+hydrogen sulfide,CHEBI:16136,hydrogen sulfide,ChEBI
+hydrogencarbonate,CHEBI:17544,hydrogencarbonate,ChEBI
+hydroxy-l-proline,,,label only
+hydroxybutanoic acid,CHEBI:24684,hydroxybutanoic acid,ChEBI
+hydroxyethylcellulose,CHEBI:85249,hydroxyethylcellulose,ChEBI
+hydroxyproline,CHEBI:24741,hydroxyproline,ChEBI
+hydroxystreptomycin,CHEBI:24750,hydroxystreptomycin,ChEBI
+hygromycin,CHEBI:24753,hygromycin,ChEBI
+hygromycin a,CHEBI:69414,hygromycin a,ChEBI
+hypoxanthine,CHEBI:17368,hypoxanthine,ChEBI
+icosane,CHEBI:43619,icosane,ChEBI
+imipenem,CHEBI:471744,imipenem,ChEBI
+indigo carmine,CHEBI:31695,indigo carmine,ChEBI
+indigoidine,CHEBI:79296,indigoidine,ChEBI
+indochrome,,,label only
+indole,CHEBI:35581,indole,ChEBI
+indole-3-acetate,CHEBI:30854,indole-3-acetate,ChEBI
+indole-3-acetic acid,CHEBI:16411,acetic acid,ChEBI
+indolmycin,CHEBI:79394,indolmycin,ChEBI
+indoxyl acetate,,,label only
+ingramycin,,,label only
+inosine,CHEBI:17596,inosine,ChEBI
+inositol,CHEBI:17268,myo-inositol,ChEBI
+inulin,CHEBI:15443,inulin,ChEBI
+inuline,CHEBI:2759,inuline,ChEBI
+iodide,CHEBI:16382,iodide,ChEBI
+iota-carrageenan,CHEBI:37168,iota-carrageenan,ChEBI
+iron,CHEBI:18248,iron,ChEBI
+iron trichloride,CHEBI:30808,iron trichloride,ChEBI
+isepamicin,CHEBI:37951,isepamicin,ChEBI
+isobutanol,CHEBI:46645,isobutanol,ChEBI
+isobutyrate,CHEBI:48944,isobutyrate,ChEBI
+isocaproate,CHEBI:74904,isocaproate,ChEBI
+isocitrate,CHEBI:16087,isocitrate,ChEBI
+isoleucine,CHEBI:24898,isoleucine,ChEBI
+isoorientin,CHEBI:17965,isoorientin,ChEBI
+isophthalate,CHEBI:30803,isophthalate,ChEBI
+isovalerate,CHEBI:48942,isovalerate,ChEBI
+isovitexin,CHEBI:18330,isovitexin,ChEBI
+itaconate,CHEBI:17240,itaconate,ChEBI
+kanamycin,CHEBI:6104,kanamycin,ChEBI
+kanchanomycin,,,label only
+kappa-carrageenan,CHEBI:10583,kappa-carrageenan,ChEBI
+karaya gum,,,label only
+kasugamycin,CHEBI:81419,kasugamycin,ChEBI
+keratin,,,label only
+ketomycin,,,label only
+kijanimicin,,,label only
+kynurenine,CHEBI:28683,kynurenine,ChEBI
+"l-2,4-diaminobutyrate",CHEBI:16028,"l-2,4-diaminobutyrate",ChEBI
+l-alaninamide,CHEBI:21217,l-alaninamide,ChEBI
+l-alanine,CHEBI:16977,l-alanine,ChEBI
+l-alanine 4-nitroanilide,,,label only
+l-alanyl-l-alanine 2-naphthylamide,CHEBI:90611,l-alanyl-l-alanine 2-naphthylamide,ChEBI
+l-alanylglycine,CHEBI:73786,l-alanylglycine,ChEBI
+l-aniline-4-nitroanilide,,,label only
+l-arabinose,CHEBI:30849,l-arabinose,ChEBI
+l-arabito,,,label only
+l-arabitol,CHEBI:18403,l-arabitol,ChEBI
+l-arginine,CHEBI:16467,l-arginine,ChEBI
+l-arginine-2-naphthylamide,CHEBI:90350,l-arginine-2-naphthylamide,ChEBI
+l-asparagin,,,label only
+l-asparagine,CHEBI:17196,l-asparagine,ChEBI
+l-aspartate,CHEBI:29991,l-aspartate,ChEBI
+l-carnitine,CHEBI:16347,l-carnitine,ChEBI
+l-citrulline,CHEBI:16349,l-citrulline,ChEBI
+l-cysteic acid,CHEBI:17285,l-cysteic acid,ChEBI
+l-cysteine,CHEBI:17561,l-cysteine,ChEBI
+l-cysteine 2-naphthylamide,CHEBI:90426,l-cysteine 2-naphthylamide,ChEBI
+l-cystine,CHEBI:16283,l-cystine,ChEBI
+l-fructose,CHEBI:28120,l-fructose,ChEBI
+l-fucose,CHEBI:18287,l-fucose,ChEBI
+l-galactonate,CHEBI:53071,l-galactonate,ChEBI
+l-galactonic acid gamma-lactone,CHEBI:17464,l-galactonic acid gamma-lactone,ChEBI
+l-glutamate,CHEBI:29985|CHEBI:29988,,ambiguous label
+l-glutamate-gamma-3-carboxy-4-nitroanilide,,,label only
+l-glutamine,CHEBI:18050,l-glutamine,ChEBI
+l-glutamyl-l-glutamic acid 2-naphthylamide,CHEBI:90727,l-glutamyl-l-glutamic acid 2-naphthylamide,ChEBI
+l-glycine,,,label only
+l-histidine,CHEBI:15971,l-histidine,ChEBI
+l-histidine 2-naphthylamide,CHEBI:90447,l-histidine 2-naphthylamide,ChEBI
+l-homoserine,CHEBI:15699,l-homoserine,ChEBI
+l-inositol,CHEBI:27374,l-inositol,ChEBI
+l-isoleucine,CHEBI:17191,l-isoleucine,ChEBI
+l-lactate,,,label only
+l-leucine,CHEBI:15603,l-leucine,ChEBI
+l-leucine 2-naphthylamide,CHEBI:90476,l-leucine 2-naphthylamide,ChEBI
+l-leucylglycine 2-naphthylamide,CHEBI:90741,l-leucylglycine 2-naphthylamide,ChEBI
+l-lysine,CHEBI:18019,l-lysine,ChEBI
+l-lysine 2-naphthylamide,CHEBI:90478,l-lysine 2-naphthylamide,ChEBI
+l-lyxose,CHEBI:62320,l-lyxose,ChEBI
+l-malate,CHEBI:15589,l-malate,ChEBI
+l-mannitol,CHEBI:38030,l-mannitol,ChEBI
+l-methionine,CHEBI:16643,l-methionine,ChEBI
+l-norleucine,CHEBI:18347,l-norleucine,ChEBI
+l-ornithine,CHEBI:15729,l-ornithine,ChEBI
+l-phenylalanine,CHEBI:17295,l-phenylalanine,ChEBI
+l-phenylalanine 2-naphthylamide,CHEBI:90599,l-phenylalanine 2-naphthylamide,ChEBI
+l-proline,CHEBI:17203,l-proline,ChEBI
+l-proline 2-naphthylamide,CHEBI:90600,l-proline 2-naphthylamide,ChEBI
+l-proline-4-nitroanilide,,,label only
+l-pyroglutamate,CHEBI:57606,l-pyroglutamate,ChEBI
+l-pyroglutamic acid,CHEBI:18183,l-pyroglutamic acid,ChEBI
+l-pyroglutamic acid 2-naphthylamide,CHEBI:90601,l-pyroglutamic acid 2-naphthylamide,ChEBI
+l-rhamnose,CHEBI:62345,l-rhamnose,ChEBI
+l-serine,CHEBI:17115,l-serine,ChEBI
+l-serine 2-naphthylamide,CHEBI:90603,l-serine 2-naphthylamide,ChEBI
+l-sorbose,CHEBI:17266,l-sorbose,ChEBI
+l-sorbosone,,,label only
+l-tartrate,CHEBI:30924,l-tartrate,ChEBI
+l-threonine,CHEBI:16857,l-threonine,ChEBI
+l-tryptophan,CHEBI:16828,l-tryptophan,ChEBI
+l-tyrosine,CHEBI:17895,l-tyrosine,ChEBI
+l-tyrosine 2-naphthylamide,CHEBI:90607,l-tyrosine 2-naphthylamide,ChEBI
+l-valine,CHEBI:16414,l-valine,ChEBI
+l-valine 2-naphthylamide,CHEBI:90608,l-valine 2-naphthylamide,ChEBI
+l-xanthine,,,label only
+l-xylose,CHEBI:65328,l-xylose,ChEBI
+lactacystin,CHEBI:52722,lactacystin,ChEBI
+lactamide,CHEBI:75144,lactamide,ChEBI
+lactate,CHEBI:24996,lactate,ChEBI
+lactitol,CHEBI:75323,lactitol,ChEBI
+lactone,CHEBI:25000,lactone,ChEBI
+lactose,CHEBI:17716,lactose,ChEBI
+lactulose,CHEBI:6359,lactulose,ChEBI
+laminarin,CHEBI:6364,laminarin,ChEBI
+lancovutide,CHEBI:77834,lancovutide,ChEBI
+lecithin,CHEBI:61995,lecithin,ChEBI
+leucine,CHEBI:25017,leucine,ChEBI
+leucrose,CHEBI:79285,leucrose,ChEBI
+leucylglycine,CHEBI:74534,leucylglycine,ChEBI
+leupeptin,CHEBI:6426,leupeptin,ChEBI
+levofloxacin,CHEBI:63598,levofloxacin,ChEBI
+levorin,,,label only
+lichenin,CHEBI:6452,lichenin,ChEBI
+lignin,CHEBI:6457,lignin,ChEBI
+limocrocin,,,label only
+lincomycin,CHEBI:6472,lincomycin,ChEBI
+linezolid,CHEBI:63607,linezolid,ChEBI
+lipid,CHEBI:18059,lipid,ChEBI
+lipoate,CHEBI:30313,lipoate,ChEBI
+lipoxamycin,,,label only
+lithium chloride,CHEBI:48607,lithium chloride,ChEBI
+locust bean gum,,,label only
+lomefloxacin,CHEBI:116278,lomefloxacin,ChEBI
+lomofungin,,,label only
+lucimycin,CHEBI:135874,lucimycin,ChEBI
+lydimycin,,,label only
+lysine,CHEBI:25094,lysine,ChEBI
+lysocellin,,,label only
+lysostaphin,,,label only
+lyxose,CHEBI:25097,lyxose,ChEBI
+m-coumaric acid,CHEBI:32357,m-coumaric acid,ChEBI
+m-xylene,CHEBI:28488,m-xylene,ChEBI
+macrolide antibiotic,CHEBI:25105,macrolide antibiotic,ChEBI
+magnesium(2+),CHEBI:18420,magnesium(2+),ChEBI
+malate,CHEBI:25115,malate,ChEBI
+maleic acid,CHEBI:18300,maleic acid,ChEBI
+malonamide,CHEBI:48537,malonamide,ChEBI
+malonate,CHEBI:15792,malonate,ChEBI
+maltitol,CHEBI:68428,maltitol,ChEBI
+maltodextrin,CHEBI:25140,maltodextrin,ChEBI
+maltose,CHEBI:17306,maltose,ChEBI
+maltose hydrate,,,label only
+maltotriose,CHEBI:61993,maltotriose,ChEBI
+mandelate,CHEBI:25147,mandelate,ChEBI
+manganese,CHEBI:18291,manganese,ChEBI
+manganese dioxide,,,label only
+manganous ion,CHEBI:29035,manganous ion,ChEBI
+mannan,CHEBI:28808,mannan,ChEBI
+mannitol,CHEBI:29864|CHEBI:46050,,ambiguous label
+mannoic acid gamma-lactone,,,label only
+mannose,CHEBI:37684,mannose,ChEBI
+manumycin,CHEBI:29623,manumycin,ChEBI
+marinostatin,,,label only
+matamycin,,,label only
+meat extract,,,label only
+medicamycin,CHEBI:31845,midecamycin,ChEBI
+melanin,CHEBI:89634,melanin,ChEBI
+melezitose,CHEBI:6731,melezitose,ChEBI
+melibionic acid,CHEBI:75299,melibionic acid,ChEBI
+melibiose,CHEBI:28053,melibiose,ChEBI
+menaquinone,CHEBI:16374,menaquinone,ChEBI
+meropenem,CHEBI:43968,meropenem,ChEBI
+mesaconate,CHEBI:36986,mesaconate,ChEBI
+meso-tartrate,CHEBI:30928,meso-tartrate,ChEBI
+methacycline,CHEBI:6805,methacycline,ChEBI
+methane,CHEBI:16183,methane,ChEBI
+methanol,CHEBI:17790,methanol,ChEBI
+methicillin,CHEBI:6827,methicillin,ChEBI
+methionine,CHEBI:16811,methionine,ChEBI
+methyl (r)-lactate,CHEBI:74611,methyl (r)-lactate,ChEBI
+methyl alpha-d-galactoside,CHEBI:55507,methyl alpha-d-galactoside,ChEBI
+methyl alpha-d-glucopyranoside,CHEBI:320061,methyl alpha-d-glucopyranoside,ChEBI
+methyl alpha-d-mannoside,CHEBI:43943,methyl alpha-d-mannoside,ChEBI
+methyl alpha-d-xylopyranoside,CHEBI:74863,methyl beta-d-xylopyranoside,ChEBI
+methyl beta-d-galactoside,CHEBI:17540,methyl beta-d-galactoside,ChEBI
+methyl beta-d-glucopyranoside,CHEBI:320055,methyl beta-d-glucopyranoside,ChEBI
+methyl beta-d-glucuronic acid,,,label only
+methyl beta-d-mannoside,CHEBI:37656,methyl beta-d-mannoside,ChEBI
+methyl beta-d-xylopyranoside,CHEBI:74863,methyl beta-d-xylopyranoside,ChEBI
+methyl d-glucoside,CHEBI:37657,methyl d-glucoside,ChEBI
+methyl p-anisate,CHEBI:86903,methyl p-anisate,ChEBI
+methyl pyruvate,CHEBI:51850,methyl pyruvate,ChEBI
+methylamine,CHEBI:16830,methylamine,ChEBI
+methylene blue,CHEBI:6872,methylene blue,ChEBI
+methylenomycin a,,,label only
+methylmalonic acid,CHEBI:30860,methylmalonic acid,ChEBI
+metronidazole,CHEBI:6909,metronidazole,ChEBI
+mezlocillin,CHEBI:6919,mezlocillin,ChEBI
+midecamycin,CHEBI:31845,midecamycin,ChEBI
+miharamycin a,,,label only
+miharamycin b,,,label only
+milk,,,label only
+minimycin,,,label only
+minocycline,CHEBI:50694,minocycline,ChEBI
+minomycin,CHEBI:50694,minocycline,ChEBI
+mithramycin,CHEBI:31856,mithramycin,ChEBI
+mitomycin,CHEBI:25357,mitomycin,ChEBI
+molybdate,CHEBI:36264,molybdate,ChEBI
+monazomycin,,,label only
+monomethyl succinate,CHEBI:75146,monomethyl succinate,ChEBI
+moxifloxacin,CHEBI:63611,moxifloxacin,ChEBI
+my-carrageenan,,,label only
+mycobacidin,,,label only
+myo-inositol,CHEBI:17268,myo-inositol,ChEBI
+n-acetyl-beta-d-glucosaminide,CHEBI:61631,n-acetyl-beta-d-glucosaminide,ChEBI
+n-acetyl-beta-d-mannosamine,CHEBI:63154,n-acetyl-beta-d-mannosamine,ChEBI
+n-acetyl-d-galactosamine,CHEBI:28037,n-acetyl-d-galactosamine,ChEBI
+n-acetyl-d-glucosamine,CHEBI:506227|CHEBI:8006,,ambiguous label
+n-acetyl-d-mannosamine,CHEBI:63153,n-acetyl-d-mannosamine,ChEBI
+n-acetyl-l-glutamate,CHEBI:44337,n-acetyl-l-glutamate,ChEBI
+n-acetyl-neuraminic acid,,,label only
+n-acetylgalactosamine,CHEBI:28037|CHEBI:28800,,ambiguous label
+n-acetylglucosamine,CHEBI:506227|CHEBI:59640,,ambiguous label
+n-acetylneuraminate,CHEBI:35418,n-acetylneuraminate,ChEBI
+n-acetyltyramine,CHEBI:125610,n-acetyltyramine,ChEBI
+n-benzoyl-dl-arginine 2-naphthylamide,CHEBI:91062,n-benzoyl-dl-arginine 2-naphthylamide,ChEBI
+n-butanol,CHEBI:28885,butanol,ChEBI
+n-glutaryl-l-phenylalanine 2-naphthylamide,CHEBI:90730,n-glutaryl-l-phenylalanine 2-naphthylamide,ChEBI
+nad,CHEBI:13389,nad,ChEBI
+nalidixic acid,CHEBI:100147,nalidixic acid,ChEBI
+naramycin b,,,label only
+narbomycin,CHEBI:29649,narbomycin,ChEBI
+natamycin,CHEBI:7488,natamycin,ChEBI
+natural seawater (nsw),,,label only
+neoantimycin,,,label only
+neomycin,CHEBI:7507,neomycin,ChEBI
+neomycin e,,,label only
+neomycin f,,,label only
+neomycin sulfate,CHEBI:31635,neomycin sulfate,ChEBI
+netilmicin,CHEBI:7528,netilmycin,ChEBI
+netilmycin,CHEBI:7528,netilmycin,ChEBI
+netropsin,,,label only
+niacin,,,label only
+niaproof,CHEBI:75273,niaproof,ChEBI
+nicotinamide,CHEBI:17154,nicotinamide,ChEBI
+nicotinate,CHEBI:32544,nicotinate,ChEBI
+niddamycin,CHEBI:31908,niddamycin,ChEBI
+nigericin,CHEBI:7569,nigericin,ChEBI
+nisin,CHEBI:71629,nisin,ChEBI
+nitraminoacetic acid,,,label only
+nitrate,CHEBI:17632|CHEBI:63043,,ambiguous label
+nitrite,CHEBI:16301,nitrite,ChEBI
+nitrofurantoin,CHEBI:71415,nitrofurantoin,ChEBI
+nocamycin,,,label only
+nocardicin a,CHEBI:17711,nocardicin a,ChEBI
+nocardimicin g,,,label only
+nocardimicin h,,,label only
+nocardimicin i,,,label only
+noformicin,,,label only
+nogalamycin,CHEBI:44504,nogalamycin,ChEBI
+nojirimycin,CHEBI:28945,nojirimycin,ChEBI
+nonacosane,CHEBI:7613,nonacosane,ChEBI
+nonactin,CHEBI:7614,nonactin,ChEBI
+nonadecane,CHEBI:32927,nonadecane,ChEBI
+nonane,CHEBI:32892,nonane,ChEBI
+nonanoate,CHEBI:32361,nonanoate,ChEBI
+norfloxacin,CHEBI:100246,norfloxacin,ChEBI
+norleucine,CHEBI:36405,norleucine,ChEBI
+nosiheptide,,,label only
+novobiocin,CHEBI:28368,novobiocin,ChEBI
+nucleocidin,CHEBI:166872,nucleocidin,ChEBI
+nucleoside,CHEBI:33838,nucleoside,ChEBI
+nutriacholic acid,,,label only
+nutrient broth,,,label only
+ny-carrageenan,,,label only
+nystatin,CHEBI:7660,nystatin,ChEBI
+o-carbamyl-d-serine,,,label only
+o-nitrophenyl-beta-d-galactopyranosid,CHEBI:90144,o-nitrophenyl-beta-d-galactopyranosid,ChEBI
+o-xylene,,,label only
+octacosane,CHEBI:32943,octacosane,ChEBI
+octadecane,CHEBI:32926,octadecane,ChEBI
+octadecanoate,CHEBI:25629,octadecanoate,ChEBI
+octane,CHEBI:17590,octane,ChEBI
+octanoate,CHEBI:25646,octanoate,ChEBI
+octopamine,CHEBI:17134,octopamine,ChEBI
+ofloxacin,CHEBI:7731,ofloxacin,ChEBI
+oil of cedar wood,,,label only
+oleandomycin,CHEBI:16869,oleandomycin,ChEBI
+oleate,CHEBI:30823,oleate,ChEBI
+olive oil,,,label only
+optochin,CHEBI:86455,optochin,ChEBI
+ornithine,CHEBI:18257,ornithine,ChEBI
+ossamycin,CHEBI:77735,ossamycin,ChEBI
+oxacillin,CHEBI:7809,oxacillin,ChEBI
+oxalate,CHEBI:30623,oxalate,ChEBI
+oxaloacetate,CHEBI:16452,oxaloacetate,ChEBI
+oxalomalic acid,,,label only
+oxamicetin,,,label only
+oxolinate,CHEBI:59066,oxolinate,ChEBI
+oxytetracycline,CHEBI:27701,oxytetracycline,ChEBI
+p-nitrophenyl palmitate,CHEBI:85645,p-nitrophenyl palmitate,ChEBI
+p-nitrophenyl phenyl phosphonate,CHEBI:91050,bis-4-nitrophenyl-phenyl phosphonate,ChEBI
+p-nitrophenylphosphocholine,CHEBI:55394,bis-4-nitrophenyl-phosphorylcholine,ChEBI
+p-xylene,CHEBI:27417,p-xylene,ChEBI
+pactamycin,,,label only
+palatinose,CHEBI:18394,palatinose,ChEBI
+pamamycin,,,label only
+paromomycin,CHEBI:7934,paromomycin,ChEBI
+paromomycin sulfate,CHEBI:7935,paromomycin sulfate,ChEBI
+pectate,CHEBI:68837,pectate,ChEBI
+pectin,CHEBI:17309,pectin,ChEBI
+pefloxacin,CHEBI:50199,pefloxacin,ChEBI
+penicillin,CHEBI:17334,penicillin,ChEBI
+penicillin g,CHEBI:18208,penicillin g,ChEBI
+penicillin n,CHEBI:18203,penicillin n,ChEBI
+pentacosane,CHEBI:32938,pentacosane,ChEBI
+pentadecane,CHEBI:28897,pentadecane,ChEBI
+pentan-1-amine,CHEBI:74848,pentan-1-amine,ChEBI
+pentane,CHEBI:37830,pentane,ChEBI
+pentanol,CHEBI:44884,pentanol,ChEBI
+pentatriacontane,,,label only
+peptidoglycan(n-acetyl-d-glucosamine),CHEBI:8006,peptidoglycan(n-acetyl-d-glucosamine),ChEBI
+peptidoglycan(n-acetyl-d-glucosamine)p,CHEBI:8006,peptidoglycan(n-acetyl-d-glucosamine),ChEBI
+peptone,,,label only
+"peptone (0.01 %, w/v)",,,label only
+phe-ala-pro,CHEBI:73617,phe-ala-pro,ChEBI
+phenanthrene,CHEBI:28851,phenanthrene,ChEBI
+phenazines,CHEBI:39201,phenazines,ChEBI
+phenol,CHEBI:15882,phenol,ChEBI
+phenoxymethylpenicillin,CHEBI:27446,phenoxymethylpenicillin,ChEBI
+phenyl beta-d-glucuronide,CHEBI:64681,phenyl beta-d-glucuronide,ChEBI
+phenylacetate,CHEBI:18401,phenylacetate,ChEBI
+phenylalanine,CHEBI:28044,phenylalanine,ChEBI
+phenylethylamine,CHEBI:50048,phenylethylamine,ChEBI
+pholipomycin,,,label only
+phoslactomycin,,,label only
+phosphate,CHEBI:26020,phosphate,ChEBI
+phosphocholine,CHEBI:18132,phosphocholine,ChEBI
+phosphomycin,,,label only
+phthalate,CHEBI:17563,phthalate,ChEBI
+phyllomycin,,,label only
+picolinate,CHEBI:38184,picolinate,ChEBI
+piericidin,,,label only
+pikromycin,CHEBI:29665,pikromycin,ChEBI
+piloquinone,,,label only
+pimelate,CHEBI:17774,pimelate,ChEBI
+pipemidic acid,CHEBI:75250,pipemidic acid,ChEBI
+piperacillin,CHEBI:8232,piperacillin,ChEBI
+piperacillin + tazobactam,,,label only
+piperidin-2-one,CHEBI:77761,piperidin-2-one,ChEBI
+plicacetin,,,label only
+plumbemycin a,,,label only
+plumbemycin b,,,label only
+pluramycin a,,,label only
+poly(caprolactone),CHEBI:53200,poly(caprolactone),ChEBI
+poly(ethylene terephthalate),CHEBI:53259,poly(ethylene terephthalate),ChEBI
+poly(hexamethylene carbonate),,,label only
+poly(l-lysine) polymer,CHEBI:61490,poly(l-lysine) polymer,ChEBI
+poly(tetramethylene carbonate),,,label only
+poly-beta-hydroxyalkanoate,,,label only
+polyagalaturonic acid,CHEBI:62969,polygalacturonic acid,ChEBI
+polychlorobiphenyl,CHEBI:53156,polychlorobiphenyl,ChEBI
+polyethylene glycol,CHEBI:46793,polyethylene glycol,ChEBI
+polygalacturonic acid,CHEBI:62969,polygalacturonic acid,ChEBI
+polyhydroxyalkanoate,CHEBI:78037,polyhydroxyalkanoate,ChEBI
+polyhydroxybutyrate,CHEBI:53388,polyhydroxybutyrate,ChEBI
+polymyxin,CHEBI:59062,polymyxin,ChEBI
+polymyxin b,CHEBI:8309,polymyxin b,ChEBI
+polyoxin,CHEBI:26194,polyoxin,ChEBI
+polypeptone,,,label only
+polysaccharides,,,label only
+porfiromycin,,,label only
+porphyrin,CHEBI:8337,porphyrin,ChEBI
+potassium,CHEBI:29103,potassium,ChEBI
+potassium 2-dehydro-d-gluconate,,,label only
+potassium 2-ketogluconate,,,label only
+potassium 5-dehydro-d-gluconate,,,label only
+potassium 5-ketogluconate,,,label only
+potassium gluconate,CHEBI:32032,potassium gluconate,ChEBI
+potassium hydrogen phthalate,,,label only
+potassium nitrate,CHEBI:63043,potassium nitrate,ChEBI
+potassium sodium l-tartrate,CHEBI:63019,potassium sodium l-tartrate,ChEBI
+potassium tellurite,CHEBI:75248,potassium tellurite,ChEBI
+potato agar,,,label only
+pradimicin,CHEBI:83230,pradimicin,ChEBI
+pravastatin,CHEBI:63618,pravastatin,ChEBI
+primocarcin,,,label only
+pristane,CHEBI:53181,pristane,ChEBI
+pristinamycin,CHEBI:85274,pristinamycin,ChEBI
+proline,CHEBI:26271,proline,ChEBI
+"propane-1,3-diol",CHEBI:16109,"propane-1,3-diol",ChEBI
+propanol,CHEBI:28831,propanol,ChEBI
+propionamide,CHEBI:45422,propionamide,ChEBI
+propionate,CHEBI:17272,propionate,ChEBI
+proteose,,,label only
+protocatechuate,CHEBI:36241,protocatechuate,ChEBI
+proximicin a,,,label only
+prumycin,,,label only
+psicofuranine,,,label only
+psicose,CHEBI:33951,psicose,ChEBI
+pullulan,CHEBI:27941,pullulan,ChEBI
+pulvomycin,,,label only
+puromycin,CHEBI:17939,puromycin,ChEBI
+putrescine,CHEBI:17148,putrescine,ChEBI
+pyochelin,CHEBI:29669,pyochelin,ChEBI
+pyocyanin,CHEBI:8653,pyocyanin,ChEBI
+pyocyanine,CHEBI:8653,pyocyanin,ChEBI
+pyrazinamide,CHEBI:45285,pyrazinamide,ChEBI
+pyrene,CHEBI:39106,pyrene,ChEBI
+pyridine,CHEBI:16227,pyridine,ChEBI
+pyridomycin,,,label only
+pyrite,CHEBI:86471,pyrite,ChEBI
+pyrrolidin-2-one,CHEBI:36592,pyrrolidin-2-one,ChEBI
+pyrrolomycin a,CHEBI:156550,pyrrolomycin a,ChEBI
+pyrrolomycin b,,,label only
+pyruvate,CHEBI:15361,pyruvate,ChEBI
+quercetin,CHEBI:16243,quercetin,ChEBI
+quinate,CHEBI:26490,quinate,ChEBI
+racemomycin e,,,label only
+raffinose,CHEBI:16634,raffinose,ChEBI
+ramoplanin,CHEBI:29670,ramoplanin,ChEBI
+raromycin,,,label only
+relomycin,,,label only
+resazurin,CHEBI:8806,resazurin,ChEBI
+resistomycin,CHEBI:29671,resistomycin,ChEBI
+resorcinol,CHEBI:27810,resorcinol,ChEBI
+rhamnose,CHEBI:26546,rhamnose,ChEBI
+rhodomycin a,,,label only
+rhodomycin b,,,label only
+ribitol,CHEBI:15963,ribitol,ChEBI
+riboflavin,CHEBI:17015,riboflavin,ChEBI
+ribose,CHEBI:33942,ribose,ChEBI
+ribostamycin,,,label only
+rifabutin,CHEBI:45367,rifabutin,ChEBI
+rifampicin,CHEBI:28077,rifampicin,ChEBI
+rifamycin,CHEBI:26580,rifamycin,ChEBI
+rifamycin b,CHEBI:17876,rifamycin b,ChEBI
+rifamycin o,CHEBI:16324,rifamycin o,ChEBI
+rifamycin s,CHEBI:34948,rifamycin s,ChEBI
+rifamycin sv,CHEBI:28077|CHEBI:29673,,ambiguous label
+rimocidine,CHEBI:80106,rimocidine,ChEBI
+ristocetin,CHEBI:85129,ristocetin,ChEBI
+ristocetin a,,,label only
+ristocetin b,,,label only
+rna,CHEBI:33697,rna,ChEBI
+rosaramicin,CHEBI:87084,rosaramicin,ChEBI
+roseoflavin,CHEBI:72346,roseoflavin,ChEBI
+roxithromycin,CHEBI:48844,roxithromycin,ChEBI
+rubradirin,,,label only
+rubrolone,CHEBI:140148,rubrolone,ChEBI
+rumen extract,,,label only
+salicin,CHEBI:17814,salicin,ChEBI
+salicyl alcohol,CHEBI:16464,salicyl alcohol,ChEBI
+salicylate,CHEBI:30762,salicylate,ChEBI
+salinomycin,CHEBI:80025,salinomycin,ChEBI
+sandramycin,,,label only
+sannamycin a,CHEBI:81285,sannamycin a,ChEBI
+sannamycin b,CHEBI:81286,sannamycin b,ChEBI
+sarcidin,,,label only
+sarcosine,CHEBI:15611,sarcosine,ChEBI
+sea salts,,,label only
+sebacic acid,CHEBI:41865,sebacic acid,ChEBI
+sec-butylamine,CHEBI:74526,sec-butylamine,ChEBI
+sedoheptulosan,CHEBI:32488,sedoheptulosan,ChEBI
+selenate,CHEBI:15075,selenate,ChEBI
+selenite,CHEBI:18212,selenite,ChEBI
+senfolomycin a,,,label only
+senfolomycin b,,,label only
+serine,CHEBI:17822,serine,ChEBI
+serum,,,label only
+sesaminol,CHEBI:145778,sesaminol,ChEBI
+setamycin,,,label only
+shikimate,CHEBI:36208,shikimate,ChEBI
+showdomycin,,,label only
+sibiromycin,CHEBI:90941,sibiromycin,ChEBI
+siderophore,CHEBI:26672,siderophore,ChEBI
+simvastatin,CHEBI:9150,simvastatin,ChEBI
+sisomycin,CHEBI:9169,sisomycin,ChEBI
+skimmed milk,,,label only
+sodium acetate,CHEBI:32954,sodium acetate,ChEBI
+sodium alginate,CHEBI:53311,sodium alginate,ChEBI
+sodium azide,CHEBI:278547,sodium azide,ChEBI
+sodium benzoate,CHEBI:113455,sodium benzoate,ChEBI
+sodium bromate,CHEBI:75229,sodium bromate,ChEBI
+sodium butyrate,CHEBI:64103,sodium butyrate,ChEBI
+sodium chloride,CHEBI:26710,sodium chloride,ChEBI
+sodium citrate,CHEBI:53258,sodium citrate,ChEBI
+sodium dithionite,CHEBI:66870,sodium dithionite,ChEBI
+sodium dodecyl sulfate,CHEBI:8984,sodium dodecyl sulfate,ChEBI
+sodium formate,CHEBI:62965,sodium formate,ChEBI
+sodium fumarate,,,label only
+sodium gluconate,CHEBI:84997,sodium gluconate,ChEBI
+sodium glutamate,CHEBI:64220,sodium glutamate,ChEBI
+sodium l-glutamate,CHEBI:64243,sodium l-glutamate,ChEBI
+sodium lactate,CHEBI:75228,sodium lactate,ChEBI
+sodium malate,,,label only
+sodium malonate,CHEBI:62983,sodium malonate,ChEBI
+sodium nitrate,CHEBI:63005,sodium nitrate,ChEBI
+sodium nitrite,CHEBI:78870,sodium nitrite,ChEBI
+sodium propionate,CHEBI:132106,sodium propionate,ChEBI
+sodium pyruvate,CHEBI:50144,sodium pyruvate,ChEBI
+sodium succinate,CHEBI:63675,sodium succinate,ChEBI
+sodium sulfate,CHEBI:32149,sodium sulfate,ChEBI
+sodium sulfite,CHEBI:86477,sodium sulfite,ChEBI
+sodium tartrate,CHEBI:63017,sodium tartrate,ChEBI
+sodium thiosulfate,CHEBI:132112,sodium thiosulfate,ChEBI
+sodium(+),,,label only
+sorbate,CHEBI:36550,sorbate,ChEBI
+sorbic acid,CHEBI:35962,sorbic acid,ChEBI
+sorbitol,CHEBI:30911,sorbitol,ChEBI
+sorbose,CHEBI:27922,sorbose,ChEBI
+soyton,,,label only
+sparfloxacin,CHEBI:9212,sparfloxacin,ChEBI
+spectinomycin,CHEBI:9215,spectinomycin,ChEBI
+spermidine,CHEBI:16610,spermidine,ChEBI
+spermine,CHEBI:15746,spermine,ChEBI
+sphingomyelin,CHEBI:17636,sphingomyelin,ChEBI
+spinosyn,CHEBI:39207,spinosyn,ChEBI
+spiramycin,CHEBI:85260,spiramycin,ChEBI
+spiramycin ii,CHEBI:31168,acetylspiramycin,ChEBI
+sporangiomycin,,,label only
+stachyose,CHEBI:17164,stachyose,ChEBI
+stallimycin,,,label only
+staphylomycin m1,,,label only
+starch,CHEBI:28017|CHEBI:85248,,ambiguous label
+staurosporine,CHEBI:15738,staurosporine,ChEBI
+steffimycin,,,label only
+sterol,CHEBI:15889,sterol,ChEBI
+streptolydigin,CHEBI:45773,streptolydigin,ChEBI
+streptomycin,CHEBI:17076,streptomycin,ChEBI
+streptothricin,CHEBI:26789,streptothricin,ChEBI
+streptothricin a,,,label only
+streptovaricin,,,label only
+streptozocin,CHEBI:9288,streptozocin,ChEBI
+suberate,CHEBI:76282,suberate,ChEBI
+suberic acid,CHEBI:9300,suberic acid,ChEBI
+succinamate,CHEBI:143136,succinamate,ChEBI
+succinate,CHEBI:30031,succinate,ChEBI
+succinimide,CHEBI:9307,succinimide,ChEBI
+sucrose,CHEBI:17992,sucrose,ChEBI
+sulbactam,CHEBI:9321,sulbactam,ChEBI
+sulfadimethoxine,CHEBI:32161,sulfadimethoxine,ChEBI
+sulfamerazine,CHEBI:102130,sulfamerazine,ChEBI
+sulfamethizole,CHEBI:9331,sulfamethizole,ChEBI
+sulfamethoxazole,CHEBI:9332,sulfamethoxazole,ChEBI
+sulfamethoxydiazine,CHEBI:53727,sulfamethoxydiazine,ChEBI
+sulfamethoxypyrazine,CHEBI:32162,sulfamethoxypyrazine,ChEBI
+sulfamonomethoxine,CHEBI:32164,sulfamonomethoxine,ChEBI
+sulfanilamide,CHEBI:45373,sulfanilamide,ChEBI
+sulfate,CHEBI:16189,sulfate,ChEBI
+sulfathiazole,CHEBI:9337,sulfathiazole,ChEBI
+sulfide,CHEBI:15138,sulfide,ChEBI
+sulfisomidine,CHEBI:32166,sulfisomidine,ChEBI
+sulfisoxazole,CHEBI:102484,sulfisoxazole,ChEBI
+sulfite,CHEBI:17359,sulfite,ChEBI
+sulfonamide,CHEBI:35358,sulfonamide,ChEBI
+synanthrin,,,label only
+synergistin a,,,label only
+synthetic sea salts (sss),,,label only
+syringate,CHEBI:132111,syringate,ChEBI
+tagatose,CHEBI:33954,tagatose,ChEBI
+tallysomycin a,,,label only
+tallysomycin b,,,label only
+tannic acid,CHEBI:75211,tannic acid,ChEBI
+tartrate,CHEBI:132950|CHEBI:30929,,ambiguous label
+taurine,CHEBI:15891,taurine,ChEBI
+taurocholate,CHEBI:36257,taurocholate,ChEBI
+tazobactam,CHEBI:9421,tazobactam,ChEBI
+teicoplanin,CHEBI:29687,teicoplanin,ChEBI
+tellurite,CHEBI:30477,tellurite,ChEBI
+terephthalate,CHEBI:30043,terephthalate,ChEBI
+tertiomycin a,,,label only
+tertiomycin b,,,label only
+testosterone,CHEBI:17347,testosterone,ChEBI
+tetrabromopyrrole,,,label only
+tetracosane,CHEBI:32936,tetracosane,ChEBI
+tetracycline,CHEBI:27902,tetracycline,ChEBI
+tetradecane,CHEBI:41253,tetradecane,ChEBI
+tetraphene,CHEBI:51348,tetraphene,ChEBI
+tetrathionate,CHEBI:15226,tetrathionate,ChEBI
+tetratriacontane,CHEBI:87443,tetratriacontane,ChEBI
+tetrazolium,CHEBI:78021,tetrazolium,ChEBI
+tetrazolium blue,CHEBI:75198,tetrazolium blue,ChEBI
+tetrazolium violet,CHEBI:75193,tetrazolium violet,ChEBI
+tetrodotoxin,CHEBI:9506,tetrodotoxin,ChEBI
+texazone,,,label only
+thermorubin,CHEBI:48516,thermorubin,ChEBI
+thiamine,CHEBI:26948,thiamine,ChEBI
+thienamycin,CHEBI:9542,thienamycin,ChEBI
+thioacetamide,CHEBI:32497,thioacetamide,ChEBI
+thiocyanate,CHEBI:18022,thiocyanate,ChEBI
+thiodiglycol,CHEBI:75184,thiodiglycol,ChEBI
+thioglycolate,CHEBI:47869,thioglycolate,ChEBI
+thiolutin,CHEBI:156450,thiolutin,ChEBI
+thiostrepton,CHEBI:29693,thiostrepton,ChEBI
+thiosulfate,CHEBI:16094,thiosulfate,ChEBI
+threomycin,,,label only
+threonine,CHEBI:26986,threonine,ChEBI
+thymidine,CHEBI:17748,thymidine,ChEBI
+thymidine 5'-monophosphate,CHEBI:63528,thymidine 5'-monophosphate,ChEBI
+thymine,CHEBI:17821,thymine,ChEBI
+ticarcillin,CHEBI:9587,ticarcillin,ChEBI
+tigecycline,CHEBI:149836,tigecycline,ChEBI
+tobramycin,CHEBI:28864,tobramycin,ChEBI
+toluene,CHEBI:17578,toluene,ChEBI
+toyocamycin,CHEBI:134606,toyocamycin,ChEBI
+trans-4-hydroxy-l-proline,CHEBI:18095,trans-4-hydroxy-l-proline,ChEBI
+trans-aconitate,CHEBI:15708,trans-aconitate,ChEBI
+trans-styrylacetic acid,,,label only
+transvalencin a,,,label only
+transvalencin z,,,label only
+trehalose,CHEBI:27082,trehalose,ChEBI
+trehalose dihydrate,,,label only
+triacontane,CHEBI:31006,triacontane,ChEBI
+tributyrin,CHEBI:35020,tributyrin,ChEBI
+tricarballylate,CHEBI:62517,tricarballylate,ChEBI
+trichomycin,CHEBI:35022,trichomycin,ChEBI
+trichostatin a,CHEBI:46024,trichostatin a,ChEBI
+tricosane,CHEBI:32934,tricosane,ChEBI
+tridecane,CHEBI:35998,tridecane,ChEBI
+triethylamine,CHEBI:35026,triethylamine,ChEBI
+trigonelline,CHEBI:18123,trigonelline,ChEBI
+trimethoprim,CHEBI:45924,trimethoprim,ChEBI
+trimethoprim + sulfamethoxazole,CHEBI:45924,trimethoprim,ChEBI
+trimethoxybenzoate,,,label only
+trimethylamine,CHEBI:18139,trimethylamine,ChEBI
+trimethylamine n-oxide,CHEBI:15724,trimethylamine n-oxide,ChEBI
+tripalmitin,CHEBI:77393,tripalmitin,ChEBI
+triphenyltetrazolium chloride,CHEBI:78019,triphenyltetrazolium chloride,ChEBI
+trithionate,CHEBI:15987,trithionate,ChEBI
+tritriacontane,CHEBI:9751,tritriacontane,ChEBI
+troleandomycin,CHEBI:45735,troleandomycin,ChEBI
+trypsin,CHEBI:9765,trypsin,ChEBI
+tryptamine,CHEBI:16765,tryptamine,ChEBI
+tryptone,,,label only
+tryptone/yeast/beef (tyb),,,label only
+tryptophan,CHEBI:27897,tryptophan,ChEBI
+tubelactomicin a,CHEBI:66279,tubelactomicin a,ChEBI
+tuberactinamine a,,,label only
+tuberactinomycin,,,label only
+tubercidin,CHEBI:48267,tubercidin,ChEBI
+tunicamycin,CHEBI:29699,tunicamycin,ChEBI
+turanose,CHEBI:32528,turanose,ChEBI
+tween 20,CHEBI:53424,tween 20,ChEBI
+tween 40,CHEBI:53423,tween 40,ChEBI
+tween 60,CHEBI:53425,tween 60,ChEBI
+tween 80,CHEBI:53426,tween 80,ChEBI
+tylosin,CHEBI:17658,tylosin,ChEBI
+tyramine,CHEBI:15760,tyramine,ChEBI
+tyrosine,CHEBI:18186,tyrosine,ChEBI
+undecane,CHEBI:46342,undecane,ChEBI
+uracil,CHEBI:17568,uracil,ChEBI
+urea,CHEBI:16199,urea,ChEBI
+uric acid,CHEBI:27226,uric acid,ChEBI
+uridine,CHEBI:16704,uridine,ChEBI
+uridine 5'-monophosphate,CHEBI:16695,uridine 5'-monophosphate,ChEBI
+urocanic acid,CHEBI:27248,urocanic acid,ChEBI
+uronic acid,CHEBI:27252,uronic acid,ChEBI
+valerate,CHEBI:31011,valerate,ChEBI
+validamycin,CHEBI:83745,validamycin,ChEBI
+valine,CHEBI:27266,valine,ChEBI
+valinomycin,CHEBI:28545,valinomycin,ChEBI
+vanadate,CHEBI:46442,vanadate,ChEBI
+vancomycin,CHEBI:28001,vancomycin,ChEBI
+vancoresmycin,,,label only
+vanillate,CHEBI:16632,vanillate,ChEBI
+venturicidin a,,,label only
+venturicidin b,,,label only
+verdamycin,,,label only
+vibriostat,CHEBI:73908,vibriostat,ChEBI
+vibriostatic agent o/129,CHEBI:73908,vibriostat,ChEBI
+viomycin,CHEBI:15782,viomycin,ChEBI
+virginiamycin,CHEBI:87209,virginiamycin,ChEBI
+viridogrisein,,,label only
+vitamin b12,CHEBI:176843,vitamin b12,ChEBI
+vulgamycin,,,label only
+vulgarin,CHEBI:10024,vulgarin,ChEBI
+xanthan,CHEBI:10057,xanthan,ChEBI
+xanthan gum,,,label only
+xanthine,CHEBI:15318,xanthine,ChEBI
+xanthocidin,,,label only
+xylan,CHEBI:37166,xylan,ChEBI
+xylene,CHEBI:27338,xylene,ChEBI
+xylitol,CHEBI:17151,xylitol,ChEBI
+xyloglucan,CHEBI:18233,xyloglucan,ChEBI
+xylose,CHEBI:18222,xylose,ChEBI
+xyloside,CHEBI:27350,xyloside,ChEBI
+yeast extract,,,label only
+"yeast extract (0.01 %, w/v)",,,label only
+zeaxanthin,CHEBI:27547,zeaxanthin,ChEBI
+zinc dichloride,CHEBI:49976,zinc dichloride,ChEBI

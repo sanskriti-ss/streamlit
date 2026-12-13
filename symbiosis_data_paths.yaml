@@ -1,7 +1,7 @@
 # Paths for the symbiosis network app. All keys are optional; missing files are skipped.
 
 bacteria_experimental:
-  production: species_data/step3_met_prod_exploded.csv.zip
+  production_compounds: species_data/bacdive-production-compound-calls.csv.gz
   utilization_methods: species_data/bacdive-utilization-method-calls.csv.gz
   records: bacdive-records.csv.gz
 
@@ -11,6 +11,8 @@ fungi_experimental: fungi_data/experimental/fungi_phenotypes_long.csv
 
 fungi_predicted_production: fungi_data/predicted/fungi_phenotype_confidence.csv
 fungi_predicted_utilization: fungi_data/predicted/fungi_utilization_confidence.csv
+
+compound_catalog: data_files/bacdive-compound-identities.csv
 
 metabolite_aliases: fungi_data/metabolite_aliases.csv
 

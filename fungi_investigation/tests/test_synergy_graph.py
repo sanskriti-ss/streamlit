@@ -99,7 +99,7 @@ def test_degradation_bridge_creates_fungi_synergy():
     assert not derived["observed"].any()
     assert derived["genome_accession"].notna().any()
     assert "production" in set(derived["activity"])
-    assert "glucose" in set(derived["metabolite"].str.lower())
+    assert "CHEBI:17234" in set(derived["chemical_id"])
 
     prod, util, meta = build_activity_matrices(df)
     pairs, _ = compute_synergy_pairs(prod, util, meta, min_edge_weight=1)

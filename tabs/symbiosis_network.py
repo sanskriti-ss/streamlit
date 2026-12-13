@@ -134,7 +134,8 @@ def _show_edge_evidence(df, edges, labels, location):
     evidence = edge_evidence(df.loc[endpoints].set_index(keys[endpoints]), edge)
     columns = [
         "species", "activity", "metabolite", "assay_method", "source_metabolite", "source_layer",
-        "evidence", "observed", "confidence", "source_record", "genome_accession",
+        "chemical_id", "source_chemical_id", "identity_status", "evidence", "observed",
+        "confidence", "source_record", "genome_accession",
         "bridge_rule", "entity_key",
     ]
     evidence = evidence.reindex(columns=columns).sort_values(["metabolite", "activity", "source_layer"])
@@ -143,6 +144,9 @@ def _show_edge_evidence(df, edges, labels, location):
         column_config={
             "species": "Graph taxon",
             "assay_method": "Supporting assay method",
+            "chemical_id": "Matched ChEBI ID",
+            "source_chemical_id": "Source compound ChEBI ID",
+            "identity_status": "Compound identity basis",
             "observed": "Recorded call",
             "confidence": "Evidence score",
             "evidence": "Underlying evidence",
@@ -161,7 +165,8 @@ def display(_data_frames=None) -> None:
     st.title("Symbiosis metabolite network")
     st.caption(
         "Explore shared production and utilization labels between bacteria and fungi. "
-        "Use kingdom scope to view both, bacteria only, or fungi only."
+        "Compound IDs are shown where supported by the release catalog. "
+        "Ambiguous labels are excluded from automatic matching."
     )
 
     # Deep-link support: ?tab=Symbiosis+Network&symbiosis_species=Aspergillus+niger

@@ -56,7 +56,7 @@ def test_both_kingdoms_scope_cross_synergy():
     assert not cross.empty
 
     # metabolite focus graph builds for a shared carbon source
-    nodes, edges = build_metabolite_focus_graph(df, "glucose", max_hops=1)
+    nodes, edges = build_metabolite_focus_graph(df, "glucose [CHEBI:17234]", max_hops=1)
     assert nodes
     assert edges
 

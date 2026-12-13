@@ -88,5 +88,5 @@ def test_metabolite_casing_merges_across_fungi_layers():
     assert "Glucose" not in mets
     assert "Fructose" not in mets
     # canonical lowercase forms are present
-    assert "cellulose" in mets
-    assert "glucose" in mets
+    assert "cellulose [CHEBI:62968]" in mets
+    assert "glucose [CHEBI:17234]" in mets
