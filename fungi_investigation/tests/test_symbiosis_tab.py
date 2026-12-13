@@ -17,6 +17,7 @@ def test_scope_presets_cover_kingdom_separations():
     assert both & bac
     assert both & fung
     assert not bac & fung
+    assert all("predicted" not in layer for preset in SCOPE_PRESETS.values() for layer in preset)
 
 
 def test_bacteria_only_scope_loads_bacteria():
@@ -27,6 +28,8 @@ def test_bacteria_only_scope_loads_bacteria():
     assert any(s.available for s in statuses)
     assert not df.empty
     assert set(df["kingdom"].unique()) == {"bacteria"}
+    assert df["source_record"].str.startswith("https://bacdive.dsmz.de/strain/").all()
+    assert df["entity_key"].nunique() > df["species"].nunique()
 
 
 def test_fungi_only_scope_loads_fungi():

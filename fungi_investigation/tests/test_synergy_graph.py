@@ -1,8 +1,12 @@
 """Tests for synergy matrix alignment."""
 
+import pandas as pd
+
 from utils.symbiosis_data import load_layers
 from utils.symbiosis_graph import (
+    GraphEdge,
     build_activity_matrices,
+    edge_evidence,
     build_species_focus_graph,
     compute_synergy_pairs,
     synergy_key,
@@ -77,16 +81,23 @@ def test_cross_kingdom_synergy_without_degradation_bridges(tmp_path):
 
 def test_degradation_bridge_creates_fungi_synergy():
     """Polymer→monomer degradation bridge must yield non-empty fungi synergy."""
+    layers = {"fungi_experimental", "fungi_predicted"}
+    default, _ = load_layers(layers)
+    assert default["bridge_rule"].isna().all()
     df, _ = load_layers(
         {"fungi_experimental", "fungi_predicted"},
         max_entities=100,
         aggregation="species",
         confidence_threshold=0.5,
+        include_degradation=True,
     )
     # inferred degradation-derived production rows are present
     assert df["source_layer"].str.contains(r"\+degradation", regex=True).any()
     # they land in the shared carbon-source vocabulary (e.g. glucose)
     derived = df[df["source_layer"].str.contains(r"\+degradation", regex=True)]
+    assert derived["bridge_rule"].str.contains("→").all()
+    assert not derived["observed"].any()
+    assert derived["genome_accession"].notna().any()
     assert "production" in set(derived["activity"])
     assert "glucose" in set(derived["metabolite"].str.lower())
 
@@ -131,5 +142,26 @@ def test_bridges_disabled_when_config_missing(tmp_path):
         {"fungi_experimental", "fungi_predicted"},
         config_path=cfg,
         confidence_threshold=0.5,
+        include_degradation=True,
     )
     assert not df["source_layer"].str.contains(r"\+degradation", regex=True).any()
+
+
+def test_edge_evidence_is_directional_and_is_not_limited_to_preview_labels():
+    labels = [f"label {i}" for i in range(130)]
+    prod = pd.DataFrame([1, 0], index=["a", "b"]).to_numpy().repeat(len(labels), axis=1)
+    prod = pd.DataFrame(prod, index=["a", "b"], columns=labels)
+    util = 1 - prod
+    meta = {"a": {"kingdom": "bacteria"}, "b": {"kingdom": "fungi"}}
+    pairs, directed = compute_synergy_pairs(prod, util, meta, cross_kingdom_only=True)
+    assert directed[0, 1] == 130
+    assert pairs.iloc[0]["synergy_score"] == 130
+
+    records = pd.DataFrame(
+        [(key, activity, label) for label in labels for key, activity in
+         [("a", "production"), ("b", "utilization"), ("b", "production")]],
+        columns=["key", "activity", "metabolite"],
+    ).set_index("key").sort_index()
+    evidence = edge_evidence(records, GraphEdge("a", "b", 130, labels[:20], "synergy"))
+    assert len(evidence) == 260
+    assert set(evidence.loc["b", "activity"]) == {"utilization"}

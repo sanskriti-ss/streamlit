@@ -11,6 +11,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from utils.data_release import load_manifest, release_filename
 from utils.symbiosis_data import (
     LAYER_LABELS,
     list_metabolites,
@@ -22,6 +23,8 @@ from utils.symbiosis_graph import (
     build_metabolite_focus_graph,
     build_species_focus_graph,
     compute_synergy_pairs,
+    edge_evidence,
+    synergy_directed_edges,
     plot_network,
     synergy_key,
 )
@@ -33,15 +36,12 @@ SCOPE_PRESETS = {
     "Both kingdoms": [
         "bacteria_experimental",
         "fungi_experimental",
-        "fungi_predicted",
     ],
     "Bacteria only": [
         "bacteria_experimental",
-        "bacteria_predicted",
     ],
     "Fungi only": [
         "fungi_experimental",
-        "fungi_predicted",
     ],
 }
 
@@ -52,12 +52,15 @@ def _cached_load_layers(
     max_entities: int,
     aggregation: str,
     confidence_threshold: float,
+    include_degradation: bool,
+    release: str,
 ):
     return load_layers(
         set(selected_layers_tuple),
         max_entities=max_entities,
         aggregation=aggregation,
         confidence_threshold=confidence_threshold,
+        include_degradation=include_degradation,
     )
 
 
@@ -109,10 +112,51 @@ def _partner_rows_for_focal(pairs_df, focal_key: str, *, top_n: int = 15):
     return out.head(top_n)
 
 
+def _show_edge_evidence(df, edges, labels, location):
+    if not edges:
+        st.info("No edges to inspect at the current filters.")
+        return
+
+    def edge_label(index):
+        edge = edges[index]
+        return f"{labels.get(edge.source, edge.source)} → {labels.get(edge.target, edge.target)}"
+
+    selected = st.selectbox(
+        "Inspect a directed link", range(len(edges)), format_func=edge_label,
+        key=f"symbiosis_evidence_{location}_edge",
+    )
+    edge = edges[selected]
+    keys = df["species"].astype(str).str.strip().str.lower() + "|" + df["kingdom"].astype(str).str.strip().str.lower()
+    endpoints = keys.isin([edge.source, edge.target])
+    evidence = edge_evidence(df.loc[endpoints].set_index(keys[endpoints]), edge)
+    columns = [
+        "species", "activity", "metabolite", "source_metabolite", "source_layer",
+        "evidence", "observed", "confidence", "source_record", "genome_accession",
+        "bridge_rule", "entity_key",
+    ]
+    evidence = evidence.reindex(columns=columns).sort_values(["metabolite", "activity", "source_layer"])
+    st.dataframe(
+        evidence, hide_index=True,
+        column_config={
+            "species": "Graph taxon",
+            "observed": "Recorded call",
+            "confidence": "Evidence score",
+            "evidence": "Underlying evidence",
+            "entity_key": "Supporting record or strain",
+            "bridge_rule": "Inference rule",
+        },
+    )
+    st.download_button(
+        "Download link evidence", evidence.to_csv(index=False),
+        file_name=release_filename("symbiosis-edge-evidence.csv"),
+        mime="text/csv", key=f"symbiosis_evidence_{location}_download",
+    )
+
+
 def display(_data_frames=None) -> None:
     st.title("Symbiosis metabolite network")
     st.caption(
-        "Explore production ↔ utilization synergy between bacteria and fungi. "
+        "Explore shared production and utilization labels between bacteria and fungi. "
         "Use kingdom scope to view both, bacteria only, or fungi only."
     )
 
@@ -147,13 +191,19 @@ def display(_data_frames=None) -> None:
             "Include layers",
             options=[LAYER_LABELS[k] for k in LAYER_KEYS],
             key="symbiosis_layers",
-            help="Preset comes from Kingdom scope; add/remove layers freely.",
+            help="Scope presets load recorded calls. Add a predicted layer explicitly to see genomic predictions.",
         )
         label_to_key = {v: k for k, v in LAYER_LABELS.items()}
         selected_layers = {
             label_to_key[lbl] for lbl in selected_labels if lbl in label_to_key
         }
 
+        include_degradation = st.checkbox(
+            "Include inferred degradation links",
+            value=False,
+            key="symbiosis_degradation",
+            help="Adds hypothetical monomer release based on recorded or predicted polymer utilization.",
+        )
         st.header("Filters")
         confidence_threshold = st.slider(
             "Confidence threshold",
@@ -198,8 +248,7 @@ def display(_data_frames=None) -> None:
             "Show only cross-kingdom pairs",
             value=True,
             key="symbiosis_cross_only",
-            help="In the Synergy pairs table, hide same-kingdom links "
-            "(bacteria–bacteria or fungi–fungi).",
+            help="In Both kingdoms, limit organism pairs and partner links to bacteria–fungi overlaps.",
         )
 
         st.header("Layer status")
@@ -213,7 +262,14 @@ def display(_data_frames=None) -> None:
         max_entities,
         aggregation,
         confidence_threshold,
+        include_degradation,
+        load_manifest().get("release", ""),
     )
+
+    if "fungi_experimental" in selected_layers:
+        fixture = load_manifest().get("fungal_experimental", {})
+        if fixture.get("kind") == "test fixture":
+            st.warning("The bundled FUNG-GROWTH layer is a test fixture. Links using it are for demonstration.")
 
     for st_status in statuses:
         icon = "✅" if st_status.available else "⚠️"
@@ -255,12 +311,16 @@ def display(_data_frames=None) -> None:
         + (f" ({'; '.join(fungi_bits)})" if fungi_bits else "")
     )
 
+    cross_scope = cross_kingdom_only and scope == "Both kingdoms"
     prod_mat, util_mat, meta = build_activity_matrices(df)
     pairs_df, _ = compute_synergy_pairs(
-        prod_mat, util_mat, meta, min_edge_weight=min_edge_weight
+        prod_mat, util_mat, meta, min_edge_weight=min_edge_weight,
+        cross_kingdom_only=cross_scope,
     )
 
-    if not pairs_df.empty and len(kingdoms) >= 2:
+    if not pairs_df.empty and cross_scope:
+        st.caption(f"Cross-kingdom overlap pairs: {len(pairs_df):,}")
+    elif not pairs_df.empty and len(kingdoms) >= 2:
         cross = pairs_df[
             pairs_df["kingdom_a"].astype(str) != pairs_df["kingdom_b"].astype(str)
         ]
@@ -360,9 +420,15 @@ def display(_data_frames=None) -> None:
                 st.caption("No cross-kingdom partners at current filters; showing same-kingdom.")
             st.dataframe(show_partners, use_container_width=True, hide_index=True)
 
-    tab_pairs, tab_pheno, tab_help = st.tabs(
-        ["Synergy pairs", "Loaded phenotypes", "Help"]
+    tab_pairs, tab_evidence, tab_pheno, tab_help = st.tabs(
+        ["Metabolite overlap pairs", "Edge evidence", "Loaded phenotypes", "Help"]
     )
+
+    with tab_evidence:
+        labels = {node.node_id: node.label for node in nodes}
+        _show_edge_evidence(df, edges, labels, "graph")
+
+
 
     with tab_pairs:
         if pairs_df.empty:
@@ -371,24 +437,20 @@ def display(_data_frames=None) -> None:
                 "or adding layers / switching kingdom scope."
             )
         else:
-            table = pairs_df
-            if cross_kingdom_only and {"kingdom_a", "kingdom_b"} <= set(table.columns):
-                table = table[
-                    table["kingdom_a"].astype(str) != table["kingdom_b"].astype(str)
-                ]
-            if table.empty:
-                st.info(
-                    "No cross-kingdom pairs at current filters. "
-                    "Unset “Show only cross-kingdom pairs” or add fungi + bacteria layers."
-                )
-            else:
-                show = table.head(50)
-                st.dataframe(show, use_container_width=True, hide_index=True)
-                scope_note = "cross-kingdom " if cross_kingdom_only else ""
-                st.caption(
-                    f"Showing top {len(show)} of {len(table):,} {scope_note}pairs "
-                    f"(species A produces metabolites species B utilizes, and vice versa)."
-                )
+            show = pairs_df.head(50)
+            st.dataframe(show, use_container_width=True, hide_index=True)
+            st.caption(f"Showing top {len(show)} of {len(pairs_df):,} pairs by shared label count.")
+            pair_indices = list(range(len(show)))
+            pair_index = st.selectbox(
+                "Inspect a pair",
+                pair_indices,
+                format_func=lambda i: f"{show.iloc[i]['species_a']} · {show.iloc[i]['species_b']}",
+                key="symbiosis_evidence_pair",
+            )
+            pair_edges = synergy_directed_edges(show.iloc[[pair_index]])
+            _show_edge_evidence(
+                df, pair_edges, {key: info["species"] for key, info in meta.items()}, "pair"
+            )
 
     with tab_pheno:
         if focus_mode == "Metabolite" and selected_met:
@@ -422,12 +484,12 @@ def display(_data_frames=None) -> None:
 - *Experimental fungi*: FUNG-GROWTH carbon-source utilization (`fungi_data/experimental/`).
 - *Predicted fungi*: antiSMASH production + CAZyme utilization predictions.
 
-**Synergy** = bidirectional complementarity: metabolites species A produces that species B utilizes.
-Organisms with only production *or* only utilization evidence still participate.
+**Pairs** count shared labels in either producer-to-utilizer direction. The score is
+a database overlap count. In genus mode, bacterial records are pooled across each genus.
 
-**Degradation cross-feeding**: BGC-based production and carbon-source utilization use
-different vocabularies; polymer degraders are treated as releasing monomers partners
-can consume (`fungi_data/metabolite_bridges.csv`).
+**Predictions and degradation** are opt-in. A degradation rule proposes monomer
+release from polymer utilization. Inspect each directed link for source records,
+prediction labels, and the rule applied to inferred rows.
 
 **Fungi data not ready?** The tab still runs with bacteria only. See `fungi_investigation/README.md`.
             """

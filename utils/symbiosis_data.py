@@ -33,6 +33,11 @@ UNIFIED_COLUMNS = [
     "confidence",
     "observed",
     "source_layer",
+    "source_metabolite",
+    "evidence",
+    "source_record",
+    "genome_accession",
+    "bridge_rule",
 ]
 
 METADATA_COLS = {
@@ -47,6 +52,7 @@ METADATA_COLS = {
     "entity_id",
     "kingdom",
     "entity_key",
+    "species_count",
 }
 
 
@@ -160,13 +166,7 @@ DEGRADATION_SUFFIX = "+degradation"
 
 
 def load_metabolite_bridges(path: Optional[Path]) -> List[Tuple[str, str, float]]:
-    """Load polymer→monomer degradation bridges.
-
-    Each row means: a species that *utilizes* (extracellularly degrades) ``polymer``
-    releases ``monomer`` into the shared environment — i.e. effectively *produces* it
-    for cross-feeding partners. ``release_confidence`` scales the utilization
-    confidence when deriving the inferred production row.
-    """
+    """Load hypothetical polymer-to-monomer release rules and score multipliers."""
     if not path or not Path(path).exists():
         return []
     df = pd.read_csv(path)
@@ -192,54 +192,39 @@ def apply_degradation_bridges(
     bridges: List[Tuple[str, str, float]],
     aliases: Dict[str, str],
 ) -> pd.DataFrame:
-    """Derive production rows for monomers released by polymer degradation.
-
-    Bridges the production/utilization ontology gap: BGC-based production and
-    carbon-source utilization otherwise share no vocabulary, so synergy is always
-    zero. Extracellular breakdown of a polymer (a utilization capability) yields
-    monomers partners can consume, so we emit inferred production rows in the same
-    carbon-source vocabulary. Original rows are preserved.
-    """
+    """Add hypothetical release rows while retaining the source utilization records."""
     if df.empty or not bridges:
         return df
 
     bridge_map: Dict[str, List[Tuple[str, float]]] = defaultdict(list)
     for polymer, monomer, factor in bridges:
-        bridge_map[polymer.strip().lower()].append((monomer, factor))
+        bridge_map[normalize_metabolite(polymer, aliases)].append((monomer, factor))
 
-    util = df[df["activity"] == "utilization"]
+    util = df[df["activity"].eq("utilization") & df["metabolite"].isin(bridge_map)]
     if util.empty:
         return df
 
     new_rows: List[dict] = []
     for _, r in util.iterrows():
-        met_key = str(r.get("metabolite", "")).strip().lower()
-        targets = bridge_map.get(met_key)
-        if not targets:
-            continue
-        base_conf = float(r.get("confidence", 1.0))
-        for monomer, factor in targets:
+        met_key = r["metabolite"]
+        base_conf = float(r["confidence"])
+        for monomer, factor in bridge_map[met_key]:
             new_rows.append(
                 {
-                    "entity_key": r.get("entity_key"),
-                    "kingdom": r.get("kingdom"),
-                    "species": r.get("species"),
-                    "genus": r.get("genus", ""),
+                    **r.to_dict(),
                     "activity": "production",
                     "metabolite": normalize_metabolite(monomer, aliases),
                     "confidence": round(base_conf * factor, 3),
                     "observed": False,
                     "source_layer": f"{r.get('source_layer', '')}{DEGRADATION_SUFFIX}",
+                    "bridge_rule": f"{met_key} → {monomer} (factor {factor:g})",
                 }
             )
 
     if not new_rows:
         return df
 
-    derived = pd.DataFrame(new_rows, columns=UNIFIED_COLUMNS)
-    derived = derived.sort_values("confidence", ascending=False).drop_duplicates(
-        subset=["entity_key", "activity", "metabolite", "source_layer"], keep="first"
-    )
+    derived = pd.DataFrame(new_rows, columns=UNIFIED_COLUMNS).drop_duplicates()
     return pd.concat([df, derived], ignore_index=True)
 
 
@@ -285,61 +270,29 @@ def _wide_to_long_positive(
     if not mets:
         return pd.DataFrame(columns=UNIFIED_COLUMNS)
 
-    rows: List[dict] = []
-    for _, row in df.iterrows():
-        entity_key = _entity_key_from_row(row, kingdom)
-        species = str(row.get("species", "") or entity_key)
-        genus = str(row.get("genus", "") or "")
-        for met in mets:
-            val = row[met]
-            if pd.isna(val):
-                continue
-            try:
-                v = float(val)
-            except (TypeError, ValueError):
-                continue
-            if activity in ("utilization", "production"):
-                if v <= 0:
-                    continue
-                confidence = 1.0
-                observed = True
-            else:
-                if v != 1:
-                    continue
-                confidence = 1.0
-                observed = True
-            rows.append(
-                {
-                    "entity_key": entity_key,
-                    "kingdom": kingdom,
-                    "species": species,
-                    "genus": genus,
-                    "activity": activity,
-                    "metabolite": normalize_metabolite(met, aliases),
-                    "confidence": confidence,
-                    "observed": observed,
-                    "source_layer": source_layer,
-                }
-            )
-    return pd.DataFrame(rows, columns=UNIFIED_COLUMNS)
-
-
-def aggregate_by_genus(df: pd.DataFrame) -> pd.DataFrame:
-    """Aggregate strain-level wide tables to genus × metabolite (any-positive)."""
-    mets = _metabolite_columns(df)
-    if "genus" not in df.columns or not mets:
-        return df
-    counts = df.groupby("genus")["species"].count().rename("species_count")
-    met_max = df.groupby("genus")[mets].max()
-    out = met_max.join(counts).reset_index()
-    return out
-
-
-def _apply_entity_keys_genus(df: pd.DataFrame, kingdom: str) -> pd.DataFrame:
-    out = df.copy()
-    out["entity_key"] = out["genus"].astype(str) + f" | ({kingdom} genus)"
-    out["species"] = out["genus"].astype(str)
-    return out
+    values = df[mets].apply(pd.to_numeric, errors="coerce").to_numpy()
+    positions, columns = np.nonzero(values > 0 if activity in {"production", "utilization"} else values == 1)
+    column_names = np.asarray(mets)
+    observed_rows = df.drop(columns=mets).iloc[positions].reset_index(drop=True)
+    if observed_rows.empty:
+        return pd.DataFrame(columns=UNIFIED_COLUMNS)
+    keys = [_entity_key_from_row(row, kingdom) for _, row in df.drop(columns=mets).iterrows()]
+    observed_rows["entity_key"] = np.asarray(keys)[positions]
+    observed_rows["species"] = observed_rows["species"].fillna(observed_rows["entity_key"])
+    observed_rows["kingdom"] = kingdom
+    observed_rows["activity"] = activity
+    observed_rows["source_metabolite"] = column_names[columns]
+    normalized = np.asarray([normalize_metabolite(met, aliases) for met in mets])
+    observed_rows["metabolite"] = normalized[columns]
+    observed_rows["confidence"] = 1.0
+    observed_rows["observed"] = True
+    observed_rows["source_layer"] = source_layer
+    observed_rows["evidence"] = "Recorded positive in the source matrix"
+    if kingdom == "bacteria" and "BacID" in observed_rows:
+        observed_rows["source_record"] = observed_rows["BacID"].map(
+            lambda bacid: f"https://bacdive.dsmz.de/strain/{int(bacid)}" if pd.notna(bacid) else ""
+        )
+    return observed_rows.reindex(columns=UNIFIED_COLUMNS)
 
 
 def _limit_entities_wide(
@@ -350,12 +303,7 @@ def _limit_entities_wide(
     aggregation: str,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     if aggregation == "genus":
-        prod_df = _apply_entity_keys_genus(aggregate_by_genus(prod_df), "bacteria")
-        util_df = _apply_entity_keys_genus(aggregate_by_genus(util_df), "bacteria")
-        common = sorted(set(prod_df["entity_key"]) & set(util_df["entity_key"]))
-        prod_df = prod_df[prod_df["entity_key"].isin(common)]
-        util_df = util_df[util_df["entity_key"].isin(common)]
-        return prod_df, util_df
+        return prod_df.dropna(subset=["genus"]), util_df.dropna(subset=["genus"])
 
     mets = sorted(set(_metabolite_columns(prod_df)) & set(_metabolite_columns(util_df)))
     keys_prod = prod_df.apply(lambda r: _entity_key_from_row(r, "bacteria"), axis=1)
@@ -412,6 +360,8 @@ def load_bacteria_experimental(
             util_df, "utilization", "bacteria", "bacteria_experimental", aliases
         )
         out = pd.concat([prod_long, util_long], ignore_index=True)
+        if aggregation == "genus":
+            out["species"] = out["genus"]
         return out, LayerStatus(
             "bacteria_experimental",
             label,
@@ -429,6 +379,11 @@ def load_bacteria_experimental(
             0,
             str(exc),
         )
+
+
+def _evidence_value(row, column):
+    value = row.get(column)
+    return str(value) if pd.notna(value) else ""
 
 
 def load_long_phenotype_file(
@@ -454,7 +409,7 @@ def load_long_phenotype_file(
         conf = float(r.get("confidence", 1.0))
         if conf <= 0:
             continue
-        observed = bool(r.get("observed", conf >= 1.0))
+        observed = str(r.get("observed", conf >= 1.0)).strip().lower() in {"true", "1", "yes"}
         kingdom_val = str(r.get("kingdom", kingdom))
         species = str(r.get("species", "") or "")
         genus = str(r.get("genus", "") or "")
@@ -477,6 +432,10 @@ def load_long_phenotype_file(
                 "confidence": conf,
                 "observed": observed,
                 "source_layer": source_layer,
+                "source_metabolite": _evidence_value(r, "metabolite"),
+                "evidence": _evidence_value(r, "evidence") or _evidence_value(r, "source") or source_layer,
+                "source_record": _evidence_value(r, "entity_id") or entity_key,
+                "genome_accession": _evidence_value(r, "genome_accession"),
             }
         )
     return pd.DataFrame(rows, columns=UNIFIED_COLUMNS)
@@ -517,8 +476,12 @@ def load_bacteria_predicted(
                     "activity": activity,
                     "metabolite": normalize_metabolite(str(r["metabolite"]), aliases),
                     "confidence": conf,
-                    "observed": bool(r.get("observed", False)),
+                    "observed": str(r.get("observed", False)).strip().lower() in {"true", "1", "yes"},
                     "source_layer": "bacteria_predicted",
+                    "source_metabolite": _evidence_value(r, "metabolite"),
+                    "evidence": _evidence_value(r, "evidence") or "Genome follow-up",
+                    "source_record": _evidence_value(r, "BacID"),
+                    "genome_accession": _evidence_value(r, "genome_accession"),
                 }
             )
         out = pd.DataFrame(rows, columns=UNIFIED_COLUMNS)
@@ -640,6 +603,7 @@ def load_layers(
     max_entities: int = 500,
     aggregation: str = "species",
     confidence_threshold: float = 0.5,
+    include_degradation: bool = False,
 ) -> Tuple[pd.DataFrame, List[LayerStatus]]:
     config = load_paths_config(config_path)
     alias_path = config.get("metabolite_aliases")
@@ -679,14 +643,13 @@ def load_layers(
 
     merged = pd.concat(frames, ignore_index=True)
 
-    bridge_rel = config.get("metabolite_bridges")
-    bridges = load_metabolite_bridges(REPO_ROOT / bridge_rel if bridge_rel else None)
-    merged = apply_degradation_bridges(merged, bridges, aliases)
+    if include_degradation:
+        bridge_rel = config.get("metabolite_bridges")
+        bridges = load_metabolite_bridges(REPO_ROOT / bridge_rel if bridge_rel else None)
+        merged = apply_degradation_bridges(merged, bridges, aliases)
 
     merged = merged[merged["confidence"] >= confidence_threshold].copy()
-    merged = merged.drop_duplicates(
-        subset=["entity_key", "activity", "metabolite", "source_layer"], keep="first"
-    )
+    merged = merged.drop_duplicates()
     return merged, statuses
 
 

@@ -108,6 +108,17 @@ streamlit run symbiosis_network_app.py
 - Configure data paths in [`symbiosis_data_paths.yaml`](symbiosis_data_paths.yaml)
 - Fungi pipelines: [`fungi_investigation/README.md`](fungi_investigation/README.md)
 
+Scope presets load recorded calls. Select a predicted layer to include genomic
+predictions. Use **Include inferred degradation links** to add hypothetical
+polymer-to-monomer release. The bundled FUNG-GROWTH export is a test fixture.
+
+Open **Edge evidence** to inspect a directed link drawn on the graph. Use
+**Inspect a pair** to see the producer and utilizer evidence behind a table row.
+Each inspector offers a CSV with source labels, supporting records or genomes,
+and any degradation rule. Genus mode pools bacterial strains but retains the
+individual BacDive records in the evidence table. Pair scores count shared
+labels and represent hypotheses about interaction.
+
 Layers (multi-select; driven by kingdom-scope preset):
 
 | Layer | Source |
