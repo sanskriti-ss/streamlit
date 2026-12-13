@@ -2,7 +2,8 @@
 
 bacteria_experimental:
   production: species_data/step3_met_prod_exploded.csv.zip
-  utilization: species_data/step3_met_util_exploded.csv.zip
+  utilization_methods: species_data/bacdive-utilization-method-calls.csv.gz
+  records: bacdive-records.csv.gz
 
 bacteria_predicted: genome_investigation/results/genomic_followup/phenotype_confidence.csv
 

@@ -15,7 +15,7 @@ Circos, Circle graph, Trends, Cards, By the Numbers, Comparison, and Species
 Analysis. The app also includes Genome and BGC Evidence and Symbiosis Network.
 
 ## General Overview
-Filter by assay outcome, type-strain status, and activity. Heatmaps show either determinate strain-record counts or the selected outcome's fraction among determinate records for each genus and metabolite.
+Filter by assay outcome, type-strain status, and activity. Heatmaps show determinate strain-record counts or the selected outcome’s fraction among determinate records. For utilization, choose a reported assay method and download per-genus, per-metabolite counts for positive, negative, conflicting, and ambiguous outcomes.
 
 ## Circos
 Users are able to choose a ‘primary’ category of interest — whether the edges be metabolites or genera. They can also choose a ‘secondary’ categor(ies) of interest in order to overlap multiple graphs on a single one. The output will be in .txt files, that you will need to run on circos yourself. You must install it for this to work! Instructions available in [Circos Instructions](Circos_Instructions.md).
@@ -115,7 +115,8 @@ polymer-to-monomer release. The bundled FUNG-GROWTH export is a test fixture.
 Open **Edge evidence** to inspect a directed link drawn on the graph. Use
 **Inspect a pair** to see the producer and utilizer evidence behind a table row.
 Each inspector offers a CSV with source labels, supporting records or genomes,
-and any degradation rule. Genus mode pools bacterial strains but retains the
+assay methods, and any degradation rule. BacDive utilization defaults to carbon-source
+and growth assays. Other reported assay types can be selected explicitly. Genus mode pools bacterial strains but retains the
 individual BacDive records in the evidence table. Pair scores count shared
 labels and represent hypotheses about interaction.
 

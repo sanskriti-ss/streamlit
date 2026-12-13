@@ -8,6 +8,10 @@
       "bytes": 250463,
       "sha256": "275ee60ef19cafab7ef1068f5845aa2b39cb5676577aed037662a71daf106ad1"
     },
+    "data_files/bacdive-utilization-method-summary.csv.gz": {
+      "bytes": 883135,
+      "sha256": "b1aeaa82f14978e96b7f836422d65f50f1d0322c690d1d800ae4c6198247ed14"
+    },
     "data_files/step3_overall_unique_mets.txt": {
       "bytes": 21209,
       "sha256": "de03efbfc3256acf2f8f25aef2f35bb0e39ee02e41a447a534ccbab7f17982f9"
@@ -132,6 +136,10 @@
       "bytes": 480,
       "sha256": "4df63663755b69539039de5e74d4951df0c0b06590533d2d1f15241158d20966"
     },
+    "species_data/bacdive-utilization-method-calls.csv.gz": {
+      "bytes": 2987862,
+      "sha256": "5b9b352ef809f901d0ceff323b127d59e0a89eb2b7f47bf32f4b205d4bb6fd97"
+    },
     "species_data/step3_met_prod_exploded.csv.zip": {
       "bytes": 626031,
       "sha256": "f8918164898160614a7e0edfbc3db55aab7ddb9f07a5eb3bbe3b066b38e73588"
@@ -198,6 +206,164 @@
         "records": 11527,
         "species_labels": 11485
       }
+    },
+    "utilization_methods": {
+      "Not reported": {
+        "ambiguous_only": 607,
+        "conflicting": 1,
+        "negative": 3899,
+        "positive": 4067
+      },
+      "aerobic catabolization": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "negative": 1,
+        "positive": 48
+      },
+      "aerobic growth": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "negative": 188,
+        "positive": 117
+      },
+      "anaerobic catabolization": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "negative": 0,
+        "positive": 23
+      },
+      "anaerobic growth": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "negative": 124,
+        "positive": 113
+      },
+      "anaerobic growth in the dark": {
+        "ambiguous_only": 1,
+        "conflicting": 0,
+        "negative": 18,
+        "positive": 0
+      },
+      "anaerobic growth with light": {
+        "ambiguous_only": 7,
+        "conflicting": 0,
+        "negative": 3,
+        "positive": 34
+      },
+      "assimilation": {
+        "ambiguous_only": 556,
+        "conflicting": 219,
+        "negative": 45667,
+        "positive": 29148
+      },
+      "builds acid from": {
+        "ambiguous_only": 724,
+        "conflicting": 2356,
+        "negative": 332721,
+        "positive": 104382
+      },
+      "builds base from": {
+        "ambiguous_only": 2,
+        "conflicting": 0,
+        "negative": 23,
+        "positive": 50
+      },
+      "builds gas from": {
+        "ambiguous_only": 0,
+        "conflicting": 1,
+        "negative": 1759,
+        "positive": 423
+      },
+      "carbon source": {
+        "ambiguous_only": 658,
+        "conflicting": 135,
+        "negative": 18234,
+        "positive": 57118
+      },
+      "degradation": {
+        "ambiguous_only": 169,
+        "conflicting": 151,
+        "negative": 13140,
+        "positive": 4867
+      },
+      "electron acceptor": {
+        "ambiguous_only": 1,
+        "conflicting": 0,
+        "negative": 391,
+        "positive": 243
+      },
+      "electron donor": {
+        "ambiguous_only": 11,
+        "conflicting": 2,
+        "negative": 364,
+        "positive": 422
+      },
+      "energy source": {
+        "ambiguous_only": 32,
+        "conflicting": 59,
+        "negative": 11931,
+        "positive": 3919
+      },
+      "fermentation": {
+        "ambiguous_only": 104,
+        "conflicting": 319,
+        "negative": 45166,
+        "positive": 26338
+      },
+      "growth": {
+        "ambiguous_only": 722,
+        "conflicting": 33,
+        "negative": 6140,
+        "positive": 5128
+      },
+      "hydrolysis": {
+        "ambiguous_only": 128,
+        "conflicting": 1075,
+        "negative": 51659,
+        "positive": 22691
+      },
+      "nitrogen source": {
+        "ambiguous_only": 34,
+        "conflicting": 12,
+        "negative": 989,
+        "positive": 1953
+      },
+      "other": {
+        "ambiguous_only": 3,
+        "conflicting": 0,
+        "negative": 70,
+        "positive": 103
+      },
+      "oxidation": {
+        "ambiguous_only": 106,
+        "conflicting": 7,
+        "negative": 2124,
+        "positive": 3373
+      },
+      "reduction": {
+        "ambiguous_only": 20,
+        "conflicting": 681,
+        "negative": 18396,
+        "positive": 10289
+      },
+      "required for growth": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "negative": 107,
+        "positive": 108
+      },
+      "respiration": {
+        "ambiguous_only": 359,
+        "conflicting": 37,
+        "negative": 6159,
+        "positive": 4998
+      },
+      "sulfur source": {
+        "ambiguous_only": 0,
+        "conflicting": 0,
+        "negative": 2,
+        "positive": 16
+      }
     }
   },
   "coverage": {
@@ -233,7 +399,7 @@
     "raw/fung_growth/sample_export.csv": "test fixture"
   },
   "license": "CC BY 4.0 for BacDive-derived data",
-  "release": "bacdive-2025-08-22-rebuild.1",
+  "release": "bacdive-2025-08-22-rebuild.2",
   "schema_version": 1,
   "snapshot": "2025-08-22",
   "source_inputs": {

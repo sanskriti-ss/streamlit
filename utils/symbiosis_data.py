@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from utils.utilization import GRAPH_DEFAULT_METHODS, METHOD_NOT_REPORTED
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 LAYER_LABELS = {
@@ -37,6 +39,7 @@ UNIFIED_COLUMNS = [
     "source_record",
     "genome_accession",
     "bridge_rule",
+    "assay_method",
 ]
 
 METADATA_COLS = {
@@ -279,6 +282,7 @@ def _wide_to_long_positive(
     observed_rows["observed"] = True
     observed_rows["source_layer"] = source_layer
     observed_rows["evidence"] = "Recorded positive in the source matrix"
+    observed_rows["assay_method"] = METHOD_NOT_REPORTED
     if kingdom == "bacteria" and "BacID" in observed_rows:
         records = df["BacID"].map(
             lambda bacid: f"https://bacdive.dsmz.de/strain/{int(bacid)}" if pd.notna(bacid) else ""
@@ -302,37 +306,69 @@ def _bacteria_positives(path, activity, aliases, aggregation):
     return pd.concat(parts, ignore_index=True), entities, labels
 
 
+def _bacteria_utilization_methods(path, record_path, aliases, methods):
+    records = pd.read_csv(record_path, usecols=["BacID", "species", "genus"])
+    calls = pd.read_csv(path, dtype={"call": "int8"}, keep_default_na=False)
+    retained = calls.loc[calls["assay_method"].isin(methods) & calls["call"].eq(1)]
+    retained = retained.merge(records, on="BacID", how="left", validate="many_to_one", indicator=True)
+    if not retained["_merge"].eq("both").all():
+        raise ValueError("Utilization assay references an unknown BacDive record")
+    retained["entity_key"] = retained["BacID"].astype(str) + " | " + retained["species"].fillna("")
+    retained["source_metabolite"] = retained["metabolite"]
+    retained["metabolite"] = retained["metabolite"].map(lambda value: normalize_metabolite(value, aliases))
+    retained["source_record"] = "https://bacdive.dsmz.de/strain/" + retained["BacID"].astype(str)
+    retained["activity"] = "utilization"
+    retained["kingdom"] = "bacteria"
+    retained["source_layer"] = "bacteria_experimental"
+    retained["evidence"] = "Recorded positive within the reported BacDive assay method"
+    retained["confidence"] = 1.0
+    retained["observed"] = True
+    entities = set(records["BacID"].astype(str) + " | " + records["species"].fillna(""))
+    return retained.reindex(columns=UNIFIED_COLUMNS), entities, set(calls["metabolite"])
+
+
 def load_bacteria_experimental(
     config: dict,
     aliases: Dict[str, str],
     *,
     max_entities: int = 500,
     aggregation: str = "species",
+    utilization_methods: Tuple[str, ...] = GRAPH_DEFAULT_METHODS,
 ) -> Tuple[pd.DataFrame, LayerStatus]:
     label = LAYER_LABELS["bacteria_experimental"]
     paths = (config.get("bacteria_experimental") or {})
     prod_path = REPO_ROOT / paths.get("production", "")
-    util_path = REPO_ROOT / paths.get("utilization", "")
-    if not prod_path.exists() or not util_path.exists():
+    method_path = paths.get("utilization_methods")
+    util_path = REPO_ROOT / (method_path or paths.get("utilization", ""))
+    if not prod_path.is_file() or not util_path.is_file():
         return pd.DataFrame(columns=UNIFIED_COLUMNS), LayerStatus(
             "bacteria_experimental",
             label,
             False,
             None,
             0,
-            "BacDive Step3 production/utilization files not found",
+            "BacDive production or utilization data files not found",
         )
     try:
         production, prod_entities, prod_labels = _bacteria_positives(prod_path, "production", aliases, aggregation)
-        utilization, util_entities, util_labels = _bacteria_positives(util_path, "utilization", aliases, aggregation)
+        if method_path:
+            utilization, util_entities, util_labels = _bacteria_utilization_methods(
+                util_path, REPO_ROOT / paths["records"], aliases, utilization_methods
+            )
+        else:
+            utilization, util_entities, util_labels = _bacteria_positives(
+                util_path, "utilization", aliases, aggregation
+            )
         out = pd.concat([production, utilization], ignore_index=True)
         if aggregation == "genus":
+            out = out.dropna(subset=["genus"]).copy()
             out["species"] = out["genus"]
         else:
             common = sorted(prod_entities & util_entities)
             shared_labels = prod_labels & util_labels
             breadth = (
                 out.loc[out["source_metabolite"].isin(shared_labels)]
+                .drop_duplicates(["entity_key", "activity", "source_metabolite"])
                 .groupby("entity_key").size().reindex(common, fill_value=0)
             )
             keep = breadth.sort_values(ascending=False, kind="stable").head(max_entities).index
@@ -411,6 +447,10 @@ def load_long_phenotype_file(
                 "evidence": _evidence_value(r, "evidence") or _evidence_value(r, "source") or source_layer,
                 "source_record": _evidence_value(r, "entity_id") or entity_key,
                 "genome_accession": _evidence_value(r, "genome_accession"),
+                "assay_method": _evidence_value(r, "assay_method") or (
+                    "Carbon-source growth screen (FUNG-GROWTH)" if source_layer == "fungi_experimental"
+                    else METHOD_NOT_REPORTED if observed else "Genome prediction"
+                ),
             }
         )
     return pd.DataFrame(rows, columns=UNIFIED_COLUMNS)
@@ -457,6 +497,7 @@ def load_bacteria_predicted(
                     "evidence": _evidence_value(r, "evidence") or "Genome follow-up",
                     "source_record": _evidence_value(r, "BacID"),
                     "genome_accession": _evidence_value(r, "genome_accession"),
+                    "assay_method": _evidence_value(r, "assay_method") or "Not supplied by genome follow-up",
                 }
             )
         out = pd.DataFrame(rows, columns=UNIFIED_COLUMNS)
@@ -579,6 +620,7 @@ def load_layers(
     aggregation: str = "species",
     confidence_threshold: float = 0.5,
     include_degradation: bool = False,
+    utilization_methods: Tuple[str, ...] = GRAPH_DEFAULT_METHODS,
 ) -> Tuple[pd.DataFrame, List[LayerStatus]]:
     config = load_paths_config(config_path)
     alias_path = config.get("metabolite_aliases")
@@ -589,7 +631,8 @@ def load_layers(
 
     if "bacteria_experimental" in selected_layers:
         df, st = load_bacteria_experimental(
-            config, aliases, max_entities=max_entities, aggregation=aggregation
+            config, aliases, max_entities=max_entities, aggregation=aggregation,
+            utilization_methods=utilization_methods,
         )
         statuses.append(st)
         if st.available and not df.empty:
@@ -626,7 +669,7 @@ def load_layers(
     merged = merged[merged["confidence"] >= confidence_threshold].copy()
     merged = merged.drop_duplicates()
     for column in ("species", "genus", "kingdom", "activity", "metabolite", "entity_key",
-                   "source_metabolite", "source_record", "source_layer", "evidence", "bridge_rule"):
+                   "source_metabolite", "source_record", "source_layer", "evidence", "bridge_rule", "assay_method"):
         merged[column] = merged[column].astype("category")
     return merged, statuses
 

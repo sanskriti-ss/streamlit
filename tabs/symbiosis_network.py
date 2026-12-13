@@ -12,6 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from utils.data_release import load_manifest, release_filename
+from utils.utilization import GRAPH_DEFAULT_METHODS
 from utils.symbiosis_data import (
     LAYER_LABELS,
     list_metabolites,
@@ -54,6 +55,7 @@ def _cached_load_layers(
     confidence_threshold: float,
     include_degradation: bool,
     release: str,
+    utilization_methods: tuple,
 ):
     return load_layers(
         set(selected_layers_tuple),
@@ -61,6 +63,7 @@ def _cached_load_layers(
         aggregation=aggregation,
         confidence_threshold=confidence_threshold,
         include_degradation=include_degradation,
+        utilization_methods=utilization_methods,
     )
 
 
@@ -130,7 +133,7 @@ def _show_edge_evidence(df, edges, labels, location):
     endpoints = keys.isin([edge.source, edge.target])
     evidence = edge_evidence(df.loc[endpoints].set_index(keys[endpoints]), edge)
     columns = [
-        "species", "activity", "metabolite", "source_metabolite", "source_layer",
+        "species", "activity", "metabolite", "assay_method", "source_metabolite", "source_layer",
         "evidence", "observed", "confidence", "source_record", "genome_accession",
         "bridge_rule", "entity_key",
     ]
@@ -139,6 +142,7 @@ def _show_edge_evidence(df, edges, labels, location):
         evidence, hide_index=True,
         column_config={
             "species": "Graph taxon",
+            "assay_method": "Supporting assay method",
             "observed": "Recorded call",
             "confidence": "Evidence score",
             "evidence": "Underlying evidence",
@@ -166,6 +170,7 @@ def display(_data_frames=None) -> None:
         st.session_state.symbiosis_focus_mode = "Species"
         st.session_state.symbiosis_sp_query = q_species
 
+    manifest = load_manifest()
     with st.sidebar:
         st.header("Symbiosis")
         scope = st.radio(
@@ -197,6 +202,17 @@ def display(_data_frames=None) -> None:
         selected_layers = {
             label_to_key[lbl] for lbl in selected_labels if lbl in label_to_key
         }
+
+        methods = list(manifest.get("counts", {}).get("utilization_methods", {}))
+        utilization_methods = GRAPH_DEFAULT_METHODS
+        if "bacteria_experimental" in selected_layers and methods:
+            utilization_methods = st.multiselect(
+                "BacDive utilization assay methods",
+                options=methods,
+                default=[method for method in GRAPH_DEFAULT_METHODS if method in methods],
+                help="Select which recorded BacDive utilization methods can support a graph link.",
+                key="symbiosis_utilization_methods",
+            )
 
         include_degradation = st.checkbox(
             "Include inferred degradation links",
@@ -263,11 +279,12 @@ def display(_data_frames=None) -> None:
         aggregation,
         confidence_threshold,
         include_degradation,
-        load_manifest().get("release", ""),
+        manifest.get("release", ""),
+        tuple(sorted(utilization_methods)),
     )
 
     if "fungi_experimental" in selected_layers:
-        fixture = load_manifest().get("fungal_experimental", {})
+        fixture = manifest.get("fungal_experimental", {})
         if fixture.get("kind") == "test fixture":
             st.warning("The bundled FUNG-GROWTH layer is a test fixture. Links using it are for demonstration.")
 
@@ -360,6 +377,7 @@ def display(_data_frames=None) -> None:
             edges,
             center_id=selected_met,
             title=f"Metabolite focus: {selected_met}",
+            evidence=df,
         )
         focal_key = None
     else:
@@ -397,6 +415,7 @@ def display(_data_frames=None) -> None:
             edges,
             center_id=focal_key,
             title=f"Species focus: {label}",
+            evidence=df,
         )
         selected_met = None
 
@@ -479,7 +498,7 @@ def display(_data_frames=None) -> None:
 - *Fungi only*: FUNG-GROWTH experimental + genomic predicted fungi.
 
 **Layers**
-- *Experimental bacteria*: BacDive Step3 production/utilization (positive tests only).
+- *Experimental bacteria*: recorded BacDive production and positive calls within the selected utilization methods.
 - *Predicted bacteria*: `phenotype_confidence.csv` from the genome follow-up pipeline.
 - *Experimental fungi*: FUNG-GROWTH carbon-source utilization (`fungi_data/experimental/`).
 - *Predicted fungi*: antiSMASH production + CAZyme utilization predictions.

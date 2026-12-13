@@ -11,6 +11,7 @@ from pathlib import Path
 # Add parent directory to path to import utils
 sys.path.append(str(Path(__file__).parent.parent))
 from utils.data_release import release_filename
+from tabs import utilization_methods
 from utils.tooltip_title import display_title_with_tooltip
 
 def display(data_frames):
@@ -20,10 +21,14 @@ def display(data_frames):
         "You can generate heatmaps for the highest density genera (either by number, or proportion) based on your selections."
     )
 
+    category = st.selectbox("Select Category:", ["Production", "Utilization", "Resistance", "Sensitivity"])
+    if category == "Utilization":
+        utilization_methods.display()
+        return
+
     # User choices
     test_type = st.radio("Choose Test Type:", ["Negatively Tested", "Positively Tested"])
     strain_option = st.radio("Type-strain status", ["Non-type strain", "Type strain", "Unknown"])
-    category = st.selectbox("Select Category:", ["Production", "Utilization", "Resistance", "Sensitivity"])
 
     # Mapping selections to filename
     test_type_short = "negatively" if test_type == "Negatively Tested" else "positively"

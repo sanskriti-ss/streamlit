@@ -1,12 +1,14 @@
 """Derive independent activity matrices and genus summaries from assay rows."""
 
 import io
+import json
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 import pandas as pd
 
 from bacdive_release.observations import RECORD_COLUMNS
+from utils.utilization import METHOD_NOT_REPORTED, UTILIZATION_CALLS, UTILIZATION_SUMMARY
 
 ACTIVITIES = {"production": "prod", "utilization": "util", "resistance": "res", "sensitivity": "sen"}
 CALLS = {"positive": 1, "negative": 2, "ambiguous": 4}
@@ -21,6 +23,55 @@ def summarize_calls(observations):
     clean["flag"] = clean["outcome"].map(CALLS).astype("int8")
     flags = clean.groupby(["BacID", "metabolite"])["flag"].agg(np.bitwise_or.reduce)
     return pd.Series(MATRIX_CODES[flags.to_numpy()], index=flags.index)
+
+
+def utilization_calls(observations):
+    """Resolve repeated outcomes within each strain, source label and reported method."""
+    def reported_method(value):
+        method = json.loads(value).get("kind of utilization tested")
+        return " ".join(str(method or "").lower().split()) or METHOD_NOT_REPORTED
+
+    rows = observations[["BacID", "metabolite", "outcome"]].copy()
+    rows["assay_method"] = observations["assay"].map(reported_method)
+    outcomes = pd.get_dummies(rows.pop("outcome")).reindex(columns=CALLS, fill_value=False)
+    outcomes = outcomes.join(rows)
+    keys = ["BacID", "assay_method", "metabolite"]
+    grouped = outcomes.groupby(keys)[list(CALLS)].max()
+    flags = grouped.to_numpy(dtype=np.int8) @ np.array(list(CALLS.values()), dtype=np.int8)
+    return grouped.reset_index()[keys].assign(call=MATRIX_CODES[flags])
+
+
+def write_compressed_csv(frame, path):
+    import gzip
+
+    with path.open("wb") as destination:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=destination, mtime=0) as archive:
+            with io.TextIOWrapper(archive, encoding="utf-8", newline="") as output:
+                frame.to_csv(output, index=False, lineterminator="\n")
+
+
+def generate_utilization_by_method(assays, records, statuses, output):
+    calls = utilization_calls(assays)
+    write_compressed_csv(calls, output / UTILIZATION_CALLS)
+
+    outcome_columns = {1: "positive", -1: "negative", -2: "conflicting", -3: "ambiguous_only"}
+    support = calls.join(records[["genus"]], on="BacID")
+    support["type_strain"] = support["BacID"].map(statuses)
+    keys = ["assay_method", "genus", "type_strain", "metabolite"]
+    summary = (
+        support.groupby([*keys, "call"], dropna=False)
+        .size().unstack(fill_value=0).reindex(columns=outcome_columns, fill_value=0)
+        .rename(columns=outcome_columns).reset_index()
+    )
+    summary["determinate"] = summary["positive"] + summary["negative"]
+    summary["recorded"] = summary[["determinate", "conflicting", "ambiguous_only"]].sum(axis=1)
+    write_compressed_csv(summary, output / UTILIZATION_SUMMARY)
+
+    totals = (
+        calls.groupby(["assay_method", "call"]).size().unstack(fill_value=0)
+        .reindex(columns=outcome_columns, fill_value=0).rename(columns=outcome_columns)
+    )
+    return totals.to_dict(orient="index")
 
 
 def write_matrix(frame, path):
@@ -39,7 +90,7 @@ def generate_aggregates(normalized, output):
     records = records.set_index("BacID", verify_integrity=True).sort_index()
     assays = pd.read_csv(
         normalized / "observations.csv",
-        usecols=["BacID", "activity", "metabolite", "outcome"],
+        usecols=["BacID", "activity", "metabolite", "outcome", "assay"],
         keep_default_na=False,
         na_values={"metabolite": [""]},
     )
@@ -90,6 +141,10 @@ def generate_aggregates(normalized, output):
     )
     statuses = records["type_strain"].str.strip().str.lower()
     statuses = statuses.where(statuses.isin(["yes", "no"]), "unknown")
+    utilization_methods = generate_utilization_by_method(
+        assays.loc[assays["activity"].eq("utilization")].dropna(subset=["metabolite"]),
+        records, statuses, output,
+    )
     return {
         "records": len(records),
         "distinct_species_labels": records["species"].nunique(),
@@ -100,4 +155,5 @@ def generate_aggregates(normalized, output):
             for status, group in records.groupby(statuses)
         },
         "activities": activity_totals,
+        "utilization_methods": utilization_methods,
     }
