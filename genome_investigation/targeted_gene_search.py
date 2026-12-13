@@ -10,6 +10,8 @@ from typing import Dict, Iterable, List, Optional, Set
 
 import pandas as pd
 
+from genome_investigation.io_utils import rows_for_bacid
+from genome_investigation.phenotype_confidence import observed_calls
 from genome_investigation.genome_paths import find_gff3, find_protein_fasta
 
 HIT_COLUMNS = [
@@ -166,26 +168,19 @@ def run_targeted_search(
     bacid = str(job.get("BacID", ""))
     acc = str(job.get("genome_accession", ""))
 
-    sub = phenotype_df[phenotype_df["BacID"].astype(str) == bacid]
-    if sub.empty and sp:
-        sub = phenotype_df[phenotype_df["species"].astype(str) == sp]
+    sub = rows_for_bacid(phenotype_df, bacid)
 
     faa = find_protein_fasta(gdir)
     gff = find_gff3(gdir)
 
     rows: List[dict] = []
-    for _, phen in sub.iterrows():
-        activity = str(phen["activity"])
-        if activity == "utilization" and phen["result"] not in ("+", "positive", "yes"):
-            continue
-        if activity == "production" and phen["result"] not in ("yes", "+", "positive"):
-            continue
-        if activity == "resistance" and phen["result"] != "resistant":
-            continue
-        if activity == "sensitivity":
-            continue
-
-        metabolite = str(phen["metabolite"])
+    calls = observed_calls(sub)
+    positive_targets = {
+        (activity, metabolite)
+        for (activity, metabolite, _), status in calls.items()
+        if status == "positive" and activity != "sensitivity"
+    }
+    for activity, metabolite in sorted(positive_targets):
         terms = metabolite_search_terms(metabolite)
         raw_hits: List[dict] = []
         if faa:

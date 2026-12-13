@@ -464,6 +464,7 @@ def display(data_frames=None):
         data_frames (dict): Dictionary of loaded data frames (for compatibility)
     """
     st.title("BacDive Strain Analysis")
+    st.caption("The bundled wide utilization file pools assay methods for legacy analyses. Use General Overview → Utilization for method-specific counts.")
     st.caption("Each row represents a BacDive strain record. Rates use labels with determinate positive or negative calls.")
     st.caption(
         "Bacterial BacDive deep-dive. For bacteria ↔ fungi metabolic partners, "

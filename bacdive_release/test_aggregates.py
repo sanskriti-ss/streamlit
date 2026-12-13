@@ -43,3 +43,28 @@ def test_genus_rate_uses_matched_metabolite_denominator(monkeypatch):
     assert pd.isna(shares.loc[0, "b"])
     assert shares.loc[1, "b"] == 1.0
     assert shares["species_count"].tolist() == [20, 25]
+
+
+def test_utilization_conflicts_are_checked_within_each_reported_method():
+    from bacdive_release.aggregates import utilization_calls
+
+    assays = pd.DataFrame({
+        "BacID": [44] * 5,
+        "metabolite": ["example"] * 5,
+        "outcome": ["positive", "positive", "negative", "negative", "ambiguous"],
+        "assay": [
+            '{"kind of utilization tested":"growth"}',
+            '{"kind of utilization tested":"  GROWTH  "}',
+            '{"kind of utilization tested":"hydrolysis"}',
+            '{"kind of utilization tested":"growth"}',
+            "{}",
+        ],
+    })
+    calls = utilization_calls(assays)
+    assert calls.set_index("assay_method")["call"].to_dict() == {
+        "Not reported": -3, "growth": -2, "hydrolysis": -1,
+    }
+    separated = utilization_calls(assays.drop(index=[3]))
+    assert separated.set_index("assay_method")["call"].to_dict() == {
+        "Not reported": -3, "growth": 1, "hydrolysis": -1,
+    }

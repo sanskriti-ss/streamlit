@@ -390,13 +390,7 @@ def build_summary_rows(
                 rows.append(row)
                 continue
 
-        # Also check parent dir (species-only, without accession subfolder)
         effective_dir = out_dir
-        if not effective_dir.exists():
-            parent_dir = antismash_root / species_slug(sp)
-            if parent_dir.exists() and any(parent_dir.glob("*.json")):
-                effective_dir = parent_dir
-
         if effective_dir.exists():
             parsed = parse_output_directory(effective_dir)
             row["antismash_output_dir"] = str(effective_dir)

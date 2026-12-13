@@ -32,8 +32,9 @@ def test_parse_output_directory(tmp_path: Path):
     assert parsed["bgc_count_total"] == 3
 
 
-def test_missing_antismash_executable(monkeypatch):
+def test_missing_antismash_executable(monkeypatch, tmp_path):
     monkeypatch.setattr("genome_investigation.antismash_runner.shutil.which", lambda _: None)
+    monkeypatch.setattr("genome_investigation.antismash_runner.CONDA_ANTISMASH", tmp_path / "antismash")
     assert antismash_installed() is False
 
 

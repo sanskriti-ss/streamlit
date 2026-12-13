@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 from dataclasses import dataclass
+from html import escape
 from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
@@ -398,12 +399,37 @@ def _layout_circle(nodes: List[GraphNode], center_id: Optional[str] = None) -> D
     return positions
 
 
+def _methods_by_endpoint(df, nodes):
+    taxa = {node.node_id for node in nodes if node.node_type == "species"}
+    keys = df["species"].astype(str).str.strip().str.lower() + "|" + df["kingdom"].astype(str).str.strip().str.lower()
+    subset = df.loc[keys.isin(taxa), ["activity", "metabolite", "assay_method"]].assign(endpoint=keys)
+    methods = defaultdict(lambda: defaultdict(set))
+    for activity, metabolite, method, endpoint in subset.drop_duplicates().itertuples(index=False, name=None):
+        if pd.notna(method):
+            methods[endpoint, activity][metabolite].add(method)
+    return methods
+
+
+def _edge_methods(edge, methods):
+    producer = methods.get((edge.source, "production"), {})
+    utilizer = methods.get((edge.target, "utilization"), {})
+    if edge.edge_type == "prod_link":
+        return producer.get(edge.target, set())
+    if edge.edge_type == "util_link":
+        return utilizer.get(edge.source, set())
+    return {
+        method for metabolite in producer.keys() & utilizer.keys()
+        for method in producer[metabolite] | utilizer[metabolite]
+    }
+
+
 def plot_network(
     nodes: List[GraphNode],
     edges: List[GraphEdge],
     *,
     center_id: Optional[str] = None,
     title: str = "Symbiosis network",
+    evidence: Optional[pd.DataFrame] = None,
 ) -> go.Figure:
     if not nodes:
         fig = go.Figure()
@@ -413,6 +439,7 @@ def plot_network(
     pos = _layout_circle(nodes, center_id=center_id)
     node_idx = {nd.node_id: nd for nd in nodes}
 
+    methods = _methods_by_endpoint(evidence, nodes) if evidence is not None and "assay_method" in evidence else {}
     edge_traces = []
     for e in edges:
         if e.source not in pos or e.target not in pos:
@@ -420,6 +447,10 @@ def plot_network(
         x0, y0 = pos[e.source]
         x1, y1 = pos[e.target]
         color = "#888888" if e.edge_type in ("prod_link", "util_link") else "#E45756"
+        assay_methods = ", ".join(escape(method) for method in sorted(_edge_methods(e, methods)))
+        hover = f"{e.source} → {e.target} ({e.weight}): {', '.join(e.metabolites[:5])}"
+        if assay_methods:
+            hover += f"<br>Supporting methods: {assay_methods}"
         edge_traces.append(
             go.Scatter(
                 x=[x0, x1, None],
@@ -427,7 +458,7 @@ def plot_network(
                 mode="lines",
                 line=dict(width=1 + min(e.weight, 5), color=color),
                 hoverinfo="text",
-                text=f"{e.source} → {e.target} ({e.weight}): {', '.join(e.metabolites[:5])}",
+                text=hover,
                 showlegend=False,
             )
         )

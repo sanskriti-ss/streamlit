@@ -59,4 +59,15 @@ if tab in {"Circos", "Circle graph"}:
     module.display()
 else:
     frames = load_genus_tables(ROOT / "data_files", manifest.get("artifacts", {})) if tab in GENUS_TABS else {}
+    methods = list(manifest.get("counts", {}).get("utilization_methods", {}))
+    if tab in GENUS_TABS - {"General Overview"} and methods:
+        from tabs.utilization_methods import genus_tables_for_method, load_summary
+
+        method = st.sidebar.selectbox(
+            "Utilization assay method", methods,
+            index=methods.index("carbon source") if "carbon source" in methods else 0,
+            key="genus_utilization_method",
+            help="Applies to utilization counts in this view.",
+        )
+        frames = genus_tables_for_method(frames, load_summary(manifest["release"]), method)
     module.display(frames)

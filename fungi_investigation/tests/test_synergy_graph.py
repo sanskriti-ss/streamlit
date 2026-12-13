@@ -99,7 +99,7 @@ def test_degradation_bridge_creates_fungi_synergy():
     assert not derived["observed"].any()
     assert derived["genome_accession"].notna().any()
     assert "production" in set(derived["activity"])
-    assert "glucose" in set(derived["metabolite"].str.lower())
+    assert "CHEBI:17234" in set(derived["chemical_id"])
 
     prod, util, meta = build_activity_matrices(df)
     pairs, _ = compute_synergy_pairs(prod, util, meta, min_edge_weight=1)
@@ -165,3 +165,20 @@ def test_edge_evidence_is_directional_and_is_not_limited_to_preview_labels():
     evidence = edge_evidence(records, GraphEdge("a", "b", 130, labels[:20], "synergy"))
     assert len(evidence) == 260
     assert set(evidence.loc["b", "activity"]) == {"utilization"}
+
+
+def test_edge_methods_match_each_metabolite_and_direction():
+    from utils.symbiosis_graph import GraphNode, plot_network
+
+    phenotypes = pd.DataFrame([
+        ("A", "bacteria", "production", "x", "Not reported"),
+        ("B", "fungi", "utilization", "x", "carbon source"),
+        ("B", "fungi", "utilization", "y", "hydrolysis"),
+        ("A", "bacteria", "utilization", "x", "respiration"),
+    ], columns=["species", "kingdom", "activity", "metabolite", "assay_method"])
+    nodes = [GraphNode("a|bacteria", "A", "species"), GraphNode("b|fungi", "B", "species")]
+    edge = GraphEdge("a|bacteria", "b|fungi", 1, ["x"], "synergy")
+    figure = plot_network(nodes, [edge], evidence=phenotypes)
+    assert "carbon source" in figure.data[0].text
+    assert "hydrolysis" not in figure.data[0].text
+    assert "respiration" not in figure.data[0].text

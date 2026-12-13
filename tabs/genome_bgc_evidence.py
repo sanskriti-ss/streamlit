@@ -9,6 +9,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from genome_investigation.io_utils import normalize_bacid, rows_for_assembly, rows_for_bacid, verified_assembly
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GENOME_CSV = REPO_ROOT / "genome_investigation" / "results" / "Step2_5_genome_enriched.csv"
 DEFAULT_ANTISMASH_CSV = REPO_ROOT / "genome_investigation" / "results" / "antismash_summary.csv"
@@ -28,7 +30,7 @@ def _load_csv(path: str) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def _bacdive_phenotype_summary(species_name: str) -> dict:
+def _bacdive_phenotype_summary(bacid: str) -> dict:
     """Breadth summary from local Step3 tables (no API calls in Streamlit)."""
     import zipfile
 
@@ -45,12 +47,13 @@ def _bacdive_phenotype_summary(species_name: str) -> dict:
             continue
         with zipfile.ZipFile(fpath, "r") as zf:
             csvs = [n for n in zf.namelist() if n.endswith(".csv")]
-            df = pd.read_csv(zf.open(csvs[0]), low_memory=False)
-        sub = df[df["species"].astype(str) == species_name]
+            with zf.open(csvs[0]) as source, pd.read_csv(source, chunksize=2048) as reader:
+                matching = [rows_for_bacid(chunk, bacid) for chunk in reader]
+        sub = pd.concat(matching, ignore_index=True)
         if sub.empty:
             summary[activity] = {"breadth": 0, "n_strains": 0}
             continue
-        mets = [c for c in df.columns if c not in meta]
+        mets = [c for c in sub.columns if c not in meta]
         x = sub[mets].apply(pd.to_numeric, errors="coerce")
         if activity in ("resistance", "sensitivity"):
             breadth = int((x == 1).sum(axis=1).max())
@@ -153,14 +156,19 @@ def display(_data_frames=None) -> None:
     if g_rows.empty:
         st.error("No genome row for selected species")
         return
-    g = g_rows.sort_values("match_confidence", ascending=False).iloc[0]
+    g_rows = g_rows.sort_values("match_confidence", ascending=False).reset_index(drop=True)
+    choice = st.selectbox(
+        "BacDive strain and assembly", range(len(g_rows)),
+        format_func=lambda i: f"BacID {normalize_bacid(g_rows.iloc[i].get('BacID'))} · {g_rows.iloc[i].get('genome_accession', '')}",
+    )
+    g = g_rows.iloc[choice]
 
     st.subheader("1. BacDive phenotype summary")
-    pheno = _bacdive_phenotype_summary(species)
+    pheno = _bacdive_phenotype_summary(normalize_bacid(g.get("BacID")))
     if pheno:
         st.dataframe(pd.DataFrame(pheno).T, use_container_width=True)
     else:
-        st.info("No local Step3 phenotype rows for this species.")
+        st.info("No local Step3 phenotype rows for this strain.")
 
     st.subheader("2. Genome metadata")
     c1, c2, c3 = st.columns(3)
@@ -179,19 +187,20 @@ def display(_data_frames=None) -> None:
     st.progress(min(1.0, max(0.0, conf)))
     st.write(f"**Confidence:** {conf:.3f}")
     st.write(f"**Notes:** {g.get('match_notes', '')}")
-    if conf < 0.7:
-        st.warning("Low-confidence genome match — interpret genomic evidence cautiously.")
+    trusted = verified_assembly(g)
+    if not trusted:
+        st.warning("This row lacks a verified strain-to-assembly match.")
 
     asm_row = None
-    if not asm_df.empty:
-        asm_matches = asm_df[asm_df["species"].astype(str) == species]
-        if not asm_matches.empty:
+    if trusted and not asm_df.empty:
+        asm_matches = rows_for_assembly(asm_df, g).drop_duplicates()
+        if len(asm_matches) == 1:
             asm_row = asm_matches.iloc[0]
 
     amr_row = None
-    if not amr_df.empty:
-        amr_matches = amr_df[amr_df["species"].astype(str) == species]
-        if not amr_matches.empty:
+    if trusted and not amr_df.empty:
+        amr_matches = rows_for_assembly(amr_df, g).drop_duplicates()
+        if len(amr_matches) == 1:
             amr_row = amr_matches.iloc[0]
 
     st.subheader("4. AMRFinder (resistance genes)")
@@ -204,7 +213,7 @@ def display(_data_frames=None) -> None:
 
     st.subheader("5. antiSMASH BGC summary")
     if asm_row is None:
-        st.info("No antiSMASH summary for this species. Run antiSMASH on selected genomes only (see README).")
+        st.info("No antiSMASH summary for this strain. Run antiSMASH on selected genomes only (see README).")
     else:
         st.metric("Total BGCs", int(asm_row.get("bgc_count_total") or 0))
         st.write(f"**Status:** {asm_row.get('antismash_status', '')}")
